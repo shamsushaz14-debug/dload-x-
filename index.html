@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ml" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F0F0F" />
+  <title>DLOAD X — One Link. Every File. Complete Control.</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <style>
+    :root {
+      --bg: #0F0F0F;
+      --surface: #181818;
+      --surface-2: #222222;
+      --border: #2C2C2C;
+      --text: #F5F5F5;
+      --text-muted: #9E9E9E;
+      --accent: #00B2A9;
+      --accent-soft: rgba(0, 178, 169, 0.14);
+      --danger: #EF5350;
+      --danger-soft: rgba(239, 83, 80, 0.14);
+      --success: #2ECC71;
+      --radius: 14px;
+    }
+
+    [data-theme="light"] {
+      --bg: #F3F5F7;
+      --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #111827;
+      --text-muted: #64748B;
+      --accent: #008982;
+      --accent-soft: rgba(0, 137, 130, 0.12);
+      --danger: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --success: #16A34A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 84px; transition: background 0.2s, color 0.2s; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.6px; color: var(--accent); line-height: 1.1; display: flex; align-items: center; gap: 7px; }
+    .brand p { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+    .engine-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--danger); display: inline-block; }
+    .engine-dot.online { background: var(--success); box-shadow: 0 0 8px var(--success); }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .speed-pill {
+      background: var(--accent-soft); color: var(--accent);
+      padding: 6px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; white-space: nowrap;
+    }
+    .icon-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      width: 36px; height: 36px; border-radius: 10px; cursor: pointer; display: grid; place-items: center; font-size: 0.95rem;
+    }
+
+    .offline-banner {
+      display: none; background: var(--danger-soft); border: 1px solid var(--danger);
+      color: var(--danger); padding: 10px 14px; border-radius: 12px; margin-bottom: 14px;
+      font-size: 0.8rem; line-height: 1.4;
+    }
+    .offline-banner.show { display: block; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .card-title { font-size: 0.95rem; font-weight: 700; }
+    .muted { color: var(--text-muted); font-size: 0.8rem; }
+
+    .url-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .input-wrap { position: relative; flex: 1; }
+    .url-input {
+      width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); padding: 12px 72px 12px 14px; border-radius: 11px;
+      font-size: 0.92rem; outline: none;
+    }
+    .url-input:focus { border-color: var(--accent); }
+    .paste-btn {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      background: var(--accent-soft); color: var(--accent); border: none;
+      padding: 6px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .controls-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .select-box {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; flex: 1; min-width: 140px;
+    }
+    .primary-btn {
+      background: var(--accent); color: #fff; border: none; padding: 10px 20px;
+      border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; flex: 1; min-width: 140px;
+    }
+    .primary-btn:active { opacity: 0.85; }
+    .platform-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .p-badge {
+      font-size: 0.7rem; padding: 3px 8px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
+    }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; cursor: pointer;
+    }
+    .stat-label { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 6px; }
+    .stat-value { font-size: 1.35rem; font-weight: 800; }
+    .c-accent { color: var(--accent); }
+    .c-success { color: var(--success); }
+    .c-danger { color: var(--danger); }
+
+    .progress-track {
+      width: 100%; height: 9px; background: var(--surface-2);
+      border-radius: 999px; overflow: hidden; margin: 8px 0;
+    }
+    .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.3s; }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (min-width: 640px) { .cat-grid { grid-template-columns: repeat(6, 1fr); } }
+    .cat-chip {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 8px; text-align: center; cursor: pointer;
+    }
+    .cat-chip:hover, .cat-chip.active { border-color: var(--accent); background: var(--accent-soft); }
+    .cat-name { font-size: 0.78rem; font-weight: 700; display: block; margin-top: 2px; }
+    .cat-count { font-size: 0.7rem; color: var(--text-muted); }
+
+    .item-list { display: flex; flex-direction: column; gap: 10px; }
+    .dl-item {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px;
+    }
+    .dl-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .dl-title { font-size: 0.88rem; font-weight: 700; word-break: break-word; line-height: 1.3; }
+    .dl-meta { font-size: 0.74rem; color: var(--text-muted); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .status-tag {
+      font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .st-ACTIVE { background: var(--accent-soft); color: var(--accent); }
+    .st-COMPLETED { background: rgba(46, 204, 113, 0.15); color: var(--success); }
+    .st-FAILED { background: var(--danger-soft); color: var(--danger); }
+
+    .dl-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .sm-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 11px; border-radius: 8px; font-size: 0.76rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .sm-btn.accent { border-color: var(--accent); color: var(--accent); }
+    .sm-btn.danger { border-color: var(--danger); color: var(--danger); }
+
+    .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+    .filter-pill {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .filter-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 4px;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--text-muted); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 0.72rem; font-weight: 600; padding: 4px;
+    }
+    .nav-btn.active { color: var(--accent); }
+    .nav-icon { font-size: 1.15rem; }
+
+    .toast {
+      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
+      background: var(--text); color: var(--bg); padding: 10px 16px;
+      border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 100;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>DLOAD X <span class="engine-dot" id="engineDot" title="Local Engine Status"></span></h1>
+      <p id="engineStatusText">Connecting to Local Engine...</p>
+    </div>
+    <div class="top-actions">
+      <button class="sm-btn accent" id="installAppBtn" style="display:none;">Install</button>
+      <div class="speed-pill" id="topSpeed">0 B/s</div>
+      <button class="icon-btn" id="themeToggle" title="Dark / Light Mode">☀️</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="offline-banner" id="offlineBanner">
+      <strong>Local Engine Offline:</strong> Termux തുറന്ന് <code>cd ~/dload-x-web && python app.py</code> റൺ ചെയ്യുക. ഓൺ ആകുന്ന നിമിഷം തനിയെ കണക്ട് ആകും.
+    </div>
+
+    <section id="sec-dashboard" class="section active">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">URL Paste & Download</span>
+          <span class="muted">Share Ready</span>
+        </div>
+        <div class="url-row">
+          <div class="input-wrap">
+            <input type="url" id="urlInput" class="url-input" placeholder="Paste YouTube, IG, FB, X, Threads, Pinterest or Direct URL..." />
+            <button class="paste-btn" id="pasteBtn">PASTE</button>
+          </div>
+        </div>
+        <div class="controls-row">
+          <select id="qualitySelect" class="select-box">
+            <option value="best">Best Video Quality (MP4)</option>
+            <option value="1080">Full HD 1080p (MP4)</option>
+            <option value="720">HD 720p (MP4)</option>
+            <option value="480">Data Saver 480p (MP4)</option>
+            <option value="audio">Audio Only (MP3)</option>
+          </select>
+          <button class="primary-btn" id="downloadBtn">Download Now</button>
+        </div>
+        <div class="platform-badges">
+          <span class="p-badge">YouTube</span>
+          <span class="p-badge">Facebook</span>
+          <span class="p-badge">Instagram</span>
+          <span class="p-badge">Twitter / X</span>
+          <span class="p-badge">Threads</span>
+          <span class="p-badge">Pinterest</span>
+          <span class="p-badge">Direct Files</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card" onclick="openDownloadsFilter('ACTIVE')">
+          <div class="stat-label">Active Downloads</div>
+          <div class="stat-value c-accent" id="statActive">0</div>
+        </div>
+        <div class="stat-card" onclick="openDownloadsFilter('ACTIVE')">
+          <div class="stat-label">Download Speed</div>
+          <div class="stat-value" id="statSpeed">0 B/s</div>
+        </div>
+        <div class="stat-card" onclick="openDownloadsFilter('COMPLETED')">
+          <div class="stat-label">Completed</div>
+          <div class="stat-value c-success" id="statCompleted">0</div>
+        </div>
+        <div class="stat-card" onclick="openDownloadsFilter('FAILED')">
+          <div class="stat-label">Failed</div>
+          <div class="stat-value c-danger" id="statFailed">0</div>
+        </div>
+      </div>
+
+      <div class="card" id="activePanel" style="display:none;">
+        <div class="card-header">
+          <span class="card-title">Active Downloads</span>
+          <span class="muted" id="activeCountLabel"></span>
+        </div>
+        <div class="item-list" id="dashboardActiveList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Storage Overview</span>
+          <span class="muted" id="storagePercentText">0% Used</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="storageBar" style="width:0%"></div>
+        </div>
+        <div class="dl-meta" style="justify-content:space-between; margin-top:6px;">
+          <span id="storageAppText">DLOAD X: 0 B (0 files)</span>
+          <span id="storageFreeText">Free: 0 GB</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Quick Categories</span>
+        </div>
+        <div class="cat-grid" id="quickCategoriesGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Recent Files</span>
+          <button class="sm-btn" onclick="switchTab('files')">View All</button>
+        </div>
+        <div class="item-list" id="recentFilesList">
+          <p class="muted">No completed files yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-downloads" class="section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Downloads Manager</span>
+          <button class="sm-btn danger" id="clearFailedBtn">Clear Failed</button>
+        </div>
+        <div class="filter-row" id="dlFilterRow">
+          <button class="filter-pill active" data-filter="ALL">All</button>
+          <button class="filter-pill" data-filter="ACTIVE">Active</button>
+          <button class="filter-pill" data-filter="COMPLETED">Completed</button>
+          <button class="filter-pill" data-filter="FAILED">Failed</button>
+        </div>
+        <div class="item-list" id="allDownloadsList"></div>
+      </div>
+    </section>
+
+    <section id="sec-files" class="section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Downloaded Files</span>
+        </div>
+        <input type="text" id="fileSearchInput" class="url-input" style="padding-right:14px; margin-bottom:10px;" placeholder="Search downloaded files..." />
+        <div class="filter-row" id="fileCatRow">
+          <button class="filter-pill active" data-cat="ALL">All</button>
+          <button class="filter-pill" data-cat="VIDEO">Videos</button>
+          <button class="filter-pill" data-cat="AUDIO">Audio</button>
+          <button class="filter-pill" data-cat="IMAGE">Images</button>
+          <button class="filter-pill" data-cat="DOCUMENT">Docs</button>
+          <button class="filter-pill" data-cat="ARCHIVE">Archives</button>
+          <button class="filter-pill" data-cat="APK">APKs</button>
+        </div>
+        <div class="item-list" id="filesExplorerList"></div>
+      </div>
+    </section>
+
+    <section id="sec-settings" class="section">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">App Settings</span>
+        </div>
+        <div class="item-list">
+          <div class="dl-item">
+            <div class="dl-title">Local Engine URL</div>
+            <div class="muted" style="margin-bottom:8px;">Default: http://127.0.0.1:5000</div>
+            <div style="display:flex; gap:8px;">
+              <input type="url" id="engineUrlInput" class="url-input" style="padding:10px 12px;" />
+              <button class="sm-btn accent" id="saveEngineUrlBtn">Save</button>
+            </div>
+          </div>
+          <div class="dl-item" style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div class="dl-title">Theme Mode</div>
+              <div class="muted">Switch between Dark Mode and Light Mode</div>
+            </div>
+            <button class="sm-btn accent" id="settingsThemeBtn">Toggle Theme</button>
+          </div>
+          <div class="dl-item">
+            <div class="dl-title">Default Quality</div>
+            <div class="muted" style="margin-bottom:8px;">Applied automatically for pasted & shared links</div>
+            <select id="defaultQualitySelect" class="select-box" style="width:100%;">
+              <option value="best">Best Video Quality (MP4)</option>
+              <option value="1080">Full HD 1080p (MP4)</option>
+              <option value="720">HD 720p (MP4)</option>
+              <option value="480">Data Saver 480p (MP4)</option>
+              <option value="audio">Audio Only (MP3)</option>
+            </select>
+          </div>
+          <div class="dl-item">
+            <div class="dl-title">Save Directory</div>
+            <div class="muted" id="settingsSaveDir" style="word-break:break-all; margin-top:4px;">Waiting for engine...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
+      <span class="nav-icon">🏠</span><span>Dashboard</span>
+    </button>
+    <button class="nav-btn" data-tab="downloads" onclick="switchTab('downloads')">
+      <span class="nav-icon">⬇️</span><span>Downloads</span>
+    </button>
+    <button class="nav-btn" data-tab="files" onclick="switchTab('files')">
+      <span class="nav-icon">📁</span><span>Files</span>
+    </button>
+    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
+      <span class="nav-icon">⚙️</span><span>Settings</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let API_BASE = (localStorage.getItem('dloadx_engine_url') || 'http://127.0.0.1:5000').replace(/\/+$/, '');
+    let latestData = { stats: {}, storage: {}, categories: {}, downloads: [] };
+    let dlFilter = 'ALL';
+    let fileCatFilter = 'ALL';
+    let engineOnline = false;
+    let pendingSharedUrl = null;
+
+    const CAT_META = [
+      { key: 'VIDEO', label: 'Videos', icon: '🎬' },
+      { key: 'AUDIO', label: 'Audio', icon: '🎵' },
+      { key: 'IMAGE', label: 'Images', icon: '🖼️' },
+      { key: 'DOCUMENT', label: 'Docs', icon: '📄' },
+      { key: 'ARCHIVE', label: 'Archives', icon: '🗜️' },
+      { key: 'APK', label: 'APKs', icon: '📦' }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function extractFirstUrl(text) {
+      const match = String(text || '').match(/https?:\/\/[^\s<>"']+/);
+      return match ? match[0] : '';
+    }
+
+    function formatBytes(bytes) {
+      const b = Number(bytes || 0);
+      if (b <= 0) return '0 B';
+      const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+      const i = Math.min(Math.floor(Math.log(b) / Math.log(1024)), units.length - 1);
+      return (b / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1) + ' ' + units[i];
+    }
+
+    function formatSpeed(bps) {
+      return formatBytes(bps) + '/s';
+    }
+
+    document.getElementById('engineUrlInput').value = API_BASE;
+    document.getElementById('saveEngineUrlBtn').addEventListener('click', () => {
+      const val = document.getElementById('engineUrlInput').value.trim().replace(/\/+$/, '');
+      if (!val.startsWith('http')) {
+        showToast('Enter a valid http:// URL');
+        return;
+      }
+      API_BASE = val;
+      localStorage.setItem('dloadx_engine_url', API_BASE);
+      showToast('Engine URL saved');
+      fetchDashboard();
+    });
+
+    function setEngineState(isOnline) {
+      engineOnline = isOnline;
+      document.getElementById('engineDot').classList.toggle('online', isOnline);
+      document.getElementById('engineStatusText').textContent = isOnline
+        ? 'One Link. Every File. Complete Control.'
+        : 'Local Engine Offline (Start Termux)';
+      document.getElementById('offlineBanner').classList.toggle('show', !isOnline);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('dloadx_theme', theme);
+      document.getElementById('themeToggle').textContent = theme === 'dark' ? '☀️' : '🌙';
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0F0F0F' : '#FFFFFF');
+    }
+    applyTheme(localStorage.getItem('dloadx_theme') || 'dark');
+
+    function toggleTheme() {
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    document.getElementById('settingsThemeBtn').addEventListener('click', toggleTheme);
+
+    const savedQuality = localStorage.getItem('dloadx_quality') || 'best';
+    document.getElementById('qualitySelect').value = savedQuality;
+    document.getElementById('defaultQualitySelect').value = savedQuality;
+    document.getElementById('defaultQualitySelect').addEventListener('change', (e) => {
+      localStorage.setItem('dloadx_quality', e.target.value);
+      document.getElementById('qualitySelect').value = e.target.value;
+      showToast('Default quality updated');
+    });
+
+    function switchTab(tab) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById('sec-' + tab).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+    }
+
+    function openDownloadsFilter(filter) {
+      dlFilter = filter;
+      document.querySelectorAll('#dlFilterRow .filter-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.filter === filter);
+      });
+      switchTab('downloads');
+      renderDownloadsList();
+    }
+
+    function openCategoryFiles(cat) {
+      fileCatFilter = cat;
+      document.querySelectorAll('#fileCatRow .filter-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.cat === cat);
+      });
+      switchTab('files');
+      renderFilesList();
+    }
+
+    document.getElementById('pasteBtn').addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          document.getElementById('urlInput').value = extractFirstUrl(text) || text.trim();
+          showToast('URL Pasted');
+        }
+      } catch {
+        showToast('Clipboard permission unavailable — paste manually');
+      }
+    });
+
+    async function startDownload(overrideUrl = null) {
+      const input = document.getElementById('urlInput');
+      const raw = overrideUrl !== null ? overrideUrl : input.value.trim();
+      const url = extractFirstUrl(raw);
+      const quality = document.getElementById('qualitySelect').value;
+
+      if (!url) {
+        showToast('Please paste a valid URL');
+        return false;
+      }
+
+      try {
+        const res = await fetch(API_BASE + '/api/download', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url, quality })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'Failed to start download');
+          return false;
+        }
+        input.value = '';
+        pendingSharedUrl = null;
+        showToast('Download started (' + data.platform + ')');
+        fetchDashboard();
+        return true;
+      } catch {
+        setEngineState(false);
+        showToast('Termux-ൽ python app.py ഓൺ ആക്കുക');
+        return false;
+      }
+    }
+
+    document.getElementById('downloadBtn').addEventListener('click', () => startDownload());
+    document.getElementById('urlInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') startDownload();
+    });
+
+    async function cancelTask(id) {
+      await fetch(API_BASE + '/api/cancel/' + id, { method: 'POST' });
+      showToast('Cancelling...');
+      fetchDashboard();
+    }
+
+    async function retryTask(id) {
+      await fetch(API_BASE + '/api/retry/' + id, { method: 'POST' });
+      showToast('Retrying...');
+      fetchDashboard();
+    }
+
+    async function deleteTask(id) {
+      await fetch(API_BASE + '/api/delete/' + id + '?file=true', { method: 'DELETE' });
+      showToast('Deleted');
+      fetchDashboard();
+    }
+
+    document.getElementById('clearFailedBtn').addEventListener('click', async () => {
+      await fetch(API_BASE + '/api/clear-failed', { method: 'POST' });
+      showToast('Failed downloads cleared');
+      fetchDashboard();
+    });
+
+    document.querySelectorAll('#dlFilterRow .filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        dlFilter = btn.dataset.filter;
+        document.querySelectorAll('#dlFilterRow .filter-pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        renderDownloadsList();
+      });
+    });
+
+    document.querySelectorAll('#fileCatRow .filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fileCatFilter = btn.dataset.cat;
+        document.querySelectorAll('#fileCatRow .filter-pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        renderFilesList();
+      });
+    });
+
+    document.getElementById('fileSearchInput').addEventListener('input', renderFilesList);
+
+    function renderDownloadCard(item) {
+      const isActive = ['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(item.status);
+      const badgeClass = isActive ? 'st-ACTIVE' : (item.status === 'COMPLETED' ? 'st-COMPLETED' : 'st-FAILED');
+      const sizeText = item.total_bytes > 0
+        ? (isActive ? `${formatBytes(item.downloaded_bytes)} / ${formatBytes(item.total_bytes)}` : formatBytes(item.total_bytes))
+        : (item.downloaded_bytes > 0 ? formatBytes(item.downloaded_bytes) : '');
+
+      let progressHtml = '';
+      if (isActive) {
+        progressHtml = `
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${item.progress || 0}%"></div>
+          </div>
+          <div class="dl-meta" style="justify-content:space-between;">
+            <span>${item.progress || 0}% • ${escapeHtml(item.status)}</span>
+            <span>${formatSpeed(item.speed)}</span>
+          </div>
+        `;
+      }
+
+      let errorHtml = '';
+      if (item.status === 'FAILED' && item.error) {
+        errorHtml = `<div style="color:var(--danger); font-size:0.75rem; margin-top:6px;">${escapeHtml(item.error)}</div>`;
+      }
+
+      let actionsHtml = '';
+      if (isActive) {
+        actionsHtml = `<button class="sm-btn danger" onclick="cancelTask(${item.id})">Cancel</button>`;
+      } else if (item.status === 'COMPLETED') {
+        actionsHtml = `
+          <a class="sm-btn accent" href="${API_BASE}/api/file/${item.id}" download>Save / Open</a>
+          <button class="sm-btn danger" onclick="deleteTask(${item.id})">Delete</button>
+        `;
+      } else {
+        actionsHtml = `
+          <button class="sm-btn accent" onclick="retryTask(${item.id})">Retry</button>
+          <button class="sm-btn danger" onclick="deleteTask(${item.id})">Remove</button>
+        `;
+      }
+
+      return `
+        <div class="dl-item">
+          <div class="dl-top">
+            <div>
+              <div class="dl-title">${escapeHtml(item.title)}</div>
+              <div class="dl-meta">
+                <span>${escapeHtml(item.platform)}</span>
+                <span>• ${escapeHtml(item.category)}</span>
+                ${sizeText ? `<span>• ${sizeText}</span>` : ''}
+              </div>
+            </div>
+            <span class="status-tag ${badgeClass}">${escapeHtml(item.status)}</span>
+          </div>
+          ${progressHtml}
+          ${errorHtml}
+          <div class="dl-actions">${actionsHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderDashboard() {
+      const { stats, storage, categories, downloads } = latestData;
+
+      document.getElementById('statActive').textContent = stats.active || 0;
+      document.getElementById('statCompleted').textContent = stats.completed || 0;
+      document.getElementById('statFailed').textContent = stats.failed || 0;
+      const spd = formatSpeed(stats.speed || 0);
+      document.getElementById('statSpeed').textContent = spd;
+      document.getElementById('topSpeed').textContent = spd;
+
+      document.getElementById('storagePercentText').textContent = (storage.disk_percent || 0) + '% Used';
+      document.getElementById('storageBar').style.width = (storage.disk_percent || 0) + '%';
+      document.getElementById('storageAppText').textContent =
+        `DLOAD X: ${formatBytes(storage.app_used)} (${storage.file_count || 0} files)`;
+      document.getElementById('storageFreeText').textContent =
+        `Free: ${formatBytes(storage.disk_free)}`;
+      document.getElementById('settingsSaveDir').textContent = storage.download_dir || 'Unavailable';
+
+      const activeItems = downloads.filter(d => ['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(d.status));
+      const activePanel = document.getElementById('activePanel');
+      if (activeItems.length > 0) {
+        activePanel.style.display = 'block';
+        document.getElementById('activeCountLabel').textContent = activeItems.length + ' running';
+        document.getElementById('dashboardActiveList').innerHTML = activeItems.map(renderDownloadCard).join('');
+      } else {
+        activePanel.style.display = 'none';
+      }
+
+      document.getElementById('quickCategoriesGrid').innerHTML = CAT_META.map(c => `
+        <div class="cat-chip" onclick="openCategoryFiles('${c.key}')">
+          <div>${c.icon}</div>
+          <span class="cat-name">${c.label}</span>
+          <span class="cat-count">${categories[c.key] || 0}</span>
+        </div>
+      `).join('');
+
+      const recent = downloads.filter(d => d.status === 'COMPLETED').slice(0, 5);
+      document.getElementById('recentFilesList').innerHTML = recent.length
+        ? recent.map(renderDownloadCard).join('')
+        : '<p class="muted">No completed files yet. Paste or Share a link to start.</p>';
+    }
+
+    function renderDownloadsList() {
+      const list = latestData.downloads.filter(d => {
+        if (dlFilter === 'ACTIVE') return ['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(d.status);
+        if (dlFilter === 'COMPLETED') return d.status === 'COMPLETED';
+        if (dlFilter === 'FAILED') return d.status === 'FAILED';
+        return true;
+      });
+      document.getElementById('allDownloadsList').innerHTML = list.length
+        ? list.map(renderDownloadCard).join('')
+        : '<p class="muted">No downloads in this filter.</p>';
+    }
+
+    function renderFilesList() {
+      const q = (document.getElementById('fileSearchInput').value || '').toLowerCase().trim();
+      const files = latestData.downloads.filter(d => {
+        if (d.status !== 'COMPLETED') return false;
+        if (fileCatFilter !== 'ALL' && d.category !== fileCatFilter) return false;
+        if (q && !(d.title || '').toLowerCase().includes(q) && !(d.platform || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('filesExplorerList').innerHTML = files.length
+        ? files.map(renderDownloadCard).join('')
+        : '<p class="muted">No matching files found.</p>';
+    }
+
+    async function fetchDashboard() {
+      try {
+        const res = await fetch(API_BASE + '/api/dashboard', { cache: 'no-store' });
+        if (!res.ok) throw new Error();
+        latestData = await res.json();
+        setEngineState(true);
+        renderDashboard();
+        renderDownloadsList();
+        renderFilesList();
+
+        if (pendingSharedUrl) {
+          const toStart = pendingSharedUrl;
+          pendingSharedUrl = null;
+          startDownload(toStart);
+        }
+      } catch {
+        setEngineState(false);
+      }
+    }
+
+    function handleIncomingShare() {
+      const params = new URLSearchParams(window.location.search);
+      const candidate = params.get('shared_url') || params.get('shared_text') || params.get('shared_title') || '';
+      const sharedUrl = extractFirstUrl(candidate);
+      if (sharedUrl) {
+        document.getElementById('urlInput').value = sharedUrl;
+        window.history.replaceState({}, document.title, window.location.pathname);
+        pendingSharedUrl = sharedUrl;
+        showToast('Shared link received!');
+      }
+    }
+
+    handleIncomingShare();
+    fetchDashboard();
+    setInterval(fetchDashboard, 1500);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('installAppBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'inline-flex';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        installBtn.style.display = 'none';
+        showToast('DLOAD X installed!');
+      }
+      deferredPrompt = null;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installBtn.style.display = 'none';
+      deferredPrompt = null;
+    });
+  </script>
+</body>
+</html>
