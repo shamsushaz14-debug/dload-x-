@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ml" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0F0F0F" />
-  <title>DLOAD X — One Link. Every File. Complete Control.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0F13" />
+  <title>DLOAD X</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-512.png" />
@@ -13,414 +13,859 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>
     :root {
-      --bg: #0F0F0F;
-      --surface: #181818;
-      --surface-2: #222222;
-      --border: #2C2C2C;
-      --text: #F5F5F5;
-      --text-muted: #9E9E9E;
-      --accent: #00B2A9;
-      --accent-soft: rgba(0, 178, 169, 0.14);
-      --danger: #EF5350;
-      --danger-soft: rgba(239, 83, 80, 0.14);
-      --success: #2ECC71;
-      --radius: 14px;
+      --bg: #0B0F13;
+      --card-outer: #0E1419;
+      --card: #141B21;
+      --card-border: rgba(255, 255, 255, 0.065);
+      --input-bg: #0A0E12;
+      --input-border: rgba(255, 255, 255, 0.11);
+      --chip-bg: #1E2830;
+      --chip-hover: #25323C;
+      --track-bg: #222D36;
+      --track-border: #303E49;
+      --teal: #27E2C6;
+      --teal-mid: #14B8A6;
+      --teal-deep: #0E9688;
+      --teal-bar: #129485;
+      --teal-bar-hi: #6DC7BC;
+      --teal-glow: rgba(39, 226, 198, 0.24);
+      --teal-soft: rgba(39, 226, 198, 0.12);
+      --text: #F4F7FA;
+      --text-muted: #8696A6;
+      --text-dim: #5F6F7E;
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --success: #27E2C6;
+      --divider: rgba(255, 255, 255, 0.07);
     }
 
-    [data-theme="light"] {
-      --bg: #F3F5F7;
-      --surface: #FFFFFF;
-      --surface-2: #F8FAFC;
-      --border: #E2E8F0;
-      --text: #111827;
-      --text-muted: #64748B;
-      --accent: #008982;
-      --accent-soft: rgba(0, 137, 130, 0.12);
-      --danger: #DC2626;
-      --danger-soft: rgba(220, 38, 38, 0.12);
-      --success: #16A34A;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 84px; transition: background 0.2s, color 0.2s; }
-
-    .topbar {
-      position: sticky; top: 0; z-index: 50;
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
     }
-    .brand h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.6px; color: var(--accent); line-height: 1.1; display: flex; align-items: center; gap: 7px; }
-    .brand p { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
-    .engine-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--danger); display: inline-block; }
-    .engine-dot.online { background: var(--success); box-shadow: 0 0 8px var(--success); }
 
-    .top-actions { display: flex; align-items: center; gap: 8px; }
-    .speed-pill {
-      background: var(--accent-soft); color: var(--accent);
-      padding: 6px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; white-space: nowrap;
+    .tabular {
+      font-variant-numeric: tabular-nums;
     }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top)) 16px 24px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 4px 20px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 10px var(--teal-glow));
+    }
+
+    .brand-name {
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      color: var(--teal);
+      line-height: 1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--danger);
+      flex-shrink: 0;
+    }
+
+    .status-dot.online {
+      background: var(--teal);
+      box-shadow: 0 0 8px var(--teal);
+    }
+
+    .install-btn {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid rgba(39, 226, 198, 0.3);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .icon-btn {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      width: 36px; height: 36px; border-radius: 10px; cursor: pointer; display: grid; place-items: center; font-size: 0.95rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: color 0.18s, border-color 0.18s, transform 0.15s;
     }
 
+    .icon-btn:active {
+      transform: scale(0.93);
+      color: var(--teal);
+    }
+
+    /* Offline Banner */
     .offline-banner {
-      display: none; background: var(--danger-soft); border: 1px solid var(--danger);
-      color: var(--danger); padding: 10px 14px; border-radius: 12px; margin-bottom: 14px;
-      font-size: 0.8rem; line-height: 1.4;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: var(--danger-soft);
+      border: 1px solid rgba(248, 113, 113, 0.28);
+      color: #FCA5A5;
+      padding: 11px 14px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      font-size: 0.78rem;
+      line-height: 1.4;
     }
-    .offline-banner.show { display: block; }
 
-    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
-    .section { display: none; }
-    .section.active { display: block; }
-
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+    .offline-banner.show {
+      display: flex;
     }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .card-title { font-size: 0.95rem; font-weight: 700; }
-    .muted { color: var(--text-muted); font-size: 0.8rem; }
 
-    .url-row { display: flex; gap: 8px; margin-bottom: 10px; }
-    .input-wrap { position: relative; flex: 1; }
+    .offline-banner code {
+      background: rgba(0, 0, 0, 0.35);
+      color: #FFF;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.73rem;
+    }
+
+    /* Main Panel Cards */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Input Box */
+    .url-box {
+      display: flex;
+      align-items: center;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 15px;
+      padding: 4px 6px 4px 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .url-box:focus-within {
+      border-color: var(--teal-mid);
+      box-shadow: 0 0 0 3px var(--teal-soft);
+    }
+
     .url-input {
-      width: 100%; background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--text); padding: 12px 72px 12px 14px; border-radius: 11px;
-      font-size: 0.92rem; outline: none;
-    }
-    .url-input:focus { border-color: var(--accent); }
-    .paste-btn {
-      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
-      background: var(--accent-soft); color: var(--accent); border: none;
-      padding: 6px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
-    }
-    .controls-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .select-box {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; flex: 1; min-width: 140px;
-    }
-    .primary-btn {
-      background: var(--accent); color: #fff; border: none; padding: 10px 20px;
-      border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; flex: 1; min-width: 140px;
-    }
-    .primary-btn:active { opacity: 0.85; }
-    .platform-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .p-badge {
-      font-size: 0.7rem; padding: 3px 8px; border-radius: 999px;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.96rem;
+      padding: 12px 6px 12px 0;
+      min-width: 0;
     }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-    @media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
-    .stat-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px; cursor: pointer;
+    .url-input::placeholder {
+      color: var(--text-dim);
     }
-    .stat-label { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 6px; }
-    .stat-value { font-size: 1.35rem; font-weight: 800; }
-    .c-accent { color: var(--accent); }
-    .c-success { color: var(--success); }
-    .c-danger { color: var(--danger); }
 
-    .progress-track {
-      width: 100%; height: 9px; background: var(--surface-2);
-      border-radius: 999px; overflow: hidden; margin: 8px 0;
+    .paste-chip {
+      background: var(--chip-bg);
+      color: var(--teal);
+      border: 1px solid rgba(39, 226, 198, 0.16);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s, background 0.15s;
     }
-    .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.3s; }
 
-    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    @media (min-width: 640px) { .cat-grid { grid-template-columns: repeat(6, 1fr); } }
-    .cat-chip {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 8px; text-align: center; cursor: pointer;
+    .paste-chip:active {
+      transform: scale(0.94);
+      background: var(--chip-hover);
     }
-    .cat-chip:hover, .cat-chip.active { border-color: var(--accent); background: var(--accent-soft); }
-    .cat-name { font-size: 0.78rem; font-weight: 700; display: block; margin-top: 2px; }
-    .cat-count { font-size: 0.7rem; color: var(--text-muted); }
 
-    .item-list { display: flex; flex-direction: column; gap: 10px; }
+    /* Quality Pills */
+    .quality-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-bottom: 15px;
+    }
+
+    .q-pill {
+      background: var(--chip-bg);
+      color: var(--teal);
+      border: 1px solid transparent;
+      border-radius: 13px;
+      padding: 11px 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .q-pill:active {
+      transform: scale(0.95);
+    }
+
+    .q-pill.active {
+      background: linear-gradient(180deg, #2CE5C9 0%, #12B5A2 100%);
+      color: #051614;
+      box-shadow: 0 4px 16px var(--teal-glow);
+    }
+
+    /* Primary Download Button */
+    .download-btn {
+      width: 100%;
+      background: linear-gradient(180deg, #2FE5C9 0%, #14B8A6 55%, #0D9688 100%);
+      color: #041513;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 20px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.25px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 8px 24px rgba(20, 184, 166, 0.28);
+      transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .download-btn:active {
+      transform: scale(0.98);
+      filter: brightness(0.95);
+    }
+
+    .download-btn:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
+
+    /* Downloads Section */
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .panel-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .clear-btn {
+      background: none;
+      border: none;
+      color: var(--teal);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 8px;
+      transition: opacity 0.15s, background 0.15s;
+    }
+
+    .clear-btn:active {
+      background: var(--teal-soft);
+    }
+
+    .clear-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* Download Item */
+    .dl-list {
+      display: flex;
+      flex-direction: column;
+    }
+
     .dl-item {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--divider);
     }
-    .dl-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .dl-title { font-size: 0.88rem; font-weight: 700; word-break: break-word; line-height: 1.3; }
-    .dl-meta { font-size: 0.74rem; color: var(--text-muted); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 8px; }
-    .status-tag {
-      font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
-    }
-    .st-ACTIVE { background: var(--accent-soft); color: var(--accent); }
-    .st-COMPLETED { background: rgba(46, 204, 113, 0.15); color: var(--success); }
-    .st-FAILED { background: var(--danger-soft); color: var(--danger); }
 
-    .dl-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-    .sm-btn {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      padding: 6px 11px; border-radius: 8px; font-size: 0.76rem; font-weight: 600;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    .dl-item:last-child {
+      padding-bottom: 4px;
+      border-bottom: none;
     }
-    .sm-btn.accent { border-color: var(--accent); color: var(--accent); }
-    .sm-btn.danger { border-color: var(--danger); color: var(--danger); }
 
-    .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
-    .filter-pill {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
-      padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+    .dl-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
     }
-    .filter-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-      background: var(--surface); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 4px;
+    /* Circular SVG Ring */
+    .ring-wrap {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
     }
-    .nav-btn {
-      background: none; border: none; color: var(--text-muted); cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 0.72rem; font-weight: 600; padding: 4px;
-    }
-    .nav-btn.active { color: var(--accent); }
-    .nav-icon { font-size: 1.15rem; }
 
+    .ring-svg {
+      width: 58px;
+      height: 58px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--track-bg);
+      stroke-width: 5.5;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--teal);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s ease;
+    }
+
+    .ring-progress.failed {
+      stroke: var(--danger);
+    }
+
+    .ring-label {
+      position: absolute;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .ring-label.failed {
+      color: var(--danger);
+      font-size: 0.85rem;
+    }
+
+    /* Item Details */
+    .dl-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dl-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+
+    .dl-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dl-sub.error-text {
+      color: var(--danger);
+    }
+
+    /* Item Right Controls */
+    .dl-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: transparent;
+      border: none;
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.9);
+      background: var(--teal-soft);
+    }
+
+    .ctrl-btn.danger {
+      color: var(--text-muted);
+    }
+
+    .ctrl-btn.danger:active {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    /* Wide Pill Progress Bar (matches reference photo) */
+    .wide-bar {
+      width: 100%;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--track-bg);
+      border: 1px solid var(--track-border);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+    }
+
+    .wide-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #108C7E 0%, #15A191 100%);
+      transition: width 0.35s ease;
+      position: relative;
+      border-radius: 999px 0 0 999px;
+    }
+
+    .wide-fill.done {
+      width: 100% !important;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0E8F80 0%, #16A695 100%);
+    }
+
+    .wide-fill.failed {
+      border-radius: 999px;
+      background: linear-gradient(90deg, #B91C1C 0%, #EF4444 100%);
+    }
+
+    /* Light-teal animated buffer segment during active download */
+    .wide-buffer {
+      height: 100%;
+      width: 20%;
+      background: var(--teal-bar-hi);
+      opacity: 0.92;
+      animation: pulseBuffer 1.3s ease-in-out infinite;
+    }
+
+    @keyframes pulseBuffer {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.95; }
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 12px 20px;
+      color: var(--text-dim);
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 15px;
+      background: var(--chip-bg);
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      opacity: 0.8;
+    }
+
+    .empty-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .empty-desc {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    /* Settings Bottom Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-bottom: none;
+      border-radius: 26px 26px 0 0;
+      padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .setting-block {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 15px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .setting-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .setting-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      word-break: break-all;
+    }
+
+    .switch-btn {
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      border: none;
+      background: var(--track-bg);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .switch-btn::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFF;
+      transition: transform 0.2s;
+    }
+
+    .switch-btn.on {
+      background: var(--teal-mid);
+    }
+
+    .switch-btn.on::after {
+      transform: translateX(20px);
+    }
+
+    .engine-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .engine-input {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: var(--text);
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .save-mini-btn {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid rgba(39, 226, 198, 0.3);
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toast */
     .toast {
-      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
-      background: var(--text); color: var(--bg); padding: 10px 16px;
-      border-radius: 999px; font-size: 0.82rem; font-weight: 600;
-      opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 100;
+      position: fixed;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translate(-50%, 14px);
+      background: #1B252E;
+      color: var(--text);
+      border: 1px solid rgba(39, 226, 198, 0.28);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .toast.show { opacity: 1; }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
   </style>
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="brand">
-      <h1>DLOAD X <span class="engine-dot" id="engineDot" title="Local Engine Status"></span></h1>
-      <p id="engineStatusText">Connecting to Local Engine...</p>
-    </div>
-    <div class="top-actions">
-      <button class="sm-btn accent" id="installAppBtn" style="display:none;">Install</button>
-      <div class="speed-pill" id="topSpeed">0 B/s</div>
-      <button class="icon-btn" id="themeToggle" title="Dark / Light Mode">☀️</button>
-    </div>
-  </header>
+  <div class="app-shell">
 
-  <main class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"/>
+            <polyline points="7 11 12 16 17 11"/>
+            <path d="M4 20h16"/>
+          </svg>
+        </span>
+        <h1 class="brand-name">DLOAD X</h1>
+      </div>
 
+      <div class="header-actions">
+        <button class="install-btn" id="installAppBtn">Install</button>
+        <div class="status-chip" id="engineChip" title="Local Engine Status">
+          <span class="status-dot" id="engineDot"></span>
+          <span id="engineText">Offline</span>
+        </div>
+        <button class="icon-btn" id="openSettingsBtn" aria-label="Settings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Offline Notice -->
     <div class="offline-banner" id="offlineBanner">
-      <strong>Local Engine Offline:</strong> Termux തുറന്ന് <code>cd ~/dload-x-web && python app.py</code> റൺ ചെയ്യുക. ഓൺ ആകുന്ന നിമിഷം തനിയെ കണക്ട് ആകും.
+      <svg width="18" height="18" style="flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <div>
+        <strong>Engine Offline:</strong> Start Termux and run <code>python ~/dload-x-web/app.py</code>
+      </div>
     </div>
 
-    <section id="sec-dashboard" class="section active">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">URL Paste & Download</span>
-          <span class="muted">Share Ready</span>
-        </div>
-        <div class="url-row">
-          <div class="input-wrap">
-            <input type="url" id="urlInput" class="url-input" placeholder="Paste YouTube, IG, FB, X, Threads, Pinterest or Direct URL..." />
-            <button class="paste-btn" id="pasteBtn">PASTE</button>
-          </div>
-        </div>
-        <div class="controls-row">
-          <select id="qualitySelect" class="select-box">
-            <option value="best">Best Video Quality (MP4)</option>
-            <option value="1080">Full HD 1080p (MP4)</option>
-            <option value="720">HD 720p (MP4)</option>
-            <option value="480">Data Saver 480p (MP4)</option>
-            <option value="audio">Audio Only (MP3)</option>
-          </select>
-          <button class="primary-btn" id="downloadBtn">Download Now</button>
-        </div>
-        <div class="platform-badges">
-          <span class="p-badge">YouTube</span>
-          <span class="p-badge">Facebook</span>
-          <span class="p-badge">Instagram</span>
-          <span class="p-badge">Twitter / X</span>
-          <span class="p-badge">Threads</span>
-          <span class="p-badge">Pinterest</span>
-          <span class="p-badge">Direct Files</span>
-        </div>
+    <!-- URL Input & Quality Card -->
+    <section class="panel">
+      <div class="url-box">
+        <input
+          type="url"
+          id="urlInput"
+          class="url-input"
+          placeholder="Paste video link"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="paste-chip" id="pasteBtn" type="button">PASTE</button>
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-card" onclick="openDownloadsFilter('ACTIVE')">
-          <div class="stat-label">Active Downloads</div>
-          <div class="stat-value c-accent" id="statActive">0</div>
-        </div>
-        <div class="stat-card" onclick="openDownloadsFilter('ACTIVE')">
-          <div class="stat-label">Download Speed</div>
-          <div class="stat-value" id="statSpeed">0 B/s</div>
-        </div>
-        <div class="stat-card" onclick="openDownloadsFilter('COMPLETED')">
-          <div class="stat-label">Completed</div>
-          <div class="stat-value c-success" id="statCompleted">0</div>
-        </div>
-        <div class="stat-card" onclick="openDownloadsFilter('FAILED')">
-          <div class="stat-label">Failed</div>
-          <div class="stat-value c-danger" id="statFailed">0</div>
-        </div>
+      <div class="quality-grid" id="qualityGrid">
+        <button class="q-pill" type="button" data-quality="1080">1080p</button>
+        <button class="q-pill" type="button" data-quality="720">720p</button>
+        <button class="q-pill active" type="button" data-quality="best">Best</button>
+        <button class="q-pill" type="button" data-quality="audio">MP3</button>
       </div>
 
-      <div class="card" id="activePanel" style="display:none;">
-        <div class="card-header">
-          <span class="card-title">Active Downloads</span>
-          <span class="muted" id="activeCountLabel"></span>
-        </div>
-        <div class="item-list" id="dashboardActiveList"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">Storage Overview</span>
-          <span class="muted" id="storagePercentText">0% Used</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="storageBar" style="width:0%"></div>
-        </div>
-        <div class="dl-meta" style="justify-content:space-between; margin-top:6px;">
-          <span id="storageAppText">DLOAD X: 0 B (0 files)</span>
-          <span id="storageFreeText">Free: 0 GB</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">Quick Categories</span>
-        </div>
-        <div class="cat-grid" id="quickCategoriesGrid"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">Recent Files</span>
-          <button class="sm-btn" onclick="switchTab('files')">View All</button>
-        </div>
-        <div class="item-list" id="recentFilesList">
-          <p class="muted">No completed files yet.</p>
-        </div>
-      </div>
+      <button class="download-btn" id="downloadBtn" type="button">
+        <span id="downloadBtnText">Download</span>
+      </button>
     </section>
 
-    <section id="sec-downloads" class="section">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">Downloads Manager</span>
-          <button class="sm-btn danger" id="clearFailedBtn">Clear Failed</button>
-        </div>
-        <div class="filter-row" id="dlFilterRow">
-          <button class="filter-pill active" data-filter="ALL">All</button>
-          <button class="filter-pill" data-filter="ACTIVE">Active</button>
-          <button class="filter-pill" data-filter="COMPLETED">Completed</button>
-          <button class="filter-pill" data-filter="FAILED">Failed</button>
-        </div>
-        <div class="item-list" id="allDownloadsList"></div>
+    <!-- Downloads Card -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Downloads</h2>
+        <button class="clear-btn" id="clearBtn" type="button">Clear</button>
       </div>
+      <div class="dl-list" id="downloadsList"></div>
     </section>
 
-    <section id="sec-files" class="section">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">Downloaded Files</span>
-        </div>
-        <input type="text" id="fileSearchInput" class="url-input" style="padding-right:14px; margin-bottom:10px;" placeholder="Search downloaded files..." />
-        <div class="filter-row" id="fileCatRow">
-          <button class="filter-pill active" data-cat="ALL">All</button>
-          <button class="filter-pill" data-cat="VIDEO">Videos</button>
-          <button class="filter-pill" data-cat="AUDIO">Audio</button>
-          <button class="filter-pill" data-cat="IMAGE">Images</button>
-          <button class="filter-pill" data-cat="DOCUMENT">Docs</button>
-          <button class="filter-pill" data-cat="ARCHIVE">Archives</button>
-          <button class="filter-pill" data-cat="APK">APKs</button>
-        </div>
-        <div class="item-list" id="filesExplorerList"></div>
-      </div>
-    </section>
+  </div>
 
-    <section id="sec-settings" class="section">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">App Settings</span>
-        </div>
-        <div class="item-list">
-          <div class="dl-item">
-            <div class="dl-title">Local Engine URL</div>
-            <div class="muted" style="margin-bottom:8px;">Default: http://127.0.0.1:5000</div>
-            <div style="display:flex; gap:8px;">
-              <input type="url" id="engineUrlInput" class="url-input" style="padding:10px 12px;" />
-              <button class="sm-btn accent" id="saveEngineUrlBtn">Save</button>
-            </div>
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title">Settings</h3>
+        <button class="icon-btn" id="closeSettingsBtn" aria-label="Close">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="setting-block">
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Auto-Save to Gallery</div>
+            <div class="setting-hint">Push finished downloads directly to phone Gallery</div>
           </div>
-          <div class="dl-item" style="display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div class="dl-title">Theme Mode</div>
-              <div class="muted">Switch between Dark Mode and Light Mode</div>
-            </div>
-            <button class="sm-btn accent" id="settingsThemeBtn">Toggle Theme</button>
-          </div>
-          <div class="dl-item">
-            <div class="dl-title">Default Quality</div>
-            <div class="muted" style="margin-bottom:8px;">Applied automatically for pasted & shared links</div>
-            <select id="defaultQualitySelect" class="select-box" style="width:100%;">
-              <option value="best">Best Video Quality (MP4)</option>
-              <option value="1080">Full HD 1080p (MP4)</option>
-              <option value="720">HD 720p (MP4)</option>
-              <option value="480">Data Saver 480p (MP4)</option>
-              <option value="audio">Audio Only (MP3)</option>
-            </select>
-          </div>
-          <div class="dl-item">
-            <div class="dl-title">Save Directory</div>
-            <div class="muted" id="settingsSaveDir" style="word-break:break-all; margin-top:4px;">Waiting for engine...</div>
-          </div>
+          <button class="switch-btn on" id="autoGallerySwitch" type="button" aria-label="Auto-Save to Gallery"></button>
         </div>
       </div>
-    </section>
 
-  </main>
+      <div class="setting-block">
+        <div class="setting-label">Local Engine URL</div>
+        <div class="setting-hint">Default: http://127.0.0.1:5000</div>
+        <div class="engine-row">
+          <input type="url" id="engineUrlInput" class="engine-input" />
+          <button class="save-mini-btn" id="saveEngineBtn" type="button">Save</button>
+        </div>
+      </div>
 
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
-      <span class="nav-icon">🏠</span><span>Dashboard</span>
-    </button>
-    <button class="nav-btn" data-tab="downloads" onclick="switchTab('downloads')">
-      <span class="nav-icon">⬇️</span><span>Downloads</span>
-    </button>
-    <button class="nav-btn" data-tab="files" onclick="switchTab('files')">
-      <span class="nav-icon">📁</span><span>Files</span>
-    </button>
-    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
-      <span class="nav-icon">⚙️</span><span>Settings</span>
-    </button>
-  </nav>
+      <div class="setting-block">
+        <div class="setting-label">Storage Overview</div>
+        <div class="setting-hint tabular" id="storageSummary">Waiting for local engine...</div>
+        <div class="setting-hint" id="saveDirText"></div>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
     let API_BASE = (localStorage.getItem('dloadx_engine_url') || 'http://127.0.0.1:5000').replace(/\/+$/, '');
-    let latestData = { stats: {}, storage: {}, categories: {}, downloads: [] };
-    let dlFilter = 'ALL';
-    let fileCatFilter = 'ALL';
+    let selectedQuality = localStorage.getItem('dloadx_quality') || 'best';
+    let autoGallerySave = localStorage.getItem('dloadx_auto_gallery') !== 'false';
+    let latestData = { stats: {}, storage: {}, downloads: [] };
     let engineOnline = false;
     let pendingSharedUrl = null;
+    let isSubmitting = false;
+    let toastTimer = null;
 
-    const CAT_META = [
-      { key: 'VIDEO', label: 'Videos', icon: '🎬' },
-      { key: 'AUDIO', label: 'Audio', icon: '🎵' },
-      { key: 'IMAGE', label: 'Images', icon: '🖼️' },
-      { key: 'DOCUMENT', label: 'Docs', icon: '📄' },
-      { key: 'ARCHIVE', label: 'Archives', icon: '🗜️' },
-      { key: 'APK', label: 'APKs', icon: '📦' }
-    ];
+    const pendingGalleryIds = new Set();
+    const savedGalleryIds = new Set();
+    const activeSaveIds = new Set();
+
+    const RING_RADIUS = 24;
+    const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
     function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2800);
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
     function escapeHtml(str) {
@@ -443,11 +888,48 @@
     }
 
     function formatSpeed(bps) {
-      return formatBytes(bps) + '/s';
+      const n = Number(bps || 0);
+      if (n <= 0) return '';
+      return formatBytes(n) + '/s';
     }
 
+    /* Quality Pills */
+    function syncQualityPills() {
+      const valid = ['1080', '720', 'best', 'audio'];
+      if (!valid.includes(selectedQuality)) selectedQuality = 'best';
+      document.querySelectorAll('#qualityGrid .q-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.quality === selectedQuality);
+      });
+    }
+    syncQualityPills();
+
+    document.querySelectorAll('#qualityGrid .q-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedQuality = btn.dataset.quality;
+        localStorage.setItem('dloadx_quality', selectedQuality);
+        syncQualityPills();
+      });
+    });
+
+    /* Settings Modal */
+    const settingsModal = document.getElementById('settingsModal');
+    document.getElementById('openSettingsBtn').addEventListener('click', () => settingsModal.classList.add('open'));
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) settingsModal.classList.remove('open');
+    });
+
+    const autoGallerySwitch = document.getElementById('autoGallerySwitch');
+    autoGallerySwitch.classList.toggle('on', autoGallerySave);
+    autoGallerySwitch.addEventListener('click', () => {
+      autoGallerySave = !autoGallerySave;
+      localStorage.setItem('dloadx_auto_gallery', String(autoGallerySave));
+      autoGallerySwitch.classList.toggle('on', autoGallerySave);
+      showToast(autoGallerySave ? 'Auto-Save to Gallery enabled' : 'Auto-Save to Gallery disabled');
+    });
+
     document.getElementById('engineUrlInput').value = API_BASE;
-    document.getElementById('saveEngineUrlBtn').addEventListener('click', () => {
+    document.getElementById('saveEngineBtn').addEventListener('click', () => {
       const val = document.getElementById('engineUrlInput').value.trim().replace(/\/+$/, '');
       if (!val.startsWith('http')) {
         showToast('Enter a valid http:// URL');
@@ -459,108 +941,136 @@
       fetchDashboard();
     });
 
-    function setEngineState(isOnline) {
-      engineOnline = isOnline;
-      document.getElementById('engineDot').classList.toggle('online', isOnline);
-      document.getElementById('engineStatusText').textContent = isOnline
-        ? 'One Link. Every File. Complete Control.'
-        : 'Local Engine Offline (Start Termux)';
-      document.getElementById('offlineBanner').classList.toggle('show', !isOnline);
+    function setEngineState(online) {
+      engineOnline = online;
+      document.getElementById('engineDot').classList.toggle('online', online);
+      document.getElementById('engineText').textContent = online ? 'Online' : 'Offline';
+      document.getElementById('offlineBanner').classList.toggle('show', !online);
     }
 
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('dloadx_theme', theme);
-      document.getElementById('themeToggle').textContent = theme === 'dark' ? '☀️' : '🌙';
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0F0F0F' : '#FFFFFF');
-    }
-    applyTheme(localStorage.getItem('dloadx_theme') || 'dark');
+    /* Auto-Save to Gallery via Blob / Download Manager */
+    async function saveToGallery(item, isAuto = false) {
+      if (!item || !item.id || activeSaveIds.has(item.id)) return;
+      activeSaveIds.add(item.id);
+      const fileUrl = `${API_BASE}/api/file/${item.id}`;
+      const filename = item.filename || `${(item.title || 'dloadx_media').replace(/[\\/*?:"<>|]/g, '_')}.mp4`;
 
-    function toggleTheme() {
-      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    }
-    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
-    document.getElementById('settingsThemeBtn').addEventListener('click', toggleTheme);
-
-    const savedQuality = localStorage.getItem('dloadx_quality') || 'best';
-    document.getElementById('qualitySelect').value = savedQuality;
-    document.getElementById('defaultQualitySelect').value = savedQuality;
-    document.getElementById('defaultQualitySelect').addEventListener('change', (e) => {
-      localStorage.setItem('dloadx_quality', e.target.value);
-      document.getElementById('qualitySelect').value = e.target.value;
-      showToast('Default quality updated');
-    });
-
-    function switchTab(tab) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.getElementById('sec-' + tab).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === tab);
-      });
-    }
-
-    function openDownloadsFilter(filter) {
-      dlFilter = filter;
-      document.querySelectorAll('#dlFilterRow .filter-pill').forEach(p => {
-        p.classList.toggle('active', p.dataset.filter === filter);
-      });
-      switchTab('downloads');
-      renderDownloadsList();
-    }
-
-    function openCategoryFiles(cat) {
-      fileCatFilter = cat;
-      document.querySelectorAll('#fileCatRow .filter-pill').forEach(p => {
-        p.classList.toggle('active', p.dataset.cat === cat);
-      });
-      switchTab('files');
-      renderFilesList();
+      try {
+        showToast(isAuto ? 'Saving to Gallery...' : 'Downloading to Gallery...');
+        if (!item.total_bytes || item.total_bytes <= 250 * 1024 * 1024) {
+          const res = await fetch(fileUrl);
+          if (!res.ok) throw new Error();
+          const blob = await res.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = filename;
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+        } else {
+          const a = document.createElement('a');
+          a.href = fileUrl;
+          a.download = filename;
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+        savedGalleryIds.add(item.id);
+        renderDownloads();
+        showToast('Saved to Gallery');
+      } catch {
+        const a = document.createElement('a');
+        a.href = fileUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } finally {
+        activeSaveIds.delete(item.id);
+      }
     }
 
+    function saveById(id) {
+      const item = latestData.downloads.find(d => d.id === id);
+      if (item) saveToGallery(item, false);
+    }
+
+    /* Paste Button */
     document.getElementById('pasteBtn').addEventListener('click', async () => {
       try {
-        const text = await navigator.clipboard.readText();
-        if (text) {
-          document.getElementById('urlInput').value = extractFirstUrl(text) || text.trim();
-          showToast('URL Pasted');
+        const clip = await navigator.clipboard.readText();
+        const url = extractFirstUrl(clip) || (clip || '').trim();
+        if (url) {
+          document.getElementById('urlInput').value = url;
+          showToast('Link pasted');
+        } else {
+          showToast('Clipboard is empty');
         }
       } catch {
-        showToast('Clipboard permission unavailable — paste manually');
+        showToast('Paste manually into the field');
       }
     });
 
+    /* One-Tap Download */
     async function startDownload(overrideUrl = null) {
+      if (isSubmitting) return false;
       const input = document.getElementById('urlInput');
-      const raw = overrideUrl !== null ? overrideUrl : input.value.trim();
-      const url = extractFirstUrl(raw);
-      const quality = document.getElementById('qualitySelect').value;
+      const btn = document.getElementById('downloadBtn');
+      const btnText = document.getElementById('downloadBtnText');
 
+      let raw = overrideUrl !== null ? overrideUrl : input.value.trim();
+
+      if (!raw && overrideUrl === null) {
+        try {
+          const clip = await navigator.clipboard.readText();
+          const clipUrl = extractFirstUrl(clip);
+          if (clipUrl) {
+            raw = clipUrl;
+            input.value = clipUrl;
+          }
+        } catch {}
+      }
+
+      const url = extractFirstUrl(raw);
       if (!url) {
-        showToast('Please paste a valid URL');
+        input.focus();
+        showToast('Paste a valid link first');
         return false;
       }
+
+      isSubmitting = true;
+      btn.disabled = true;
+      btnText.textContent = 'Starting...';
 
       try {
         const res = await fetch(API_BASE + '/api/download', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url, quality })
+          body: JSON.stringify({ url, quality: selectedQuality })
         });
         const data = await res.json();
         if (!res.ok) {
           showToast(data.error || 'Failed to start download');
           return false;
         }
+        if (data.id) pendingGalleryIds.add(data.id);
         input.value = '';
         pendingSharedUrl = null;
-        showToast('Download started (' + data.platform + ')');
-        fetchDashboard();
+        showToast('Download started');
+        await fetchDashboard();
         return true;
       } catch {
         setEngineState(false);
-        showToast('Termux-ൽ python app.py ഓൺ ആക്കുക');
+        showToast('Local engine is offline');
         return false;
+      } finally {
+        isSubmitting = false;
+        btn.disabled = false;
+        btnText.textContent = 'Download';
       }
     }
 
@@ -569,175 +1079,186 @@
       if (e.key === 'Enter') startDownload();
     });
 
+    /* Task Actions */
     async function cancelTask(id) {
+      pendingGalleryIds.delete(id);
       await fetch(API_BASE + '/api/cancel/' + id, { method: 'POST' });
-      showToast('Cancelling...');
+      showToast('Download cancelled');
       fetchDashboard();
     }
 
     async function retryTask(id) {
+      pendingGalleryIds.add(id);
       await fetch(API_BASE + '/api/retry/' + id, { method: 'POST' });
-      showToast('Retrying...');
+      showToast('Retrying download');
       fetchDashboard();
     }
 
-    async function deleteTask(id) {
-      await fetch(API_BASE + '/api/delete/' + id + '?file=true', { method: 'DELETE' });
-      showToast('Deleted');
+    async function removeTask(id, deleteFile = false) {
+      pendingGalleryIds.delete(id);
+      await fetch(`${API_BASE}/api/delete/${id}?file=${deleteFile ? 'true' : 'false'}`, { method: 'DELETE' });
+      showToast(deleteFile ? 'File deleted' : 'Removed from list');
       fetchDashboard();
     }
 
-    document.getElementById('clearFailedBtn').addEventListener('click', async () => {
-      await fetch(API_BASE + '/api/clear-failed', { method: 'POST' });
-      showToast('Failed downloads cleared');
-      fetchDashboard();
+    /* Clear finished & failed items from list (keeps downloaded files safe on disk) */
+    document.getElementById('clearBtn').addEventListener('click', async () => {
+      const clearable = latestData.downloads.filter(d => d.status === 'COMPLETED' || d.status === 'FAILED');
+      if (!clearable.length) return;
+      try {
+        await Promise.all(
+          clearable.map(d => fetch(`${API_BASE}/api/delete/${d.id}?file=false`, { method: 'DELETE' }))
+        );
+        showToast('Download history cleared');
+        fetchDashboard();
+      } catch {
+        showToast('Unable to clear history');
+      }
     });
 
-    document.querySelectorAll('#dlFilterRow .filter-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        dlFilter = btn.dataset.filter;
-        document.querySelectorAll('#dlFilterRow .filter-pill').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        renderDownloadsList();
-      });
-    });
-
-    document.querySelectorAll('#fileCatRow .filter-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        fileCatFilter = btn.dataset.cat;
-        document.querySelectorAll('#fileCatRow .filter-pill').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        renderFilesList();
-      });
-    });
-
-    document.getElementById('fileSearchInput').addEventListener('input', renderFilesList);
-
-    function renderDownloadCard(item) {
+    /* Render Downloads */
+    function renderDownloadItem(item) {
       const isActive = ['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(item.status);
-      const badgeClass = isActive ? 'st-ACTIVE' : (item.status === 'COMPLETED' ? 'st-COMPLETED' : 'st-FAILED');
-      const sizeText = item.total_bytes > 0
-        ? (isActive ? `${formatBytes(item.downloaded_bytes)} / ${formatBytes(item.total_bytes)}` : formatBytes(item.total_bytes))
-        : (item.downloaded_bytes > 0 ? formatBytes(item.downloaded_bytes) : '');
+      const isCompleted = item.status === 'COMPLETED';
+      const isFailed = item.status === 'FAILED';
 
-      let progressHtml = '';
+      const pct = isCompleted ? 100 : (isFailed ? 0 : Math.min(Math.max(Number(item.progress || 0), 0), 100));
+      const dashOffset = RING_CIRCUMFERENCE * (1 - pct / 100);
+
+      const displayName = item.filename || item.title || 'Downloading media...';
+
+      let subText = '';
       if (isActive) {
-        progressHtml = `
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${item.progress || 0}%"></div>
-          </div>
-          <div class="dl-meta" style="justify-content:space-between;">
-            <span>${item.progress || 0}% • ${escapeHtml(item.status)}</span>
-            <span>${formatSpeed(item.speed)}</span>
-          </div>
+        const dlStr = item.downloaded_bytes > 0 ? formatBytes(item.downloaded_bytes) : '';
+        const totStr = item.total_bytes > 0 ? formatBytes(item.total_bytes) : '';
+        const sizePart = dlStr && totStr ? `${dlStr} / ${totStr}` : (dlStr || (item.status === 'FETCHING' ? 'Fetching media...' : 'Queued'));
+        const speedPart = formatSpeed(item.speed);
+        subText = speedPart ? `${sizePart} • ${speedPart}` : sizePart;
+      } else if (isCompleted) {
+        const sizePart = item.total_bytes > 0 ? formatBytes(item.total_bytes) : '';
+        const doneLabel = savedGalleryIds.has(item.id) ? 'Saved to Gallery' : 'Completed';
+        subText = sizePart ? `${sizePart} • ${doneLabel}` : doneLabel;
+      } else {
+        subText = item.error || 'Download failed';
+      }
+
+      let controlsHtml = '';
+      if (isActive) {
+        controlsHtml = `
+          <button class="ctrl-btn" onclick="cancelTask(${item.id})" aria-label="Cancel Download" title="Cancel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
         `;
-      }
-
-      let errorHtml = '';
-      if (item.status === 'FAILED' && item.error) {
-        errorHtml = `<div style="color:var(--danger); font-size:0.75rem; margin-top:6px;">${escapeHtml(item.error)}</div>`;
-      }
-
-      let actionsHtml = '';
-      if (isActive) {
-        actionsHtml = `<button class="sm-btn danger" onclick="cancelTask(${item.id})">Cancel</button>`;
-      } else if (item.status === 'COMPLETED') {
-        actionsHtml = `
-          <a class="sm-btn accent" href="${API_BASE}/api/file/${item.id}" download>Save / Open</a>
-          <button class="sm-btn danger" onclick="deleteTask(${item.id})">Delete</button>
+      } else if (isCompleted) {
+        controlsHtml = `
+          <button class="ctrl-btn" onclick="saveById(${item.id})" aria-label="Save to Gallery" title="Save to Gallery">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </button>
+          <button class="ctrl-btn danger" onclick="removeTask(${item.id}, false)" aria-label="Remove" title="Remove">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
         `;
       } else {
-        actionsHtml = `
-          <button class="sm-btn accent" onclick="retryTask(${item.id})">Retry</button>
-          <button class="sm-btn danger" onclick="deleteTask(${item.id})">Remove</button>
+        controlsHtml = `
+          <button class="ctrl-btn" onclick="retryTask(${item.id})" aria-label="Retry" title="Retry">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+          </button>
+          <button class="ctrl-btn danger" onclick="removeTask(${item.id}, false)" aria-label="Remove" title="Remove">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
         `;
       }
+
+      const activeBarWidth = Math.max(pct, isActive ? 8 : 0);
+      const bufferWidth = isActive ? Math.min(20, Math.max(0, 100 - activeBarWidth)) : 0;
+
+      const barHtml = isCompleted
+        ? `<div class="wide-fill done"></div>`
+        : isFailed
+          ? `<div class="wide-fill failed" style="width:100%;"></div>`
+          : `<div class="wide-fill" style="width:${activeBarWidth}%;"></div>${bufferWidth > 0 ? `<div class="wide-buffer" style="width:${bufferWidth}%;"></div>` : ''}`;
 
       return `
         <div class="dl-item">
           <div class="dl-top">
-            <div>
-              <div class="dl-title">${escapeHtml(item.title)}</div>
-              <div class="dl-meta">
-                <span>${escapeHtml(item.platform)}</span>
-                <span>• ${escapeHtml(item.category)}</span>
-                ${sizeText ? `<span>• ${sizeText}</span>` : ''}
-              </div>
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 58 58">
+                <circle class="ring-track" cx="29" cy="29" r="${RING_RADIUS}" />
+                <circle
+                  class="ring-progress ${isFailed ? 'failed' : ''}"
+                  cx="29"
+                  cy="29"
+                  r="${RING_RADIUS}"
+                  stroke-dasharray="${RING_CIRCUMFERENCE.toFixed(2)}"
+                  stroke-dashoffset="${isFailed ? 0 : dashOffset.toFixed(2)}"
+                />
+              </svg>
+              <span class="ring-label tabular ${isFailed ? 'failed' : ''}">${isFailed ? '!' : pct + '%'}</span>
             </div>
-            <span class="status-tag ${badgeClass}">${escapeHtml(item.status)}</span>
+
+            <div class="dl-info">
+              <div class="dl-name" title="${escapeHtml(displayName)}">${escapeHtml(displayName)}</div>
+              <div class="dl-sub tabular ${isFailed ? 'error-text' : ''}">${escapeHtml(subText)}</div>
+            </div>
+
+            <div class="dl-controls">${controlsHtml}</div>
           </div>
-          ${progressHtml}
-          ${errorHtml}
-          <div class="dl-actions">${actionsHtml}</div>
+
+          <div class="wide-bar">${barHtml}</div>
         </div>
       `;
     }
 
-    function renderDashboard() {
-      const { stats, storage, categories, downloads } = latestData;
+    function renderDownloads() {
+      const list = latestData.downloads || [];
+      const container = document.getElementById('downloadsList');
+      const clearBtn = document.getElementById('clearBtn');
 
-      document.getElementById('statActive').textContent = stats.active || 0;
-      document.getElementById('statCompleted').textContent = stats.completed || 0;
-      document.getElementById('statFailed').textContent = stats.failed || 0;
-      const spd = formatSpeed(stats.speed || 0);
-      document.getElementById('statSpeed').textContent = spd;
-      document.getElementById('topSpeed').textContent = spd;
+      const hasClearable = list.some(d => d.status === 'COMPLETED' || d.status === 'FAILED');
+      clearBtn.disabled = !hasClearable;
 
-      document.getElementById('storagePercentText').textContent = (storage.disk_percent || 0) + '% Used';
-      document.getElementById('storageBar').style.width = (storage.disk_percent || 0) + '%';
-      document.getElementById('storageAppText').textContent =
-        `DLOAD X: ${formatBytes(storage.app_used)} (${storage.file_count || 0} files)`;
-      document.getElementById('storageFreeText').textContent =
-        `Free: ${formatBytes(storage.disk_free)}`;
-      document.getElementById('settingsSaveDir').textContent = storage.download_dir || 'Unavailable';
-
-      const activeItems = downloads.filter(d => ['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(d.status));
-      const activePanel = document.getElementById('activePanel');
-      if (activeItems.length > 0) {
-        activePanel.style.display = 'block';
-        document.getElementById('activeCountLabel').textContent = activeItems.length + ' running';
-        document.getElementById('dashboardActiveList').innerHTML = activeItems.map(renderDownloadCard).join('');
-      } else {
-        activePanel.style.display = 'none';
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"/>
+                <polyline points="7 11 12 16 17 11"/>
+                <path d="M4 20h16"/>
+              </svg>
+            </div>
+            <div class="empty-title">No downloads yet</div>
+            <div class="empty-desc">Paste a video link or share directly from any app</div>
+          </div>
+        `;
+        return;
       }
 
-      document.getElementById('quickCategoriesGrid').innerHTML = CAT_META.map(c => `
-        <div class="cat-chip" onclick="openCategoryFiles('${c.key}')">
-          <div>${c.icon}</div>
-          <span class="cat-name">${c.label}</span>
-          <span class="cat-count">${categories[c.key] || 0}</span>
-        </div>
-      `).join('');
-
-      const recent = downloads.filter(d => d.status === 'COMPLETED').slice(0, 5);
-      document.getElementById('recentFilesList').innerHTML = recent.length
-        ? recent.map(renderDownloadCard).join('')
-        : '<p class="muted">No completed files yet. Paste or Share a link to start.</p>';
+      container.innerHTML = list.map(renderDownloadItem).join('');
     }
 
-    function renderDownloadsList() {
-      const list = latestData.downloads.filter(d => {
-        if (dlFilter === 'ACTIVE') return ['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(d.status);
-        if (dlFilter === 'COMPLETED') return d.status === 'COMPLETED';
-        if (dlFilter === 'FAILED') return d.status === 'FAILED';
-        return true;
-      });
-      document.getElementById('allDownloadsList').innerHTML = list.length
-        ? list.map(renderDownloadCard).join('')
-        : '<p class="muted">No downloads in this filter.</p>';
-    }
-
-    function renderFilesList() {
-      const q = (document.getElementById('fileSearchInput').value || '').toLowerCase().trim();
-      const files = latestData.downloads.filter(d => {
-        if (d.status !== 'COMPLETED') return false;
-        if (fileCatFilter !== 'ALL' && d.category !== fileCatFilter) return false;
-        if (q && !(d.title || '').toLowerCase().includes(q) && !(d.platform || '').toLowerCase().includes(q)) return false;
-        return true;
-      });
-      document.getElementById('filesExplorerList').innerHTML = files.length
-        ? files.map(renderDownloadCard).join('')
-        : '<p class="muted">No matching files found.</p>';
+    function renderStorageInfo() {
+      const s = latestData.storage || {};
+      if (!s.disk_total) return;
+      document.getElementById('storageSummary').textContent =
+        `DLOAD X: ${formatBytes(s.app_used)} (${s.file_count || 0} files) • Free: ${formatBytes(s.disk_free)}`;
+      document.getElementById('saveDirText').textContent = s.download_dir || '';
     }
 
     async function fetchDashboard() {
@@ -746,20 +1267,33 @@
         if (!res.ok) throw new Error();
         latestData = await res.json();
         setEngineState(true);
-        renderDashboard();
-        renderDownloadsList();
-        renderFilesList();
+
+        for (const item of latestData.downloads || []) {
+          if (['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(item.status)) {
+            pendingGalleryIds.add(item.id);
+          } else if (item.status === 'COMPLETED' && pendingGalleryIds.has(item.id)) {
+            pendingGalleryIds.delete(item.id);
+            if (autoGallerySave) saveToGallery(item, true);
+          } else if (item.status === 'FAILED') {
+            pendingGalleryIds.delete(item.id);
+          }
+        }
+
+        renderDownloads();
+        renderStorageInfo();
 
         if (pendingSharedUrl) {
-          const toStart = pendingSharedUrl;
+          const urlToRun = pendingSharedUrl;
           pendingSharedUrl = null;
-          startDownload(toStart);
+          startDownload(urlToRun);
         }
       } catch {
         setEngineState(false);
+        renderDownloads();
       }
     }
 
+    /* Handle Android Share Target */
     function handleIncomingShare() {
       const params = new URLSearchParams(window.location.search);
       const candidate = params.get('shared_url') || params.get('shared_text') || params.get('shared_title') || '';
@@ -768,14 +1302,15 @@
         document.getElementById('urlInput').value = sharedUrl;
         window.history.replaceState({}, document.title, window.location.pathname);
         pendingSharedUrl = sharedUrl;
-        showToast('Shared link received!');
+        showToast('Shared link received');
       }
     }
 
     handleIncomingShare();
     fetchDashboard();
-    setInterval(fetchDashboard, 1500);
+    setInterval(fetchDashboard, 1200);
 
+    /* Service Worker & Install Prompt */
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -797,7 +1332,7 @@
       const { outcome } = await deferredPrompt.userChoice;
       if (outcome === 'accepted') {
         installBtn.style.display = 'none';
-        showToast('DLOAD X installed!');
+        showToast('DLOAD X installed');
       }
       deferredPrompt = null;
     });
