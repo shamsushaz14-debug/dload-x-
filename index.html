@@ -2,449 +2,221 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B0F14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#071013" />
   <title>TurboLoad</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-512.png" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>
-    :root,
-    [data-theme="dark"] {
-      --bg: #0B0F14;
-      --card: #121820;
-      --card-border: rgba(255, 255, 255, 0.07);
-      --input-bg: #0C1016;
-      --input-border: rgba(255, 255, 255, 0.1);
-      --chip-bg: #1A232D;
-      --chip-hover: #222E3B;
-      --track-bg: #1E2833;
-      --track-border: rgba(255, 255, 255, 0.08);
-      --accent: #22D3BE;
-      --accent-mid: #14B8A6;
-      --accent-soft: rgba(34, 211, 190, 0.12);
-      --accent-border: rgba(34, 211, 190, 0.3);
-      --accent-glow: rgba(34, 211, 190, 0.22);
-      --bar-fill: linear-gradient(90deg, #0E9384 0%, #16B4A2 100%);
-      --bar-buffer: #63C7BC;
-      --btn-bg: linear-gradient(180deg, #27DEC8 0%, #14B8A6 100%);
-      --btn-text: #041715;
-      --pill-active-bg: linear-gradient(180deg, #27DEC8 0%, #14B8A6 100%);
-      --pill-active-text: #041715;
-      --text: #F2F6FA;
-      --text-secondary: #A6B4C4;
-      --text-muted: #7C8B9B;
-      --text-dim: #5A6978;
-      --warning: #F59E0B;
-      --warning-soft: rgba(245, 158, 11, 0.13);
-      --warning-text: #FCD34D;
-      --danger: #F87171;
-      --danger-soft: rgba(248, 113, 113, 0.13);
-      --danger-text: #FCA5A5;
-      --divider: rgba(255, 255, 255, 0.065);
-      --nav-bg: rgba(14, 19, 26, 0.88);
-      --toast-bg: #1B2530;
-      --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-      --play-bg: linear-gradient(145deg, rgba(34, 211, 190, 0.18) 0%, rgba(13, 148, 136, 0.1) 100%);
+    :root {
+      --bg: #071013;
+      --surface: #0e191d;
+      --surface-2: #142329;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #eef7f6;
+      --muted: #849ca1;
+      --accent: #14d8b4;
+      --accent-dark: #0ea88c;
+      --accent-soft: rgba(20, 216, 180, 0.14);
+      --danger: #ff5c6c;
+      --danger-soft: rgba(255, 92, 108, 0.14);
+      --warn: #f5b942;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --nav-h: 68px;
     }
 
     [data-theme="light"] {
-      --bg: #F4F7FA;
-      --card: #FFFFFF;
-      --card-border: rgba(15, 23, 42, 0.08);
-      --input-bg: #F8FAFC;
-      --input-border: rgba(15, 23, 42, 0.12);
-      --chip-bg: #F1F5F9;
-      --chip-hover: #E2E8F0;
-      --track-bg: #E6EDF4;
-      --track-border: rgba(15, 23, 42, 0.07);
-      --accent: #0D9488;
-      --accent-mid: #0F766E;
-      --accent-soft: rgba(13, 148, 136, 0.1);
-      --accent-border: rgba(13, 148, 136, 0.25);
-      --accent-glow: rgba(13, 148, 136, 0.2);
-      --bar-fill: linear-gradient(90deg, #0D9488 0%, #14B8A6 100%);
-      --bar-buffer: #99E2D8;
-      --btn-bg: linear-gradient(180deg, #14B8A6 0%, #0D9488 100%);
-      --btn-text: #FFFFFF;
-      --pill-active-bg: linear-gradient(180deg, #14B8A6 0%, #0D9488 100%);
-      --pill-active-text: #FFFFFF;
-      --text: #0F172A;
-      --text-secondary: #334155;
-      --text-muted: #64748B;
-      --text-dim: #94A3B8;
-      --warning: #D97706;
-      --warning-soft: rgba(217, 119, 6, 0.11);
-      --warning-text: #B45309;
-      --danger: #DC2626;
-      --danger-soft: rgba(220, 38, 38, 0.09);
-      --danger-text: #B91C1C;
-      --divider: rgba(15, 23, 42, 0.07);
-      --nav-bg: rgba(255, 255, 255, 0.9);
-      --toast-bg: #0F172A;
-      --card-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-      --play-bg: linear-gradient(145deg, rgba(13, 148, 136, 0.13) 0%, rgba(13, 148, 136, 0.06) 100%);
+      --bg: #f1f6f6;
+      --surface: #ffffff;
+      --surface-2: #e7f0ef;
+      --border: rgba(10, 35, 38, 0.1);
+      --text: #0f2428;
+      --muted: #587277;
+      --accent: #0ea88c;
+      --accent-dark: #09856e;
+      --accent-soft: rgba(14, 168, 140, 0.12);
+      --danger: #e03e52;
+      --danger-soft: rgba(224, 62, 82, 0.12);
+      --shadow: 0 8px 24px rgba(10, 35, 38, 0.08);
     }
 
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     }
 
     body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
-      transition: background 0.22s ease, color 0.22s ease;
-      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(var(--nav-h) + 20px);
+      overflow-x: hidden;
     }
 
-    body.has-bulk-bar {
-      padding-bottom: calc(162px + env(safe-area-inset-bottom));
-    }
-
-    .tabular { font-variant-numeric: tabular-nums; }
-
-    .app-shell {
-      max-width: 540px;
+    .app {
+      max-width: 520px;
       margin: 0 auto;
-      padding: calc(14px + env(safe-area-inset-top)) 16px 20px;
+      padding: 14px 16px 24px;
     }
 
     /* Header */
-    .header {
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 2px 2px 15px;
-      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-
-    .brand-icon {
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .brand-name {
-      font-size: 1.28rem;
+      font-size: 21px;
       font-weight: 800;
-      letter-spacing: 0.2px;
+      letter-spacing: -0.3px;
       color: var(--accent);
-      line-height: 1;
     }
 
-    .header-actions {
+    .brand svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2.3;
+    }
+
+    .top-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
-    }
-
-    .speed-chip {
-      display: none;
-      align-items: center;
-      padding: 5px 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      font-size: 0.69rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .speed-chip.show { display: inline-flex; }
-
-    .install-btn {
-      display: none;
-      align-items: center;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Cloud Engine Status Switch */
-    .engine-switch {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      height: 34px;
-      padding: 0 11px 0 8px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      color: var(--danger);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .engine-switch:active { transform: scale(0.95); }
-
-    .engine-switch.online {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-
-    .engine-switch.connecting {
-      background: var(--warning-soft);
-      border-color: rgba(245, 158, 11, 0.35);
-      color: var(--warning-text);
-    }
-
-    .switch-track-mini {
-      width: 28px;
-      height: 16px;
-      border-radius: 999px;
-      background: var(--danger-soft);
-      border: 1px solid rgba(248, 113, 113, 0.35);
-      position: relative;
-      transition: all 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .switch-track-mini::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--danger);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .engine-switch.online .switch-track-mini {
-      background: var(--accent);
-      border-color: transparent;
-    }
-
-    .engine-switch.online .switch-track-mini::after {
-      background: var(--btn-text);
-      transform: translateX(12px);
-    }
-
-    .engine-switch.connecting .switch-track-mini {
-      background: var(--warning-soft);
-      border-color: rgba(245, 158, 11, 0.45);
-    }
-
-    .engine-switch.connecting .switch-track-mini::after {
-      background: var(--warning);
-      transform: translateX(6px);
-      animation: pulseDot 0.8s infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 1; }
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .spin { animation: spin 0.9s linear infinite; }
-
-    .theme-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      color: var(--text-secondary);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: transform 0.15s, border-color 0.18s, color 0.18s;
-    }
-
-    .theme-btn:active {
-      transform: scale(0.92);
-      color: var(--accent);
-    }
-
-    /* Alert / Recovery Cards */
-    .banner-card {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-radius: 16px;
-      padding: 11px 13px;
-      margin-bottom: 12px;
-    }
-
-    .banner-card.show { display: flex; }
-
-    .banner-card.offline {
-      background: var(--danger-soft);
-      border: 1px solid rgba(248, 113, 113, 0.3);
-    }
-
-    .banner-card.waking {
-      background: var(--warning-soft);
-      border: 1px solid rgba(245, 158, 11, 0.32);
-    }
-
-    .banner-card.recovery {
-      background: var(--warning-soft);
-      border: 1px solid rgba(245, 158, 11, 0.32);
-    }
-
-    .banner-info { min-width: 0; flex: 1; }
-
-    .banner-title {
-      font-size: 0.8rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .banner-card.offline .banner-title { color: var(--danger-text); }
-    .banner-card.waking .banner-title,
-    .banner-card.recovery .banner-title { color: var(--warning-text); }
-
-    .banner-desc {
-      font-size: 0.71rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .banner-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .mini-cta {
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border: none;
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
-
-    .mini-cta.ghost {
-      background: var(--chip-bg);
-      color: var(--text-secondary);
-      border: 1px solid var(--card-border);
-    }
-
-    .mini-cta:active { transform: scale(0.95); }
-
-    /* Tab Sections */
-    .tab-section {
-      display: none;
-      animation: fadeUp 0.2s ease;
-    }
-
-    .tab-section.active { display: block; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Panels */
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--card-shadow);
-      transition: background 0.22s ease, border-color 0.22s ease;
-    }
-
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--divider);
       gap: 10px;
     }
 
-    .panel-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-
-    .panel-head-actions {
+    .mode-pill {
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-
-    .panel-action {
-      background: none;
-      border: none;
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 700;
+      padding: 5px 10px 5px 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       cursor: pointer;
-      padding: 4px 7px;
-      border-radius: 8px;
-      transition: background 0.15s, opacity 0.15s;
+      user-select: none;
     }
 
-    .panel-action.active-pill {
+    .mode-pill.on {
+      border-color: rgba(20, 216, 180, 0.45);
       background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
     }
 
-    .panel-action:active { background: var(--accent-soft); }
-    .panel-action:disabled { opacity: 0.35; cursor: default; }
+    .switch-track {
+      width: 34px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      position: relative;
+      transition: background 0.2s;
+    }
 
-    /* URL Input Box */
-    .url-box {
+    .mode-pill.on .switch-track {
+      background: var(--accent);
+    }
+
+    .switch-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s;
+    }
+
+    .mode-pill.on .switch-thumb {
+      transform: translateX(14px);
+    }
+
+    .mode-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 24px;
+    }
+
+    .mode-pill.on .mode-label {
+      color: var(--accent);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* Status strip */
+    .server-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(20, 216, 180, 0.3);
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .server-banner.show {
+      display: flex;
+    }
+
+    .server-banner.error {
+      background: var(--danger-soft);
+      border-color: rgba(255, 92, 108, 0.35);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .input-wrap {
       display: flex;
       align-items: center;
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
-      border-radius: 13px;
-      padding: 3px 5px 3px 13px;
-      margin-bottom: 11px;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px 6px 6px 14px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
     }
 
-    .url-box:focus-within {
+    .input-wrap:focus-within {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     .url-input {
@@ -453,1081 +225,553 @@
       border: none;
       outline: none;
       color: var(--text);
-      font-size: 0.9rem;
-      padding: 10px 6px 10px 0;
+      font-size: 14px;
       min-width: 0;
     }
 
-    .url-input::placeholder { color: var(--text-dim); }
-
-    .paste-chip {
-      background: var(--chip-bg);
-      color: var(--accent);
-      border: 1px solid var(--card-border);
-      border-radius: 9px;
-      padding: 7px 10px;
-      font-size: 0.71rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.15s, background 0.15s;
+    .url-input::placeholder {
+      color: var(--muted);
     }
 
-    .paste-chip:active {
-      transform: scale(0.94);
-      background: var(--chip-hover);
-    }
-
-    /* Duplicate Warning Strip */
-    .dup-alert {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--warning-soft);
-      border: 1px solid rgba(245, 158, 11, 0.32);
-      border-radius: 12px;
-      padding: 9px 11px;
-      margin-bottom: 11px;
-    }
-
-    .dup-alert.show { display: flex; }
-
-    .dup-text {
-      font-size: 0.74rem;
-      color: var(--warning-text);
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .dup-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 0.71rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* Download Preview Card */
-    .preview-card {
-      display: none;
-      align-items: center;
-      gap: 11px;
-      background: var(--input-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 10px;
-      margin-bottom: 12px;
-      animation: fadeUp 0.18s ease;
-    }
-
-    .preview-card.show { display: flex; }
-
-    .preview-thumb-box {
-      width: 78px;
-      height: 50px;
+    .paste-btn {
+      padding: 8px 12px;
       border-radius: 10px;
-      background: var(--chip-bg);
-      overflow: hidden;
-      position: relative;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
+      border: 1px solid rgba(20, 216, 180, 0.35);
+      background: var(--accent-soft);
       color: var(--accent);
-    }
-
-    .preview-thumb-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .preview-dur-badge {
-      position: absolute;
-      bottom: 3px;
-      right: 4px;
-      background: rgba(0, 0, 0, 0.78);
-      color: #FFF;
-      font-size: 0.6rem;
+      font-size: 12px;
       font-weight: 700;
-      padding: 2px 5px;
-      border-radius: 5px;
+      letter-spacing: 0.4px;
+      cursor: pointer;
     }
 
-    .preview-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .preview-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      line-height: 1.25;
-      margin-bottom: 4px;
-    }
-
-    .preview-tags {
-      display: flex;
-      flex-wrap: wrap;
+    .yt-hint {
+      display: none;
       align-items: center;
       gap: 6px;
-      font-size: 0.7rem;
-      color: var(--text-muted);
+      font-size: 12px;
+      color: var(--accent);
+      margin: -4px 0 10px 4px;
       font-weight: 600;
     }
 
-    .preview-pill {
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 0.66rem;
-      font-weight: 700;
+    .yt-hint.show {
+      display: flex;
     }
 
-    /* Quality Pills */
-    .quality-grid {
+    .quality-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
 
-    .q-pill {
-      background: var(--chip-bg);
-      color: var(--text-secondary);
-      border: 1px solid var(--card-border);
-      border-radius: 11px;
-      padding: 8px 6px;
-      font-size: 0.79rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      text-align: center;
-    }
-
-    .q-pill:active { transform: scale(0.95); }
-
-    .q-pill.active {
-      background: var(--pill-active-bg);
-      color: var(--pill-active-text);
-      border-color: transparent;
-      box-shadow: 0 3px 12px var(--accent-glow);
-    }
-
-    /* Compact Download Button */
-    .download-row { display: flex; justify-content: center; }
-
-    .download-btn {
-      width: 100%;
-      height: 42px;
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border: none;
+    .q-btn {
+      padding: 10px 6px;
       border-radius: 12px;
-      padding: 0 18px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      box-shadow: 0 5px 16px var(--accent-glow);
-      transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
-    }
-
-    .download-btn:active { transform: scale(0.98); filter: brightness(0.95); }
-    .download-btn:disabled { opacity: 0.7; cursor: wait; }
-
-    /* Compact Metrics Grid */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-      margin-bottom: 14px;
-    }
-
-    .metric-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 17px;
-      padding: 12px 13px;
-      cursor: pointer;
-      box-shadow: var(--card-shadow);
-      transition: border-color 0.18s, transform 0.15s;
-    }
-
-    .metric-card:active {
-      transform: scale(0.97);
-      border-color: var(--accent-border);
-    }
-
-    .metric-label {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .metric-val {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.1;
-    }
-
-    .metric-val.teal { color: var(--accent); }
-    .metric-val.danger { color: var(--danger); }
-
-    /* Filter Pills Row */
-    .filter-row {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding: 12px 0 4px;
-      scrollbar-width: none;
-    }
-
-    .filter-row::-webkit-scrollbar { display: none; }
-
-    .filter-pill {
-      background: var(--chip-bg);
-      color: var(--text-muted);
-      border: 1px solid var(--card-border);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.16s;
+      transition: all 0.18s;
     }
 
-    .filter-pill.active {
-      background: var(--pill-active-bg);
-      color: var(--pill-active-text);
-      border-color: transparent;
-      box-shadow: 0 3px 10px var(--accent-glow);
-    }
-
-    /* Search Input */
-    .search-box {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
-      border-radius: 13px;
-      padding: 0 13px;
-      margin-top: 12px;
-    }
-
-    .search-box:focus-within { border-color: var(--accent); }
-
-    .search-box input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text);
-      padding: 10px 0;
-      font-size: 0.86rem;
-    }
-
-    .search-box input::placeholder { color: var(--text-dim); }
-
-    /* Download & Media List */
-    .dl-list { display: flex; flex-direction: column; }
-
-    .dl-item {
-      padding: 13px 0;
-      border-bottom: 1px solid var(--divider);
-      transition: background 0.15s;
-    }
-
-    .dl-item.selected {
-      background: var(--accent-soft);
-      margin: 0 -10px;
-      padding: 13px 10px;
-      border-radius: 14px;
-      border-bottom-color: transparent;
-    }
-
-    .dl-item:last-child {
-      padding-bottom: 2px;
-      border-bottom: none;
-    }
-
-    .dl-top {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .dl-top.has-bar { margin-bottom: 10px; }
-
-    /* Bulk Selection Checkbox */
-    .bulk-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      border: 1.8px solid var(--text-dim);
-      background: var(--input-bg);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      cursor: pointer;
-      color: var(--btn-text);
-      transition: all 0.15s;
-    }
-
-    .bulk-check.checked {
+    .q-btn.active {
       background: var(--accent);
+      color: #05201c;
       border-color: var(--accent);
     }
 
-    /* Circular SVG Ring */
-    .ring-wrap {
-      position: relative;
-      width: 50px;
-      height: 50px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-    }
-
-    .ring-svg {
-      width: 50px;
-      height: 50px;
-      transform: rotate(-90deg);
-    }
-
-    .ring-track {
-      fill: none;
-      stroke: var(--track-bg);
-      stroke-width: 4.5;
-    }
-
-    .ring-progress {
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 4.5;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.35s ease;
-    }
-
-    .ring-progress.paused { stroke: var(--warning); }
-    .ring-progress.failed { stroke: var(--danger); }
-
-    .ring-label {
-      position: absolute;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-
-    .ring-label.paused { color: var(--warning); }
-    .ring-label.failed { color: var(--danger); font-size: 0.85rem; }
-
-    /* Video Square Play Button with Thumbnail Support */
-    .square-play-btn {
-      width: 52px;
-      height: 52px;
-      border-radius: 13px;
-      background: var(--play-bg);
-      border: 1.5px solid var(--accent-border);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.15s ease, border-color 0.18s ease;
-    }
-
-    .square-play-btn:active { transform: scale(0.92); }
-
-    .square-play-btn .thumb-img {
-      position: absolute;
-      inset: 0;
+    .dl-btn {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-    }
-
-    .square-play-btn .thumb-scrim {
-      position: absolute;
-      inset: 0;
-      background: rgba(6, 10, 15, 0.42);
-      z-index: 2;
-      display: grid;
-      place-items: center;
-      color: #FFFFFF;
-    }
-
-    .square-play-btn .play-circle {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.58);
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      display: grid;
-      place-items: center;
-    }
-
-    .square-play-btn .play-tri { margin-left: 2px; }
-
-    .media-type-badge {
-      position: absolute;
-      bottom: 3px;
-      right: 4px;
-      font-size: 0.48rem;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent);
+      color: #05201c;
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.3px;
-      z-index: 3;
-      line-height: 1;
-      background: rgba(0, 0, 0, 0.65);
-      color: #FFF;
-      padding: 2px 4px;
-      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.18s;
     }
 
-    /* Item Details */
-    .dl-info { flex: 1; min-width: 0; }
-    .dl-info.clickable { cursor: pointer; }
+    .dl-btn:active {
+      transform: scale(0.985);
+    }
 
-    .dl-name {
-      font-size: 0.89rem;
+    .dl-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .stat-val.active { color: var(--accent); }
+    .stat-val.failed { color: var(--danger); }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sec-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 13px;
       font-weight: 700;
-      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Task Items */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .task-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .task-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .task-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2.5px solid var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .task-badge.failed {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .task-badge.done {
+      background: var(--accent-soft);
+    }
+
+    .task-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-title {
+      font-size: 14px;
+      font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       margin-bottom: 3px;
     }
 
-    .dl-sub {
-      font-size: 0.74rem;
-      color: var(--text-muted);
+    .task-sub {
+      font-size: 12px;
+      color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .dl-eta {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .task-sub.err {
+      color: var(--danger);
     }
 
-    .dl-sub.paused-text { color: var(--warning); font-weight: 600; }
-    .dl-sub.error-text { color: var(--danger); }
-
-    /* Item Right Controls */
-    .dl-controls {
+    .task-actions {
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
-    .ctrl-btn {
+    .mini-btn {
       width: 32px;
       height: 32px;
-      border-radius: 9px;
-      background: transparent;
-      border: none;
-      color: var(--accent);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: background 0.15s, transform 0.15s;
+      text-decoration: none;
     }
 
-    .ctrl-btn:active {
-      transform: scale(0.9);
-      background: var(--accent-soft);
-    }
-
-    .ctrl-btn.warn-btn { color: var(--warning); }
-    .ctrl-btn.warn-btn:active { background: var(--warning-soft); }
-
-    .ctrl-btn.muted-btn { color: var(--text-dim); }
-    .ctrl-btn.muted-btn:active {
-      color: var(--danger);
-      background: var(--danger-soft);
-    }
-
-    /* Clean Wide Pill Progress Bar */
-    .wide-bar {
-      width: 100%;
-      height: 13px;
-      border-radius: 999px;
-      background: var(--track-bg);
-      border: 1px solid var(--track-border);
-      overflow: hidden;
-      position: relative;
-      display: flex;
-    }
-
-    .wide-bar.compact { height: 10px; margin-top: 8px; }
-
-    .wide-fill {
-      height: 100%;
-      background: var(--bar-fill);
-      transition: width 0.35s ease;
-      border-radius: 999px 0 0 999px;
-    }
-
-    .wide-fill.full { border-radius: 999px; }
-
-    .wide-fill.paused {
-      border-radius: 999px;
-      background: linear-gradient(90deg, #D97706 0%, #F59E0B 100%);
-    }
-
-    .wide-fill.failed {
-      border-radius: 999px;
-      background: linear-gradient(90deg, #DC2626 0%, #EF4444 100%);
-    }
-
-    .wide-buffer {
-      height: 100%;
-      background: var(--bar-buffer);
-      opacity: 0.88;
-      animation: pulseBuffer 1.3s ease-in-out infinite;
-    }
-
-    @keyframes pulseBuffer {
-      0%, 100% { opacity: 0.5; }
-      50% { opacity: 0.92; }
-    }
-
-    /* Floating Bulk Actions Bar */
-    .bulk-bar {
-      position: fixed;
-      bottom: calc(68px + env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translate(-50%, 18px);
-      width: calc(100% - 24px);
-      max-width: 520px;
-      background: var(--card);
-      border: 1px solid var(--accent-border);
-      border-radius: 18px;
-      padding: 10px 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
-      z-index: 70;
-      display: none;
-      flex-direction: column;
-      gap: 9px;
-      opacity: 0;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .bulk-bar.show {
-      display: flex;
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    .bulk-bar-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .bulk-bar-btns {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    .bulk-act {
-      background: var(--chip-bg);
-      color: var(--text);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 8px 4px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    }
-
-    .bulk-act.teal {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
+    .mini-btn.accent {
       color: var(--accent);
+      border-color: rgba(20, 216, 180, 0.35);
+      background: var(--accent-soft);
     }
 
-    .bulk-act.danger {
-      background: var(--danger-soft);
-      border-color: rgba(248, 113, 113, 0.25);
-      color: var(--danger);
+    .mini-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
     }
 
-    .bulk-act:active { transform: scale(0.95); }
-
-    /* Storage Meta */
-    .storage-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      margin-top: 8px;
+    .prog-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin-top: 10px;
     }
 
-    /* Settings Blocks */
-    .setting-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 13px;
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.25s;
     }
 
-    .setting-block {
-      background: var(--input-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 14px;
+    .prog-fill.failed {
+      background: var(--danger);
+      width: 100% !important;
     }
 
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Settings */
     .setting-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
     }
+
+    .setting-row:last-child { border-bottom: none; }
 
     .setting-label {
-      font-size: 0.87rem;
+      font-size: 14px;
       font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .setting-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 0 6px;
+    }
+
+    .text-field {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
       color: var(--text);
+      font-size: 13px;
+      outline: none;
     }
 
-    .setting-hint {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-      line-height: 1.4;
-      word-break: break-all;
-    }
-
-    .update-engine-btn {
+    .sec-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(20, 216, 180, 0.35);
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid var(--accent-border);
-      border-radius: 11px;
-      padding: 8px 13px;
-      font-size: 0.76rem;
+      font-size: 14px;
       font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .update-engine-btn:active { transform: scale(0.95); }
-    .update-engine-btn:disabled { opacity: 0.65; cursor: wait; }
-
-    /* Segmented Theme Picker */
-    .theme-segment {
-      display: inline-flex;
-      background: var(--chip-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 11px;
-      padding: 3px;
-      gap: 3px;
-      flex-shrink: 0;
-    }
-
-    .seg-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .seg-btn.active {
-      background: var(--card);
-      color: var(--accent);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
-    }
-
-    /* Switch */
-    .switch-btn {
-      width: 44px;
-      height: 25px;
-      border-radius: 999px;
-      border: none;
-      background: var(--track-bg);
-      position: relative;
-      cursor: pointer;
-      transition: background 0.2s;
-      flex-shrink: 0;
-    }
-
-    .switch-btn::after {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 19px;
-      height: 19px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
-      transition: transform 0.2s;
-    }
-
-    .switch-btn.on { background: var(--accent-mid); }
-    .switch-btn.on::after { transform: translateX(19px); }
-
-    .engine-row {
-      display: flex;
-      gap: 8px;
       margin-top: 10px;
-    }
-
-    .engine-input {
-      flex: 1;
-      background: var(--card);
-      border: 1px solid var(--input-border);
-      border-radius: 11px;
-      padding: 9px 12px;
-      color: var(--text);
-      font-size: 0.83rem;
-      outline: none;
-      min-width: 0;
-    }
-
-    .engine-input:focus { border-color: var(--accent); }
-
-    .save-mini-btn {
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border: none;
-      border-radius: 11px;
-      padding: 0 15px;
-      font-size: 0.79rem;
-      font-weight: 700;
       cursor: pointer;
     }
 
-    /* Empty State */
-    .empty-state {
-      text-align: center;
-      padding: 30px 12px 16px;
-      color: var(--text-dim);
-    }
-
-    .empty-icon {
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 10px;
-      border-radius: 14px;
-      background: var(--chip-bg);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-    }
-
-    .empty-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 3px;
-    }
-
-    .empty-desc { font-size: 0.75rem; color: var(--text-dim); }
-
-    /* Glass Bottom Navigation */
+    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
-      bottom: 0;
       left: 0;
       right: 0;
-      z-index: 60;
-      background: var(--nav-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid var(--card-border);
+      bottom: 0;
+      height: var(--nav-h);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
       display: flex;
       justify-content: center;
-      padding: 7px 12px calc(9px + env(safe-area-inset-bottom));
+      z-index: 40;
     }
 
     .bottom-nav-inner {
       width: 100%;
-      max-width: 540px;
+      max-width: 520px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      padding: 8px 10px;
     }
 
-    .nav-btn {
-      background: none;
+    .nav-item {
       border: none;
-      color: var(--text-dim);
-      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      font-size: 0.69rem;
+      justify-content: center;
+      gap: 4px;
+      border-radius: 14px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 0;
-      transition: color 0.18s;
+      cursor: pointer;
     }
 
-    .nav-icon-wrap {
-      width: 44px;
-      height: 28px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      position: relative;
-      transition: background 0.2s;
+    .nav-item.active {
+      color: var(--accent);
+      background: var(--accent-soft);
     }
 
-    .nav-btn.active { color: var(--accent); }
-    .nav-btn.active .nav-icon-wrap { background: var(--accent-soft); }
-
-    .nav-badge {
-      position: absolute;
-      top: -2px;
-      right: 4px;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 4px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: var(--btn-text);
-      font-size: 0.6rem;
-      font-weight: 800;
-      display: none;
-      place-items: center;
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
     }
 
-    .nav-badge.show { display: grid; }
-
-    /* Modals */
+    /* 1-Tap YouTube Bridge Sheet */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(6, 9, 14, 0.78);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      z-index: 90;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      z-index: 100;
+      padding: 12px;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      display: flex;
+    }
 
-    .modal-sheet {
+    .bridge-sheet {
       width: 100%;
-      max-width: 520px;
-      background: var(--card);
-      border: 1px solid var(--card-border);
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid rgba(20, 216, 180, 0.3);
       border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      animation: fadeUp 0.18s ease;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      animation: slideUp 0.2s ease-out;
     }
 
-    .modal-head {
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .bridge-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 13px 15px;
-      border-bottom: 1px solid var(--divider);
+      margin-bottom: 12px;
     }
 
-    .modal-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text);
+    .bridge-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .yt-preview {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 14px;
+    }
+
+    .yt-thumb {
+      width: 92px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+
+    .yt-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .yt-copied {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .yt-url-text {
+      font-size: 12px;
+      color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .modal-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .player-stage {
-      background: #000;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 210px;
-      max-height: 60vh;
-    }
-
-    .player-stage video {
-      width: 100%;
-      max-height: 60vh;
-      display: block;
-      background: #000;
-    }
-
-    .player-stage img {
-      max-width: 100%;
-      max-height: 60vh;
-      object-fit: contain;
-      display: block;
-    }
-
-    .audio-stage {
-      width: 100%;
-      padding: 26px 18px;
+    .bridge-grid {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      background: var(--input-bg);
-    }
-
-    .audio-disc {
-      width: 66px;
-      height: 66px;
-      border-radius: 20px;
-      background: var(--accent-soft);
-      border: 1.5px solid var(--accent-border);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-    }
-
-    .audio-stage audio { width: 100%; }
-
-    .modal-body { padding: 15px; }
-
-    .folder-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
+      gap: 9px;
       margin-bottom: 12px;
     }
 
-    .folder-chip {
-      background: var(--chip-bg);
-      color: var(--text-secondary);
-      border: 1px solid var(--card-border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .folder-chip:active {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .player-foot {
+    .bridge-btn {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 11px 14px;
-      border-top: 1px solid var(--divider);
-      flex-wrap: wrap;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
     }
 
-    .player-foot-left {
+    .bridge-btn.primary {
+      background: var(--accent);
+      color: #05201c;
+      border-color: var(--accent);
+    }
+
+    .bridge-btn-left {
+      text-align: left;
+    }
+
+    .bridge-btn-title {
+      font-size: 14px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .bridge-btn-sub {
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    .bridge-footer {
       display: flex;
-      align-items: center;
       gap: 8px;
     }
 
-    .foot-btn {
-      background: var(--chip-bg);
-      color: var(--text);
-      border: 1px solid var(--card-border);
-      padding: 8px 12px;
-      border-radius: 11px;
-      font-size: 0.76rem;
+    .bridge-sub-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .foot-btn.teal {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-
-    .foot-btn.danger {
-      background: var(--danger-soft);
-      border-color: rgba(248, 113, 113, 0.25);
-      color: var(--danger);
     }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: calc(82px + env(safe-area-inset-bottom));
       left: 50%;
-      transform: translate(-50%, 12px);
-      background: var(--toast-bg);
-      color: #F8FAFC;
-      border: 1px solid var(--accent-border);
-      padding: 9px 16px;
+      bottom: calc(var(--nav-h) + 14px);
+      transform: translateX(-50%) translateY(20px);
+      background: #10252a;
+      color: #eef7f6;
+      border: 1px solid rgba(20, 216, 180, 0.45);
+      padding: 10px 16px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      font-size: 13px;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 100;
+      transition: all 0.22s;
+      z-index: 120;
       white-space: nowrap;
       max-width: 90vw;
       overflow: hidden;
@@ -1536,1994 +780,664 @@
 
     .toast.show {
       opacity: 1;
-      transform: translate(-50%, 0);
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-
-  <div class="app-shell">
-
-    <!-- Persistent Top Header -->
-    <header class="header">
+  <div class="app">
+    <!-- Top Bar -->
+    <header class="topbar">
       <div class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-          </svg>
-        </span>
-        <h1 class="brand-name">TurboLoad</h1>
+        <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span>TurboLoad</span>
       </div>
-
-      <div class="header-actions">
-        <button class="install-btn" id="installAppBtn" type="button">Install</button>
-        <div class="speed-chip tabular" id="topSpeedChip">0 B/s</div>
-        <button class="engine-switch" id="enginePowerSwitch" type="button" title="Wake & Connect Cloud Engine">
-          <span class="switch-track-mini"></span>
-          <span id="engineText">Waking</span>
+      <div class="top-actions">
+        <div id="modePill" class="mode-pill on" role="button" tabindex="0" title="Switch Cloud / Local">
+          <div class="switch-track"><div class="switch-thumb"></div></div>
+          <span id="modeLabel" class="mode-label">ON</span>
+        </div>
+        <button id="themeBtn" class="icon-btn" title="Toggle Theme">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
-        <button class="theme-btn" id="headerThemeBtn" type="button" aria-label="Toggle Theme"></button>
       </div>
     </header>
 
-    <!-- Cloud Engine Wake / Offline Banner -->
-    <div class="banner-card waking" id="offlineCard">
-      <div class="banner-info">
-        <div class="banner-title" id="offlineTitle">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
-          </svg>
-          Connecting to Cloud Engine
-        </div>
-        <div class="banner-desc" id="offlineDesc">Free server wakes up in ~30–50 seconds</div>
-      </div>
-      <div class="banner-actions">
-        <button class="mini-cta" id="bannerConnectBtn" type="button">Wake</button>
-      </div>
+    <!-- Cloud Wake Banner -->
+    <div id="serverBanner" class="server-banner">
+      <span id="serverBannerText">Waking up cloud engine...</span>
+      <button class="text-btn" onclick="pingServer(true)">Retry</button>
     </div>
 
-    <!-- Crash Recovery Banner -->
-    <div class="banner-card recovery" id="recoveryCard">
-      <div class="banner-info">
-        <div class="banner-title">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="1 4 1 10 7 10"/>
-            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
-          </svg>
-          Crash Recovery
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="card">
+        <div class="input-wrap">
+          <input id="urlInput" class="url-input" type="url" placeholder="Paste video link" autocomplete="off" />
+          <button id="pasteBtn" class="paste-btn" type="button">PASTE</button>
         </div>
-        <div class="banner-desc" id="recoveryDesc">Interrupted downloads found from previous session</div>
+        <div id="ytHint" class="yt-hint">⚡ YouTube detected — 1-Tap Bridge ready (No Termux needed)</div>
+
+        <div class="quality-row">
+          <button class="q-btn" data-q="1080" type="button">1080p</button>
+          <button class="q-btn" data-q="720" type="button">720p</button>
+          <button class="q-btn active" data-q="best" type="button">Best</button>
+          <button class="q-btn" data-q="audio" type="button">MP3</button>
+        </div>
+
+        <button id="downloadBtn" class="dl-btn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="downloadBtnText">Download</span>
+        </button>
       </div>
-      <div class="banner-actions">
-        <button class="mini-cta" id="restoreQueueBtn" type="button">Restore</button>
-        <button class="mini-cta ghost" id="dismissRecoveryBtn" type="button">Dismiss</button>
-      </div>
-    </div>
 
-    <!-- HOME TAB -->
-    <section id="tab-home" class="tab-section active">
-
-      <div class="panel">
-        <div class="url-box">
-          <input
-            type="url"
-            id="urlInput"
-            class="url-input"
-            placeholder="Paste video link"
-            autocomplete="off"
-            spellcheck="false"
-          />
-          <button class="paste-chip" id="pasteBtn" type="button">PASTE</button>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Active</div>
+          <div id="statActive" class="stat-val active">0</div>
         </div>
-
-        <!-- Duplicate Detection Alert -->
-        <div class="dup-alert" id="dupAlert">
-          <div class="dup-text" id="dupAlertText">This file is already in your downloads</div>
-          <button class="dup-btn" id="dupPlayBtn" type="button">Play Existing</button>
+        <div class="stat-box">
+          <div class="stat-label">Completed</div>
+          <div id="statCompleted" class="stat-val">0</div>
         </div>
-
-        <!-- Download Preview Card -->
-        <div class="preview-card" id="previewCard">
-          <div class="preview-thumb-box" id="previewThumbBox">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <polygon points="6 4 20 12 6 20 6 4"/>
-            </svg>
-          </div>
-          <div class="preview-meta">
-            <div class="preview-title" id="previewTitle">Fetching preview...</div>
-            <div class="preview-tags tabular" id="previewTags">
-              <span class="preview-pill" id="previewPlatform">Detecting</span>
-              <span id="previewSize"></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="quality-grid" id="homeQualityGrid">
-          <button class="q-pill" type="button" data-quality="1080">1080p</button>
-          <button class="q-pill" type="button" data-quality="720">720p</button>
-          <button class="q-pill active" type="button" data-quality="best">Best</button>
-          <button class="q-pill" type="button" data-quality="audio">MP3</button>
-        </div>
-
-        <div class="download-row">
-          <button class="download-btn" id="downloadBtn" type="button">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3v12"/>
-              <polyline points="7 11 12 16 17 11"/>
-              <path d="M4 20h16"/>
-            </svg>
-            <span id="downloadBtnText">Download</span>
-          </button>
+        <div class="stat-box">
+          <div class="stat-label">Failed</div>
+          <div id="statFailed" class="stat-val failed">0</div>
         </div>
       </div>
 
-      <!-- Compact Live Metrics -->
-      <div class="metrics-grid">
-        <div class="metric-card" onclick="openDownloadsTab('ACTIVE')">
-          <div class="metric-label">Active</div>
-          <div class="metric-val teal tabular" id="statActive">0</div>
+      <div class="card">
+        <div class="sec-head">
+          <div class="sec-title">Downloads</div>
+          <button id="clearFailedBtn" class="text-btn" type="button">Clear</button>
         </div>
-        <div class="metric-card" onclick="openDownloadsTab('COMPLETED')">
-          <div class="metric-label">Completed</div>
-          <div class="metric-val tabular" id="statCompleted">0</div>
-        </div>
-        <div class="metric-card" onclick="openDownloadsTab('FAILED')">
-          <div class="metric-label">Failed</div>
-          <div class="metric-val danger tabular" id="statFailed">0</div>
-        </div>
-      </div>
-
-      <!-- Recent / Active Downloads -->
-      <div class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">Downloads</h2>
-          <button class="panel-action" id="homeClearBtn" type="button">Clear</button>
-        </div>
-        <div class="dl-list" id="homeDownloadsList"></div>
-      </div>
-    </section>
-
-    <!-- DOWNLOADS TAB -->
-    <section id="tab-downloads" class="tab-section">
-      <div class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">Queue & History</h2>
-          <div class="panel-head-actions">
-            <button class="panel-action" id="dlSelectToggleBtn" type="button">Select</button>
-            <button class="panel-action" id="dlClearBtn" type="button">Clear</button>
-          </div>
-        </div>
-
-        <div class="filter-row" id="dlFilterRow">
-          <button class="filter-pill active" type="button" data-filter="ALL">All</button>
-          <button class="filter-pill" type="button" data-filter="ACTIVE">Active</button>
-          <button class="filter-pill" type="button" data-filter="COMPLETED">Completed</button>
-          <button class="filter-pill" type="button" data-filter="FAILED">Failed</button>
-        </div>
-
-        <div class="dl-list" id="allDownloadsList"></div>
-      </div>
-    </section>
-
-    <!-- LIBRARY TAB -->
-    <section id="tab-library" class="tab-section">
-
-      <!-- Storage Card -->
-      <div class="panel">
-        <div class="panel-head" style="padding-bottom:8px; border-bottom:none;">
-          <h2 class="panel-title">Cloud Temp Storage</h2>
-          <span class="tabular" style="font-size:0.79rem; font-weight:700; color:var(--accent);" id="storagePctLabel">0% Used</span>
-        </div>
-        <div class="wide-bar compact">
-          <div class="wide-fill full" id="storageFillBar" style="width:0%;"></div>
-        </div>
-        <div class="storage-meta tabular">
-          <span id="storageAppMeta">TurboLoad: 0 B (0 files)</span>
-          <span id="storageFreeMeta">Free: 0 GB</span>
-        </div>
-      </div>
-
-      <!-- Media Files -->
-      <div class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">Media Library</h2>
-          <div class="panel-head-actions">
-            <span class="tabular" style="font-size:0.74rem; font-weight:700; color:var(--text-muted);" id="libraryCountLabel">0 items</span>
-            <button class="panel-action" id="libSelectToggleBtn" type="button">Select</button>
-          </div>
-        </div>
-
-        <div class="search-box">
-          <svg width="15" height="15" style="color:var(--text-dim); flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-          <input type="text" id="librarySearchInput" placeholder="Search videos, audio, files..." />
-        </div>
-
-        <div class="filter-row" id="libCatRow">
-          <button class="filter-pill active" type="button" data-cat="ALL">All</button>
-          <button class="filter-pill" type="button" data-cat="VIDEO">Videos</button>
-          <button class="filter-pill" type="button" data-cat="AUDIO">Audio</button>
-          <button class="filter-pill" type="button" data-cat="IMAGE">Images</button>
-          <button class="filter-pill" type="button" data-cat="DOCUMENT">Docs</button>
-          <button class="filter-pill" type="button" data-cat="APK">APKs</button>
-        </div>
-
-        <div class="dl-list" id="libraryList"></div>
-      </div>
-    </section>
-
-    <!-- SETTINGS TAB -->
-    <section id="tab-settings" class="tab-section">
-      <div class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">Settings</h2>
-        </div>
-
-        <div class="setting-list">
-          <div class="setting-block">
-            <div class="setting-row">
-              <div>
-                <div class="setting-label">Cloud Engine</div>
-                <div class="setting-hint" id="settingsEngineHint">Connecting to Render Cloud Server...</div>
-              </div>
-              <button class="switch-btn" id="settingsEngineSwitch" type="button" aria-label="Wake Cloud Engine"></button>
-            </div>
-          </div>
-
-          <!-- Engine Update (yt-dlp) -->
-          <div class="setting-block">
-            <div class="setting-row">
-              <div>
-                <div class="setting-label">Engine Update (yt-dlp)</div>
-                <div class="setting-hint" id="engineUpdateStatus">Update extractor when sites change</div>
-              </div>
-              <button class="update-engine-btn" id="updateEngineBtn" type="button">
-                <svg id="updateEngineIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="23 4 23 10 17 10"/>
-                  <polyline points="1 20 1 14 7 14"/>
-                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-                </svg>
-                <span id="updateEngineText">Update</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="setting-block">
-            <div class="setting-row">
-              <div>
-                <div class="setting-label">Smart Resume</div>
-                <div class="setting-hint">Auto-resume interrupted downloads when network returns</div>
-              </div>
-              <button class="switch-btn on" id="smartResumeSwitch" type="button" aria-label="Smart Resume"></button>
-            </div>
-          </div>
-
-          <div class="setting-block">
-            <div class="setting-row">
-              <div>
-                <div class="setting-label">Auto-Save to Gallery</div>
-                <div class="setting-hint">Keep ON so finished files download straight to your phone</div>
-              </div>
-              <button class="switch-btn on" id="autoGallerySwitch" type="button" aria-label="Auto-Save to Gallery"></button>
-            </div>
-          </div>
-
-          <div class="setting-block">
-            <div class="setting-row">
-              <div>
-                <div class="setting-label">Appearance</div>
-                <div class="setting-hint">Switch between Dark and Light mode</div>
-              </div>
-              <div class="theme-segment" id="themeSegment">
-                <button class="seg-btn active" type="button" data-theme-val="dark">Dark</button>
-                <button class="seg-btn" type="button" data-theme-val="light">Light</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="setting-block">
-            <div class="setting-label">Default Quality</div>
-            <div class="setting-hint" style="margin-bottom:10px;">Applied for 1-Tap downloads and Share links</div>
-            <div class="quality-grid" id="settingsQualityGrid" style="margin-bottom:0;">
-              <button class="q-pill" type="button" data-quality="1080">1080p</button>
-              <button class="q-pill" type="button" data-quality="720">720p</button>
-              <button class="q-pill active" type="button" data-quality="best">Best</button>
-              <button class="q-pill" type="button" data-quality="audio">MP3</button>
-            </div>
-          </div>
-
-          <div class="setting-block">
-            <div class="setting-label">Cloud Engine URL</div>
-            <div class="setting-hint">Default: https://turboload-backend.onrender.com</div>
-            <div class="engine-row">
-              <input type="url" id="engineUrlInput" class="engine-input" />
-              <button class="save-mini-btn" id="saveEngineBtn" type="button">Save</button>
-            </div>
-          </div>
-
-          <div class="setting-block">
-            <div class="setting-label">Server Directory</div>
-            <div class="setting-hint" id="saveDirText">Waiting for cloud engine...</div>
-          </div>
+        <div id="homeTaskList" class="task-list">
+          <div class="empty-state">No downloads yet. Paste any link above.</div>
         </div>
       </div>
     </section>
 
-  </div>
-
-  <!-- Floating Bulk Actions Bar -->
-  <div class="bulk-bar" id="bulkBar">
-    <div class="bulk-bar-top">
-      <span class="tabular" id="bulkCountText">0 selected</span>
-      <div style="display:flex; gap:10px;">
-        <button class="panel-action" id="bulkSelectAllBtn" type="button">Select All</button>
-        <button class="panel-action" id="bulkCancelBtn" type="button" style="color:var(--text-muted);">Done</button>
+    <!-- DOWNLOADS VIEW -->
+    <section id="view-downloads" class="view">
+      <div class="card">
+        <div class="sec-head">
+          <div class="sec-title">All Downloads</div>
+          <button class="text-btn" type="button" onclick="refreshDashboard()">Refresh</button>
+        </div>
+        <div id="allTaskList" class="task-list">
+          <div class="empty-state">No download history yet.</div>
+        </div>
       </div>
-    </div>
-    <div class="bulk-bar-btns">
-      <button class="bulk-act teal" id="bulkShareBtn" type="button">Share</button>
-      <button class="bulk-act teal" id="bulkGalleryBtn" type="button">Gallery</button>
-      <button class="bulk-act" id="bulkMoveBtn" type="button">Move</button>
-      <button class="bulk-act danger" id="bulkDeleteBtn" type="button">Delete</button>
-    </div>
+    </section>
+
+    <!-- LIBRARY VIEW -->
+    <section id="view-library" class="view">
+      <div class="card">
+        <div class="sec-head">
+          <div class="sec-title">Saved Library</div>
+          <span id="storageLabel" style="font-size:12px;color:var(--muted);">0 files</span>
+        </div>
+        <div id="libraryList" class="task-list">
+          <div class="empty-state">Completed cloud files will appear here for saving to your phone.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS VIEW -->
+    <section id="view-settings" class="view">
+      <div class="card">
+        <div class="sec-head">
+          <div class="sec-title">Engine Settings</div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">YouTube 1-Tap Bridge</div>
+            <div class="setting-desc">Bypass cloud YouTube block without Termux or cookies</div>
+          </div>
+          <div id="bridgeToggle" class="mode-pill on" role="button" tabindex="0">
+            <div class="switch-track"><div class="switch-thumb"></div></div>
+            <span id="bridgeToggleLabel" class="mode-label">ON</span>
+          </div>
+        </div>
+
+        <label class="field-label" for="cloudUrlInput">Cloud Backend URL (Render)</label>
+        <input id="cloudUrlInput" class="text-field" type="url" />
+
+        <label class="field-label" for="localUrlInput">Local Backend URL (Optional Termux)</label>
+        <input id="localUrlInput" class="text-field" type="url" />
+
+        <button class="sec-btn" type="button" onclick="saveSettings()">Save Endpoints</button>
+        <button class="sec-btn" type="button" onclick="updateEngine()">Update Cloud yt-dlp Engine</button>
+      </div>
+    </section>
   </div>
 
   <!-- Bottom Navigation -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
-      <button class="nav-btn active" type="button" data-tab="home" onclick="switchTab('home')">
-        <span class="nav-icon-wrap">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/>
-          </svg>
-        </span>
+      <button class="nav-item active" data-view="home" type="button">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>
         <span>Home</span>
       </button>
-
-      <button class="nav-btn" type="button" data-tab="downloads" onclick="switchTab('downloads')">
-        <span class="nav-icon-wrap">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v12"/>
-            <polyline points="7 11 12 16 17 11"/>
-            <path d="M4 20h16"/>
-          </svg>
-          <span class="nav-badge tabular" id="navActiveBadge">0</span>
-        </span>
+      <button class="nav-item" data-view="downloads" type="button">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>Downloads</span>
       </button>
-
-      <button class="nav-btn" type="button" data-tab="library" onclick="switchTab('library')">
-        <span class="nav-icon-wrap">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="16" rx="3"/>
-            <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"/>
-          </svg>
-        </span>
+      <button class="nav-item" data-view="library" type="button">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>
         <span>Library</span>
       </button>
-
-      <button class="nav-btn" type="button" data-tab="settings" onclick="switchTab('settings')">
-        <span class="nav-icon-wrap">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
-        </span>
+      <button class="nav-item" data-view="settings" type="button">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Settings</span>
       </button>
     </div>
   </nav>
 
-  <!-- Built-In Media Player Modal -->
-  <div class="modal-backdrop" id="playerModal">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <div style="min-width:0;">
-          <div class="modal-title" id="playerTitle">Media Player</div>
-          <div class="modal-sub tabular" id="playerMeta"></div>
+  <!-- 1-Tap YouTube Bridge Modal -->
+  <div id="ytBridgeModal" class="modal-backdrop">
+    <div class="bridge-sheet">
+      <div class="bridge-head">
+        <div class="bridge-title">
+          <span>⚡ YouTube 1-Tap Bridge</span>
         </div>
-        <button class="ctrl-btn muted-btn" id="closePlayerBtn" type="button" aria-label="Close Player">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
+        <button class="mini-btn" type="button" onclick="closeYtBridge()">✕</button>
+      </div>
+
+      <div class="yt-preview">
+        <img id="bridgeThumb" class="yt-thumb" alt="YouTube preview" />
+        <div class="yt-meta">
+          <span id="bridgeStatusBadge" class="yt-copied">Link Copied ✓</span>
+          <div id="bridgeQualityText" style="font-size:13px;font-weight:700;margin-bottom:2px;">Best Quality</div>
+          <div id="bridgeUrlText" class="yt-url-text"></div>
+        </div>
+      </div>
+
+      <div class="bridge-grid">
+        <button class="bridge-btn primary" type="button" onclick="launchBridge('cobalt')">
+          <div class="bridge-btn-left">
+            <span class="bridge-btn-title">1. Open Cobalt (Ad-Free • Fastest)</span>
+            <span class="bridge-btn-sub">Link already copied — just tap Paste & Download</span>
+          </div>
+          <span>↗</span>
+        </button>
+
+        <button class="bridge-btn" type="button" onclick="launchBridge('ssyoutube')">
+          <div class="bridge-btn-left">
+            <span class="bridge-btn-title">2. Auto-Fill Video Bridge (SSYouTube)</span>
+            <span class="bridge-btn-sub">Opens with your YouTube video pre-loaded</span>
+          </div>
+          <span>↗</span>
+        </button>
+
+        <button class="bridge-btn" type="button" onclick="launchBridge('ezmp3')">
+          <div class="bridge-btn-left">
+            <span class="bridge-btn-title">3. Clean MP3 Audio (EzMP3)</span>
+            <span class="bridge-btn-sub">Best for YouTube songs & audio downloads</span>
+          </div>
+          <span>↗</span>
         </button>
       </div>
 
-      <div class="player-stage" id="playerStage"></div>
-
-      <div class="player-foot">
-        <div class="player-foot-left">
-          <button class="foot-btn teal" id="playerShareBtn" type="button">Share</button>
-          <button class="foot-btn" id="playerGalleryBtn" type="button">Save</button>
-        </div>
-        <button class="foot-btn danger" id="playerDeleteBtn" type="button">Delete</button>
+      <div class="bridge-footer">
+        <button class="bridge-sub-btn" type="button" onclick="copyBridgeLink()">Copy Link Again</button>
+        <button class="bridge-sub-btn" type="button" onclick="forceCloudDownload()">Try Cloud Server</button>
       </div>
     </div>
   </div>
 
-  <!-- Bulk Move Folder Modal -->
-  <div class="modal-backdrop" id="moveModal">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <div>
-          <div class="modal-title">Move Selected Files</div>
-          <div class="modal-sub">Choose or enter a destination subfolder</div>
-        </div>
-        <button class="ctrl-btn muted-btn" id="closeMoveBtn" type="button" aria-label="Close">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="folder-presets" id="folderPresets">
-          <button class="folder-chip" type="button" data-folder="Movies">Movies</button>
-          <button class="folder-chip" type="button" data-folder="Music">Music</button>
-          <button class="folder-chip" type="button" data-folder="Reels">Reels</button>
-          <button class="folder-chip" type="button" data-folder="Favorites">Favorites</button>
-        </div>
-        <div class="engine-row" style="margin-top:0;">
-          <input type="text" id="moveFolderInput" class="engine-input" placeholder="Folder name (e.g. Favorites)" />
-          <button class="save-mini-btn" id="confirmMoveBtn" type="button">Move</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
+  <div id="toast" class="toast"></div>
 
   <script>
-    const DEFAULT_CLOUD_API = 'https://turboload-backend.onrender.com';
+    const DEFAULT_CLOUD_URL = "https://turboload-backend.onrender.com";
+    const DEFAULT_LOCAL_URL = "http://127.0.0.1:5000";
 
-    function readPref(key, legacyKey, fallback) {
-      const v = localStorage.getItem(key);
-      if (v !== null) return v;
-      const legacy = legacyKey ? localStorage.getItem(legacyKey) : null;
-      return legacy !== null ? legacy : fallback;
+    const state = {
+      cloudMode: localStorage.getItem("tl_cloud_mode") !== "false",
+      ytBridgeEnabled: localStorage.getItem("tl_yt_bridge") !== "false",
+      cloudUrl: (localStorage.getItem("tl_cloud_url") || DEFAULT_CLOUD_URL).replace(/\/+$/, ""),
+      localUrl: (localStorage.getItem("tl_local_url") || DEFAULT_LOCAL_URL).replace(/\/+$/, ""),
+      theme: localStorage.getItem("tl_theme") || "dark",
+      quality: "best",
+      downloads: [],
+      pendingYtUrl: "",
+      pendingYtId: "",
+      pollTimer: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function apiBase() {
+      return state.cloudMode ? state.cloudUrl : state.localUrl;
     }
-
-    let API_BASE = (localStorage.getItem('turboload_cloud_url_v2') || DEFAULT_CLOUD_API).replace(/\/+$/, '');
-    let selectedQuality = readPref('turboload_quality', 'dloadx_quality', 'best');
-    let autoGallerySave = readPref('turboload_auto_gallery', 'dloadx_auto_gallery', 'true') !== 'false';
-    let smartResumeEnabled = readPref('turboload_smart_resume', 'dloadx_smart_resume', 'true') !== 'false';
-    let currentTheme = readPref('turboload_theme', 'dloadx_theme', 'dark');
-    let latestData = { stats: {}, storage: {}, downloads: [] };
-
-    let activeTab = 'home';
-    let dlFilter = 'ALL';
-    let libCatFilter = 'ALL';
-    let engineOnline = false;
-    let isConnectingEngine = true;
-    let isFetching = false;
-    let isUpdatingEngine = false;
-    let pendingSharedUrl = null;
-    let isSubmitting = false;
-    let activePlayerItem = null;
-    let toastTimer = null;
-    let wakeTimer = null;
-    let previewDebounce = null;
-    let latestPreview = null;
-    let duplicateMatch = null;
-    let crashChecked = false;
-    let crashRecoveryItems = [];
-
-    // Bulk Selection State
-    let bulkMode = false;
-    const selectedIds = new Set();
-
-    // Runtime Caches
-    const pendingGalleryIds = new Set();
-    const savedGalleryIds = new Set();
-    const activeSaveIds = new Set();
-    const pausedTaskIds = new Set();
-    const sharingIds = new Set();
-    const smartResumeCandidates = new Set();
-    const speedSamples = new Map();
-
-    // Persistent Thumbnail Storage
-    let thumbCache = {};
-    try {
-      thumbCache = JSON.parse(readPref('turboload_thumb_cache', 'dloadx_thumb_cache', '{}'));
-    } catch {}
-
-    function saveThumbCache() {
-      try {
-        const keys = Object.keys(thumbCache);
-        if (keys.length > 150) {
-          keys.slice(0, keys.length - 150).forEach(k => delete thumbCache[k]);
-        }
-        localStorage.setItem('turboload_thumb_cache', JSON.stringify(thumbCache));
-      } catch {}
-    }
-
-    const RING_RADIUS = 20;
-    const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
-
-    const SUN_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
-    const MOON_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 
     function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => t.classList.remove("show"), 2600);
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      return String(str || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
 
-    function extractFirstUrl(text) {
-      const match = String(text || '').match(/https?:\/\/[^\s<>"']+/);
-      return match ? match[0] : '';
-    }
-
-    function normalizeUrl(raw) {
-      const url = extractFirstUrl(raw);
-      if (!url) return '';
-      try {
-        const u = new URL(url);
-        ['si', 'igsh', 'igshid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'feature'].forEach(p => u.searchParams.delete(p));
-        return (u.origin + u.pathname.replace(/\/+$/, '') + (u.search || '')).toLowerCase();
-      } catch {
-        return url.trim().toLowerCase();
-      }
-    }
-
-    function getYoutubeThumb(url) {
-      const m = String(url || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-      return m ? `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` : '';
-    }
-
     function formatBytes(bytes) {
-      const b = Number(bytes || 0);
-      if (b <= 0) return '0 B';
-      const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+      const b = Number(bytes) || 0;
+      if (!b) return "0 B";
+      const units = ["B", "KB", "MB", "GB"];
       const i = Math.min(Math.floor(Math.log(b) / Math.log(1024)), units.length - 1);
-      return (b / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1) + ' ' + units[i];
+      return (b / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1) + " " + units[i];
     }
 
-    function formatSpeed(bps) {
-      const n = Number(bps || 0);
-      if (n <= 0) return '';
-      return formatBytes(n) + '/s';
+    function extractYouTubeId(url) {
+      const m = String(url || "").match(/(?:youtube\.com\/(?:watch\?.*v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+      return m ? m[1] : null;
     }
 
-    function formatDuration(sec) {
-      const s = Math.floor(Number(sec || 0));
-      if (s <= 0) return '';
-      const h = Math.floor(s / 3600);
-      const m = Math.floor((s % 3600) / 60);
-      const rem = s % 60;
-      if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
-      return `${m}:${String(rem).padStart(2, '0')}`;
+    function isYouTubeUrl(url) {
+      const u = String(url || "").toLowerCase();
+      return u.includes("youtube.com") || u.includes("youtu.be");
     }
 
-    function formatEta(sec) {
-      const s = Math.ceil(Number(sec || 0));
-      if (!Number.isFinite(s) || s <= 0) return '';
-      if (s < 60) return `${s}s left`;
-      const m = Math.floor(s / 60);
-      const rem = s % 60;
-      if (m < 60) return `${m}m ${rem}s left`;
-      const h = Math.floor(m / 60);
-      return `${h}h ${m % 60}m left`;
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      localStorage.setItem("tl_theme", state.theme);
     }
 
-    /* Rolling Average Speed & ETA */
-    function getAvgSpeedAndEta(item) {
-      const spd = Number(item.speed || 0);
-      let arr = speedSamples.get(item.id) || [];
-      if (spd > 0) {
-        arr.push(spd);
-        if (arr.length > 8) arr.shift();
-        speedSamples.set(item.id, arr);
-      }
-      const avgSpeed = arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length) : spd;
-      let etaSec = Number(item.eta || 0);
-      if (!etaSec && avgSpeed > 0 && item.total_bytes > 0 && item.downloaded_bytes >= 0) {
-        const remaining = Math.max(0, item.total_bytes - item.downloaded_bytes);
-        etaSec = remaining / avgSpeed;
-      }
-      return { avgSpeed, etaText: formatEta(etaSec), speedText: formatSpeed(avgSpeed) };
+    function applyModeUI() {
+      const pill = $("modePill");
+      const label = $("modeLabel");
+      pill.classList.toggle("on", state.cloudMode);
+      label.textContent = state.cloudMode ? "ON" : "OFF";
+
+      const bPill = $("bridgeToggle");
+      const bLabel = $("bridgeToggleLabel");
+      bPill.classList.toggle("on", state.ytBridgeEnabled);
+      bLabel.textContent = state.ytBridgeEnabled ? "ON" : "OFF";
+
+      $("cloudUrlInput").value = state.cloudUrl;
+      $("localUrlInput").value = state.localUrl;
+      updateYtHint();
     }
 
-    /* Thumbnail Lookup */
-    function getItemThumbnail(item) {
-      if (item.thumbnail) return item.thumbnail;
-      if (thumbCache['id_' + item.id]) return thumbCache['id_' + item.id];
-      const norm = normalizeUrl(item.url);
-      if (norm && thumbCache[norm]) return thumbCache[norm];
-      const yt = getYoutubeThumb(item.url);
-      if (yt) return yt;
-      return '';
+    function updateYtHint() {
+      const url = $("urlInput").value.trim();
+      const show = state.cloudMode && state.ytBridgeEnabled && isYouTubeUrl(url);
+      $("ytHint").classList.toggle("show", show);
+      $("downloadBtnText").textContent = show ? "Open 1-Tap YouTube Bridge" : "Download";
     }
 
-    /* Theme Management */
-    function applyTheme(theme) {
-      currentTheme = theme === 'light' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', currentTheme);
-      localStorage.setItem('turboload_theme', currentTheme);
-
-      document.getElementById('headerThemeBtn').innerHTML = currentTheme === 'dark' ? SUN_ICON : MOON_ICON;
-      document.querySelectorAll('#themeSegment .seg-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.themeVal === currentTheme);
-      });
-
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) {
-        metaTheme.setAttribute('content', currentTheme === 'dark' ? '#0B0F14' : '#F4F7FA');
-      }
-    }
-    applyTheme(currentTheme);
-
-    document.getElementById('headerThemeBtn').addEventListener('click', () => {
-      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
-    });
-
-    document.querySelectorAll('#themeSegment .seg-btn').forEach(btn => {
-      btn.addEventListener('click', () => applyTheme(btn.dataset.themeVal));
-    });
-
-    /* Duplicate Detection */
-    function checkDuplicate(rawUrl) {
-      const norm = normalizeUrl(rawUrl);
-      const alertBox = document.getElementById('dupAlert');
-      const alertText = document.getElementById('dupAlertText');
-      const playBtn = document.getElementById('dupPlayBtn');
-
-      if (!norm) {
-        duplicateMatch = null;
-        alertBox.classList.remove('show');
-        return null;
-      }
-
-      const match = (latestData.downloads || []).find(d => {
-        if (d.status === 'FAILED') return false;
-        const dNorm = normalizeUrl(d.url);
-        if (dNorm && dNorm === norm) return true;
-        if (latestPreview && latestPreview.title && d.title && d.title.toLowerCase() === latestPreview.title.toLowerCase()) return true;
-        return false;
-      });
-
-      duplicateMatch = match || null;
-      if (duplicateMatch) {
-        const isDone = duplicateMatch.status === 'COMPLETED';
-        alertText.textContent = isDone
-          ? 'Already downloaded — tap Download to save again'
-          : 'This URL is already in your active queue';
-        playBtn.style.display = isDone ? 'inline-block' : 'none';
-        alertBox.classList.add('show');
-      } else {
-        alertBox.classList.remove('show');
-      }
-      return duplicateMatch;
-    }
-
-    document.getElementById('dupPlayBtn').addEventListener('click', () => {
-      if (duplicateMatch) openMediaPlayer(duplicateMatch.id);
-    });
-
-    /* Download Preview */
-    function clearPreview() {
-      latestPreview = null;
-      document.getElementById('previewCard').classList.remove('show');
-      document.getElementById('dupAlert').classList.remove('show');
-    }
-
-    function renderPreviewUI(info, loading = false) {
-      const card = document.getElementById('previewCard');
-      const thumbBox = document.getElementById('previewThumbBox');
-      const titleEl = document.getElementById('previewTitle');
-      const platEl = document.getElementById('previewPlatform');
-      const sizeEl = document.getElementById('previewSize');
-
-      if (!info && !loading) {
-        card.classList.remove('show');
-        return;
-      }
-
-      card.classList.add('show');
-      if (loading) {
-        thumbBox.innerHTML = `<svg class="spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`;
-        titleEl.textContent = 'Fetching media preview...';
-        platEl.textContent = 'Analyzing';
-        sizeEl.textContent = '';
-        return;
-      }
-
-      const durText = formatDuration(info.duration);
-      if (info.thumbnail) {
-        thumbBox.innerHTML = `
-          <img src="${escapeHtml(info.thumbnail)}" alt="Preview" onerror="this.style.display='none'" />
-          ${durText ? `<span class="preview-dur-badge tabular">${durText}</span>` : ''}
-        `;
-      } else {
-        thumbBox.innerHTML = `
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          ${durText ? `<span class="preview-dur-badge tabular">${durText}</span>` : ''}
-        `;
-      }
-
-      titleEl.textContent = info.title || 'Media Link Ready';
-      platEl.textContent = info.platform || 'Video';
-      const parts = [];
-      if (info.filesize > 0) parts.push('~' + formatBytes(info.filesize));
-      if (durText) parts.push(durText);
-      sizeEl.textContent = parts.join(' • ');
-    }
-
-    async function fetchPreviewForUrl(rawUrl) {
-      const url = extractFirstUrl(rawUrl);
-      checkDuplicate(url);
-      if (!url) {
-        clearPreview();
-        return;
-      }
-
-      const norm = normalizeUrl(url);
-      const ytThumb = getYoutubeThumb(url);
-
-      if (!engineOnline) {
-        if (ytThumb) {
-          latestPreview = { url, title: 'YouTube Video', thumbnail: ytThumb, platform: 'YouTube', duration: 0, filesize: 0 };
-          thumbCache[norm] = ytThumb;
-          saveThumbCache();
-          renderPreviewUI(latestPreview);
-        }
-        return;
-      }
-
-      renderPreviewUI(null, true);
-
+    async function copyText(text) {
       try {
-        const res = await fetch(API_BASE + '/api/preview', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url, quality: selectedQuality })
-        });
-        const data = await res.json();
-        if (res.ok && data.ok) {
-          latestPreview = { ...data, url };
-          if (data.thumbnail) {
-            thumbCache[norm] = data.thumbnail;
-            saveThumbCache();
-          }
-          renderPreviewUI(latestPreview);
-          checkDuplicate(url);
-          return;
-        }
-      } catch {}
-
-      if (ytThumb) {
-        latestPreview = { url, title: 'YouTube Media', thumbnail: ytThumb, platform: 'YouTube', duration: 0, filesize: 0 };
-        thumbCache[norm] = ytThumb;
-        saveThumbCache();
-        renderPreviewUI(latestPreview);
-      } else {
-        document.getElementById('previewCard').classList.remove('show');
-      }
-    }
-
-    document.getElementById('urlInput').addEventListener('input', (e) => {
-      const val = e.target.value.trim();
-      clearTimeout(previewDebounce);
-      if (!val) {
-        clearPreview();
-        return;
-      }
-      checkDuplicate(val);
-      previewDebounce = setTimeout(() => fetchPreviewForUrl(val), 450);
-    });
-
-    /* Crash Recovery Queue Persistence */
-    function persistActiveQueue(downloads) {
-      const active = (downloads || [])
-        .filter(d => ['QUEUED', 'FETCHING', 'DOWNLOADING', 'PAUSED'].includes(d.status) || pausedTaskIds.has(d.id))
-        .map(d => ({
-          id: d.id,
-          url: d.url,
-          title: d.title || d.filename || 'Media',
-          quality: d.quality || selectedQuality
-        }));
-      try {
-        localStorage.setItem('turboload_crash_queue', JSON.stringify(active));
-      } catch {}
-    }
-
-    function evaluateCrashRecovery(downloads) {
-      if (crashChecked) return;
-      crashChecked = true;
-
-      let saved = [];
-      try { saved = JSON.parse(readPref('turboload_crash_queue', 'dloadx_crash_queue', '[]')); } catch {}
-      if (!saved.length) return;
-
-      const interrupted = [];
-      for (const s of saved) {
-        const current = (downloads || []).find(d => d.id === s.id || (s.url && normalizeUrl(d.url) === normalizeUrl(s.url)));
-        if (!current) {
-          interrupted.push({ type: 'requeue', ...s });
-        } else if (current.status === 'FAILED' || current.status === 'PAUSED') {
-          interrupted.push({ type: 'resume', id: current.id, ...s });
-        }
-      }
-
-      if (interrupted.length > 0) {
-        crashRecoveryItems = interrupted;
-        document.getElementById('recoveryDesc').textContent =
-          `${interrupted.length} interrupted download${interrupted.length > 1 ? 's' : ''} found from last session`;
-        document.getElementById('recoveryCard').classList.add('show');
-      }
-    }
-
-    document.getElementById('restoreQueueBtn').addEventListener('click', async () => {
-      const items = [...crashRecoveryItems];
-      crashRecoveryItems = [];
-      document.getElementById('recoveryCard').classList.remove('show');
-      if (!items.length) return;
-
-      showToast(`Restoring ${items.length} download${items.length > 1 ? 's' : ''}...`);
-      for (const item of items) {
-        if (item.type === 'resume' && item.id) {
-          await resumeTask(item.id);
-        } else if (item.url) {
-          await startDownload(item.url, true);
-        }
-      }
-    });
-
-    document.getElementById('dismissRecoveryBtn').addEventListener('click', () => {
-      crashRecoveryItems = [];
-      document.getElementById('recoveryCard').classList.remove('show');
-      localStorage.setItem('turboload_crash_queue', '[]');
-    });
-
-    /* Smart Resume */
-    const smartResumeSwitch = document.getElementById('smartResumeSwitch');
-    smartResumeSwitch.classList.toggle('on', smartResumeEnabled);
-    smartResumeSwitch.addEventListener('click', () => {
-      smartResumeEnabled = !smartResumeEnabled;
-      localStorage.setItem('turboload_smart_resume', String(smartResumeEnabled));
-      smartResumeSwitch.classList.toggle('on', smartResumeEnabled);
-      showToast(smartResumeEnabled ? 'Smart Resume enabled' : 'Smart Resume disabled');
-    });
-
-    async function runSmartResume() {
-      if (!smartResumeEnabled || !engineOnline || !navigator.onLine) return;
-      const toResume = [];
-      for (const item of latestData.downloads || []) {
-        if (item.status === 'FAILED' && !pausedTaskIds.has(item.id) && smartResumeCandidates.has(item.id)) {
-          toResume.push(item.id);
-        }
-      }
-      if (!toResume.length) return;
-      showToast(`Smart Resume: continuing ${toResume.length} file${toResume.length > 1 ? 's' : ''}...`);
-      for (const id of toResume) {
-        smartResumeCandidates.delete(id);
-        await resumeTask(id);
-      }
-    }
-
-    window.addEventListener('online', () => {
-      showToast('Network back online');
-      fetchDashboard().then(runSmartResume);
-    });
-
-    /* Cloud Engine State & Auto-Wake */
-    function setEngineState(online, waking = false) {
-      const wasOffline = !engineOnline;
-      engineOnline = online;
-      isConnectingEngine = waking && !online;
-
-      if (online) {
-        clearInterval(wakeTimer);
-        if (wasOffline) {
-          showToast('Cloud Engine Online');
-          setTimeout(runSmartResume, 500);
-        }
-      }
-
-      const hdrSwitch = document.getElementById('enginePowerSwitch');
-      const hdrText = document.getElementById('engineText');
-      const setSwitch = document.getElementById('settingsEngineSwitch');
-      const setHint = document.getElementById('settingsEngineHint');
-      const offlineCard = document.getElementById('offlineCard');
-      const offlineTitle = document.getElementById('offlineTitle');
-      const offlineDesc = document.getElementById('offlineDesc');
-      const bannerBtn = document.getElementById('bannerConnectBtn');
-
-      hdrSwitch.classList.toggle('online', online);
-      hdrSwitch.classList.toggle('connecting', isConnectingEngine);
-      hdrText.textContent = online ? 'ON' : (isConnectingEngine ? 'Waking...' : 'OFF');
-
-      setSwitch.classList.toggle('on', online);
-      setHint.textContent = online
-        ? 'Connected to TurboLoad Cloud Engine'
-        : (isConnectingEngine ? 'Waking Render free server (~30–50s)...' : 'Server sleeping — tap to wake');
-
-      offlineCard.classList.toggle('show', !online);
-      offlineCard.classList.toggle('waking', !online && isConnectingEngine);
-      offlineCard.classList.toggle('offline', !online && !isConnectingEngine);
-
-      if (!online && isConnectingEngine) {
-        offlineTitle.innerHTML = `<svg class="spin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Waking Cloud Engine...`;
-        offlineDesc.textContent = 'Free server takes ~30–50s to start. Please wait.';
-        bannerBtn.textContent = 'Waking...';
-      } else if (!online) {
-        offlineTitle.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Cloud Engine Sleeping`;
-        offlineDesc.textContent = 'Tap Wake to start your Render backend';
-        bannerBtn.textContent = 'Wake';
-      }
-    }
-
-    function wakeCloudEngine(silent = false) {
-      if (engineOnline) {
-        if (!silent) showToast('Cloud Engine is already Online');
-        fetchDashboard();
-        return;
-      }
-      setEngineState(false, true);
-      if (!silent) showToast('Waking Cloud Engine (~30s)...');
-
-      // Send a long-timeout wake-up ping to the root health endpoint
-      fetch(API_BASE + '/', { cache: 'no-store' })
-        .then(r => { if (r.ok) fetchDashboard(); })
-        .catch(() => {});
-
-      clearInterval(wakeTimer);
-      let tries = 0;
-      wakeTimer = setInterval(() => {
-        tries++;
-        fetchDashboard();
-        if (engineOnline || tries >= 25) {
-          clearInterval(wakeTimer);
-          if (!engineOnline) setEngineState(false, false);
-        }
-      }, 2500);
-    }
-
-    document.getElementById('enginePowerSwitch').addEventListener('click', () => wakeCloudEngine(false));
-    document.getElementById('bannerConnectBtn').addEventListener('click', () => wakeCloudEngine(false));
-    document.getElementById('settingsEngineSwitch').addEventListener('click', () => wakeCloudEngine(false));
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        fetchDashboard();
-      }
-    });
-    window.addEventListener('focus', () => fetchDashboard());
-
-    /* Engine Update (yt-dlp) */
-    document.getElementById('updateEngineBtn').addEventListener('click', async () => {
-      if (isUpdatingEngine) return;
-      if (!engineOnline) {
-        showToast('Wait for Cloud Engine to wake up');
-        wakeCloudEngine(false);
-        return;
-      }
-
-      const btn = document.getElementById('updateEngineBtn');
-      const icon = document.getElementById('updateEngineIcon');
-      const text = document.getElementById('updateEngineText');
-      const status = document.getElementById('engineUpdateStatus');
-
-      isUpdatingEngine = true;
-      btn.disabled = true;
-      icon.classList.add('spin');
-      text.textContent = 'Updating...';
-      status.textContent = 'Updating yt-dlp on cloud server...';
-
-      try {
-        const res = await fetch(API_BASE + '/api/update-engine', { method: 'POST' });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && data.ok) {
-          status.textContent = data.message || 'yt-dlp is up to date';
-          showToast(data.message || 'Engine updated');
-        } else {
-          status.textContent = data.error || 'Engine update failed';
-          showToast('Update failed');
-        }
-      } catch {
-        status.textContent = 'Could not reach update endpoint';
-        showToast('Engine update error');
-      } finally {
-        isUpdatingEngine = false;
-        btn.disabled = false;
-        icon.classList.remove('spin');
-        text.textContent = 'Update';
-      }
-    });
-
-    /* Navigation */
-    function switchTab(tab) {
-      activeTab = tab;
-      exitBulkMode();
-      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
-      const target = document.getElementById('tab-' + tab);
-      if (target) target.classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === tab);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openDownloadsTab(filter) {
-      dlFilter = filter;
-      document.querySelectorAll('#dlFilterRow .filter-pill').forEach(p => {
-        p.classList.toggle('active', p.dataset.filter === filter);
-      });
-      switchTab('downloads');
-      renderAllViews();
-    }
-
-    /* Bulk Actions Mode */
-    function getVisibleItemsForBulk() {
-      if (activeTab === 'library') {
-        const q = (document.getElementById('librarySearchInput').value || '').toLowerCase().trim();
-        return (latestData.downloads || []).filter(d => {
-          if (d.status !== 'COMPLETED') return false;
-          if (libCatFilter !== 'ALL' && d.category !== libCatFilter) return false;
-          if (q && !(d.filename || d.title || '').toLowerCase().includes(q) && !(d.platform || '').toLowerCase().includes(q)) return false;
-          return true;
-        });
-      }
-      if (activeTab === 'downloads') {
-        return (latestData.downloads || []).filter(d => {
-          const isPaused = d.status === 'PAUSED' || (pausedTaskIds.has(d.id) && d.status !== 'COMPLETED');
-          if (dlFilter === 'ACTIVE') return ['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(d.status) || isPaused;
-          if (dlFilter === 'COMPLETED') return d.status === 'COMPLETED';
-          if (dlFilter === 'FAILED') return d.status === 'FAILED' && !isPaused;
-          return true;
-        });
-      }
-      return [];
-    }
-
-    function syncBulkUI() {
-      const bar = document.getElementById('bulkBar');
-      const dlBtn = document.getElementById('dlSelectToggleBtn');
-      const libBtn = document.getElementById('libSelectToggleBtn');
-      dlBtn.classList.toggle('active-pill', bulkMode && activeTab === 'downloads');
-      libBtn.classList.toggle('active-pill', bulkMode && activeTab === 'library');
-      dlBtn.textContent = (bulkMode && activeTab === 'downloads') ? 'Cancel' : 'Select';
-      libBtn.textContent = (bulkMode && activeTab === 'library') ? 'Cancel' : 'Select';
-
-      if (bulkMode) {
-        bar.classList.add('show');
-        document.body.classList.add('has-bulk-bar');
-        document.getElementById('bulkCountText').textContent = `${selectedIds.size} selected`;
-      } else {
-        bar.classList.remove('show');
-        document.body.classList.remove('has-bulk-bar');
-      }
-    }
-
-    function toggleBulkMode() {
-      bulkMode = !bulkMode;
-      selectedIds.clear();
-      syncBulkUI();
-      renderAllViews();
-    }
-
-    function exitBulkMode() {
-      bulkMode = false;
-      selectedIds.clear();
-      syncBulkUI();
-    }
-
-    function toggleSelectItem(id) {
-      if (selectedIds.has(id)) selectedIds.delete(id);
-      else selectedIds.add(id);
-      syncBulkUI();
-      renderAllViews();
-    }
-
-    document.getElementById('dlSelectToggleBtn').addEventListener('click', toggleBulkMode);
-    document.getElementById('libSelectToggleBtn').addEventListener('click', toggleBulkMode);
-    document.getElementById('bulkCancelBtn').addEventListener('click', () => { exitBulkMode(); renderAllViews(); });
-
-    document.getElementById('bulkSelectAllBtn').addEventListener('click', () => {
-      const visible = getVisibleItemsForBulk();
-      if (selectedIds.size === visible.length) {
-        selectedIds.clear();
-      } else {
-        visible.forEach(d => selectedIds.add(d.id));
-      }
-      syncBulkUI();
-      renderAllViews();
-    });
-
-    function getSelectedItems() {
-      return (latestData.downloads || []).filter(d => selectedIds.has(d.id));
-    }
-
-    /* Bulk Share */
-    document.getElementById('bulkShareBtn').addEventListener('click', async () => {
-      const items = getSelectedItems().filter(d => d.status === 'COMPLETED');
-      if (!items.length) { showToast('Select completed files to share'); return; }
-      if (!navigator.share) { showToast('Share not supported in this browser'); return; }
-
-      try {
-        showToast(`Preparing ${items.length} file${items.length > 1 ? 's' : ''}...`);
-        const files = [];
-        for (const item of items.slice(0, 10)) {
-          const res = await fetch(`${API_BASE}/api/file/${item.id}`);
-          if (!res.ok) continue;
-          const blob = await res.blob();
-          const fname = item.filename || `${(item.title || 'turboload_media').replace(/[\\/*?:"<>|]/g, '_')}.mp4`;
-          files.push(new File([blob], fname, { type: blob.type || 'video/mp4' }));
-        }
-        if (files.length && navigator.canShare && navigator.canShare({ files })) {
-          await navigator.share({ files, title: 'TurboLoad Media' });
-          exitBulkMode();
-          renderAllViews();
-        } else {
-          showToast('Multi-file share not supported on this device');
-        }
-      } catch (err) {
-        if (err && err.name !== 'AbortError') showToast('Unable to share selected files');
-      }
-    });
-
-    /* Bulk Save to Gallery */
-    document.getElementById('bulkGalleryBtn').addEventListener('click', async () => {
-      const items = getSelectedItems().filter(d => d.status === 'COMPLETED');
-      if (!items.length) { showToast('Select completed files first'); return; }
-      showToast(`Saving ${items.length} file${items.length > 1 ? 's' : ''} to Gallery...`);
-      for (const item of items) {
-        await saveToGallery(item, true);
-        await new Promise(r => setTimeout(r, 450));
-      }
-      exitBulkMode();
-      renderAllViews();
-    });
-
-    /* Bulk Delete */
-    document.getElementById('bulkDeleteBtn').addEventListener('click', async () => {
-      const items = getSelectedItems();
-      if (!items.length) { showToast('Select files to delete'); return; }
-      const delDisk = activeTab === 'library';
-      try {
-        await Promise.all(items.map(item =>
-          fetch(`${API_BASE}/api/delete/${item.id}?file=${delDisk ? 'true' : 'false'}`, { method: 'DELETE' })
-        ));
-        showToast(`${items.length} item${items.length > 1 ? 's' : ''} deleted`);
-        exitBulkMode();
-        fetchDashboard();
-      } catch {
-        showToast('Failed to delete selected items');
-      }
-    });
-
-    /* Bulk Move Modal */
-    const moveModal = document.getElementById('moveModal');
-    const moveFolderInput = document.getElementById('moveFolderInput');
-
-    document.getElementById('bulkMoveBtn').addEventListener('click', () => {
-      const items = getSelectedItems().filter(d => d.status === 'COMPLETED');
-      if (!items.length) { showToast('Select completed files to move'); return; }
-      moveFolderInput.value = 'Favorites';
-      moveModal.classList.add('open');
-    });
-
-    document.getElementById('closeMoveBtn').addEventListener('click', () => moveModal.classList.remove('open'));
-    moveModal.addEventListener('click', (e) => { if (e.target === moveModal) moveModal.classList.remove('open'); });
-
-    document.querySelectorAll('#folderPresets .folder-chip').forEach(btn => {
-      btn.addEventListener('click', () => { moveFolderInput.value = btn.dataset.folder; });
-    });
-
-    document.getElementById('confirmMoveBtn').addEventListener('click', async () => {
-      const folder = moveFolderInput.value.trim();
-      const items = getSelectedItems().filter(d => d.status === 'COMPLETED');
-      if (!folder || !items.length) return;
-      try {
-        const res = await fetch(API_BASE + '/api/move', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            folder,
-            ids: items.map(i => i.id),
-            filenames: items.map(i => i.filename || i.title)
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && data.ok) {
-          showToast(`Moved ${data.moved || items.length} file(s) to ${data.folder}`);
-          moveModal.classList.remove('open');
-          exitBulkMode();
-          fetchDashboard();
-        } else {
-          showToast('Move not available on backend');
-        }
-      } catch {
-        showToast('Move failed — check engine');
-      }
-    });
-
-    /* Quality Pills Sync */
-    function syncQualityPills() {
-      const valid = ['1080', '720', 'best', 'audio'];
-      if (!valid.includes(selectedQuality)) selectedQuality = 'best';
-      document.querySelectorAll('.q-pill[data-quality]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.quality === selectedQuality);
-      });
-    }
-    syncQualityPills();
-
-    document.querySelectorAll('.q-pill[data-quality]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedQuality = btn.dataset.quality;
-        localStorage.setItem('turboload_quality', selectedQuality);
-        syncQualityPills();
-      });
-    });
-
-    /* Settings Controls */
-    const autoGallerySwitch = document.getElementById('autoGallerySwitch');
-    autoGallerySwitch.classList.toggle('on', autoGallerySave);
-    autoGallerySwitch.addEventListener('click', () => {
-      autoGallerySave = !autoGallerySave;
-      localStorage.setItem('turboload_auto_gallery', String(autoGallerySave));
-      autoGallerySwitch.classList.toggle('on', autoGallerySave);
-      showToast(autoGallerySave ? 'Auto-Save to Gallery enabled' : 'Auto-Save to Gallery disabled');
-    });
-
-    document.getElementById('engineUrlInput').value = API_BASE;
-    document.getElementById('saveEngineBtn').addEventListener('click', () => {
-      const val = document.getElementById('engineUrlInput').value.trim().replace(/\/+$/, '');
-      if (!val.startsWith('http')) { showToast('Enter a valid https:// URL'); return; }
-      API_BASE = val;
-      localStorage.setItem('turboload_cloud_url_v2', API_BASE);
-      showToast('Cloud Engine URL saved');
-      wakeCloudEngine(true);
-    });
-
-    /* Single-File Share */
-    async function shareMediaById(id) {
-      const item = (latestData.downloads || []).find(d => d.id === id);
-      if (!item || sharingIds.has(id)) return;
-      if (!navigator.share) { showToast('Share not supported in this browser'); return; }
-
-      sharingIds.add(id);
-      const fileUrl = `${API_BASE}/api/file/${item.id}`;
-      const filename = item.filename || `${(item.title || 'turboload_media').replace(/[\\/*?:"<>|]/g, '_')}.mp4`;
-
-      try {
-        showToast('Preparing file to share...');
-        const res = await fetch(fileUrl);
-        if (!res.ok) throw new Error();
-        const blob = await res.blob();
-        const mime = blob.type || (item.category === 'AUDIO' ? 'audio/mpeg' : 'video/mp4');
-        const file = new File([blob], filename, { type: mime });
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: item.title || filename });
-        } else {
-          await navigator.share({ title: item.title || filename, text: item.url || filename });
-        }
-      } catch (err) {
-        if (err && err.name !== 'AbortError') showToast('Unable to share this file directly');
-      } finally {
-        sharingIds.delete(id);
-      }
-    }
-
-    /* Auto-Save to Gallery */
-    async function saveToGallery(item, isAuto = false) {
-      if (!item || !item.id || activeSaveIds.has(item.id)) return;
-      activeSaveIds.add(item.id);
-      const fileUrl = `${API_BASE}/api/file/${item.id}`;
-      const filename = item.filename || `${(item.title || 'turboload_media').replace(/[\\/*?:"<>|]/g, '_')}.mp4`;
-
-      try {
-        if (!isAuto) showToast('Saving copy to Gallery...');
-        if (!item.total_bytes || item.total_bytes <= 150 * 1024 * 1024) {
-          const res = await fetch(fileUrl);
-          if (!res.ok) throw new Error();
-          const blob = await res.blob();
-          const blobUrl = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = blobUrl;
-          a.download = filename;
-          a.style.display = 'none';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
-        } else {
-          const a = document.createElement('a');
-          a.href = fileUrl;
-          a.download = filename;
-          a.style.display = 'none';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-        }
-        savedGalleryIds.add(item.id);
-        renderAllViews();
-        showToast('Saved to Gallery');
-      } catch {
-        const a = document.createElement('a');
-        a.href = fileUrl;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-      } finally {
-        activeSaveIds.delete(item.id);
-      }
-    }
-
-    /* Built-in Media Player */
-    const playerModal = document.getElementById('playerModal');
-    const playerStage = document.getElementById('playerStage');
-
-    function openMediaPlayer(id) {
-      const item = (latestData.downloads || []).find(d => d.id === id);
-      if (!item) return;
-
-      const fileUrl = `${API_BASE}/api/file/${item.id}`;
-      const cat = (item.category || '').toUpperCase();
-      const name = item.filename || item.title || 'Media File';
-
-      if (cat !== 'VIDEO' && cat !== 'AUDIO' && cat !== 'IMAGE') {
-        window.open(fileUrl, '_blank');
-        return;
-      }
-
-      activePlayerItem = item;
-      document.getElementById('playerTitle').textContent = name;
-      document.getElementById('playerMeta').textContent =
-        `${item.platform || 'Media'} • ${item.total_bytes ? formatBytes(item.total_bytes) : cat}`;
-
-      if (cat === 'AUDIO') {
-        playerStage.innerHTML = `
-          <div class="audio-stage">
-            <div class="audio-disc">
-              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 18V5l12-2v13"/>
-                <circle cx="6" cy="18" r="3"/>
-                <circle cx="18" cy="16" r="3"/>
-              </svg>
-            </div>
-            <audio controls autoplay src="${fileUrl}"></audio>
-          </div>
-        `;
-      } else if (cat === 'IMAGE') {
-        playerStage.innerHTML = `<img src="${fileUrl}" alt="${escapeHtml(name)}" />`;
-      } else {
-        playerStage.innerHTML = `<video controls autoplay playsinline src="${fileUrl}"></video>`;
-      }
-
-      playerModal.classList.add('open');
-    }
-
-    function closeMediaPlayer() {
-      const media = playerStage.querySelector('video, audio');
-      if (media) {
-        media.pause();
-        media.removeAttribute('src');
-        media.load();
-      }
-      playerStage.innerHTML = '';
-      activePlayerItem = null;
-      playerModal.classList.remove('open');
-    }
-
-    document.getElementById('closePlayerBtn').addEventListener('click', closeMediaPlayer);
-    playerModal.addEventListener('click', (e) => { if (e.target === playerModal) closeMediaPlayer(); });
-    document.getElementById('playerShareBtn').addEventListener('click', () => { if (activePlayerItem) shareMediaById(activePlayerItem.id); });
-    document.getElementById('playerGalleryBtn').addEventListener('click', () => { if (activePlayerItem) saveToGallery(activePlayerItem, false); });
-    document.getElementById('playerDeleteBtn').addEventListener('click', async () => {
-      if (!activePlayerItem) return;
-      const id = activePlayerItem.id;
-      closeMediaPlayer();
-      await removeTask(id, true);
-    });
-
-    /* Paste Button */
-    document.getElementById('pasteBtn').addEventListener('click', async () => {
-      try {
-        const clip = await navigator.clipboard.readText();
-        const url = extractFirstUrl(clip) || (clip || '').trim();
-        if (url) {
-          document.getElementById('urlInput').value = url;
-          showToast('Link pasted');
-          fetchPreviewForUrl(url);
-        } else {
-          showToast('Clipboard is empty');
-        }
-      } catch {
-        showToast('Paste manually into the field');
-      }
-    });
-
-    /* One-Tap Download */
-    async function startDownload(overrideUrl = null, skipDupGuard = false) {
-      if (isSubmitting) return false;
-      const input = document.getElementById('urlInput');
-      const btn = document.getElementById('downloadBtn');
-      const btnText = document.getElementById('downloadBtnText');
-
-      let raw = overrideUrl !== null ? overrideUrl : input.value.trim();
-
-      if (!raw && overrideUrl === null) {
-        try {
-          const clip = await navigator.clipboard.readText();
-          const clipUrl = extractFirstUrl(clip);
-          if (clipUrl) {
-            raw = clipUrl;
-            input.value = clipUrl;
-            checkDuplicate(clipUrl);
-          }
-        } catch {}
-      }
-
-      const url = extractFirstUrl(raw);
-      if (!url) {
-        input.focus();
-        showToast('Paste a valid link first');
-        return false;
-      }
-
-      if (!skipDupGuard) {
-        const dup = checkDuplicate(url);
-        if (dup && ['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(dup.status)) {
-          showToast('Already downloading this link');
-          return false;
-        }
-      }
-
-      if (!engineOnline) {
-        pendingSharedUrl = url;
-        wakeCloudEngine(false);
-        return false;
-      }
-
-      isSubmitting = true;
-      btn.disabled = true;
-      btnText.textContent = 'Starting...';
-
-      try {
-        const res = await fetch(API_BASE + '/api/download', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url, quality: selectedQuality })
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          showToast(data.error || 'Failed to start download');
-          return false;
-        }
-        if (data.id) {
-          pendingGalleryIds.add(data.id);
-          smartResumeCandidates.add(data.id);
-          pausedTaskIds.delete(data.id);
-          if (latestPreview && latestPreview.thumbnail) {
-            thumbCache['id_' + data.id] = latestPreview.thumbnail;
-            thumbCache[normalizeUrl(url)] = latestPreview.thumbnail;
-            saveThumbCache();
-          }
-        }
-        input.value = '';
-        pendingSharedUrl = null;
-        clearPreview();
-        showToast('Download started');
-        await fetchDashboard();
+        await navigator.clipboard.writeText(text);
         return true;
       } catch {
-        pendingSharedUrl = url;
-        wakeCloudEngine(false);
-        return false;
-      } finally {
-        isSubmitting = false;
-        btn.disabled = false;
-        btnText.textContent = 'Download';
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch {}
+        ta.remove();
+        return ok;
       }
     }
 
-    document.getElementById('downloadBtn').addEventListener('click', () => startDownload());
-    document.getElementById('urlInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') startDownload();
-    });
+    // 1-Tap YouTube Bridge
+    async function openYtBridge(url) {
+      const vid = extractYouTubeId(url);
+      state.pendingYtUrl = url;
+      state.pendingYtId = vid || "";
 
-    /* Task Actions */
-    async function pauseTask(id) {
-      pausedTaskIds.add(id);
-      smartResumeCandidates.delete(id);
-      renderAllViews();
+      const copied = await copyText(url);
+      $("bridgeStatusBadge").textContent = copied ? "Link Copied ✓" : "Ready — Tap Copy";
+      $("bridgeThumb").src = vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : "";
+      $("bridgeThumb").style.display = vid ? "block" : "none";
+
+      const qMap = { "1080": "1080p HD Video", "720": "720p HD Video", "best": "Best Quality Video", "audio": "MP3 Audio" };
+      $("bridgeQualityText").textContent = qMap[state.quality] || "Best Quality";
+      $("bridgeUrlText").textContent = url;
+      $("ytBridgeModal").classList.add("open");
+    }
+
+    function closeYtBridge() {
+      $("ytBridgeModal").classList.remove("open");
+    }
+
+    async function copyBridgeLink() {
+      if (!state.pendingYtUrl) return;
+      const ok = await copyText(state.pendingYtUrl);
+      showToast(ok ? "YouTube link copied!" : "Copy failed — copy manually");
+    }
+
+    async function launchBridge(target) {
+      const url = state.pendingYtUrl;
+      const vid = state.pendingYtId;
+      if (!url) return;
+      await copyText(url);
+
+      let dest = "https://cobalt.tools/";
+      if (target === "ssyoutube") {
+        dest = vid ? `https://www.ssyoutube.com/watch?v=${vid}` : "https://www.ssyoutube.com/";
+      } else if (target === "ezmp3") {
+        dest = "https://ezmp3.cc/";
+      }
+
+      showToast("Link copied — opening downloader...");
+      window.open(dest, "_blank", "noopener,noreferrer");
+      closeYtBridge();
+    }
+
+    async function forceCloudDownload() {
+      const url = state.pendingYtUrl;
+      closeYtBridge();
+      if (url) await sendToBackendDownload(url, state.quality);
+    }
+
+    // Backend communication
+    function setBanner(show, text = "", isErr = false) {
+      const b = $("serverBanner");
+      b.classList.toggle("show", show);
+      b.classList.toggle("error", isErr);
+      if (text) $("serverBannerText").textContent = text;
+    }
+
+    async function pingServer(verbose = false) {
+      if (verbose) setBanner(true, state.cloudMode ? "Waking up Render cloud server (up to 50s)..." : "Connecting to local server...", false);
       try {
-        const res = await fetch(API_BASE + '/api/pause/' + id, { method: 'POST' });
-        if (!res.ok) await fetch(API_BASE + '/api/cancel/' + id, { method: 'POST' });
-        showToast('Download paused');
-      } catch {
-        showToast('Unable to pause');
-      }
-      fetchDashboard();
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 20000);
+        const res = await fetch(apiBase() + "/", { signal: ctrl.signal });
+        clearTimeout(tid);
+        if (res.ok) {
+          setBanner(false);
+          if (verbose) showToast(state.cloudMode ? "Cloud Engine Online!" : "Local Engine Online!");
+          refreshDashboard();
+          return true;
+        }
+      } catch {}
+      setBanner(true, state.cloudMode ? "Cloud server sleeping or unreachable — tap Retry" : "Local Termux server offline", true);
+      return false;
     }
 
-    async function resumeTask(id) {
-      pausedTaskIds.delete(id);
-      pendingGalleryIds.add(id);
-      smartResumeCandidates.add(id);
-      speedSamples.delete(id);
-      renderAllViews();
+    async function sendToBackendDownload(url, quality) {
       try {
-        const res = await fetch(API_BASE + '/api/resume/' + id, { method: 'POST' });
-        if (!res.ok) await fetch(API_BASE + '/api/retry/' + id, { method: 'POST' });
-        showToast('Resuming download');
+        showToast("Sending to engine...");
+        const res = await fetch(apiBase() + "/api/download", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url, quality })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          $("urlInput").value = "";
+          updateYtHint();
+          showToast(`Started ${data.platform || "media"} download`);
+          refreshDashboard();
+        } else {
+          showToast(data.error || "Failed to start download");
+        }
       } catch {
-        showToast('Unable to resume');
+        setBanner(true, "Engine waking up — wait 15s and try again", true);
+        showToast("Server waking up, please retry");
       }
-      fetchDashboard();
     }
 
-    async function cancelTask(id) {
-      pendingGalleryIds.delete(id);
-      pausedTaskIds.delete(id);
-      smartResumeCandidates.delete(id);
-      speedSamples.delete(id);
-      await fetch(API_BASE + '/api/cancel/' + id, { method: 'POST' });
-      showToast('Download cancelled');
-      fetchDashboard();
+    async function handleDownloadClick() {
+      const url = $("urlInput").value.trim();
+      if (!url || !/^https?:\/\//i.test(url)) {
+        showToast("Paste a valid video URL first");
+        return;
+      }
+
+      if (state.cloudMode && state.ytBridgeEnabled && isYouTubeUrl(url)) {
+        await openYtBridge(url);
+        return;
+      }
+
+      await sendToBackendDownload(url, state.quality);
     }
 
-    async function retryTask(id) {
-      pausedTaskIds.delete(id);
-      pendingGalleryIds.add(id);
-      smartResumeCandidates.add(id);
-      speedSamples.delete(id);
-      await fetch(API_BASE + '/api/retry/' + id, { method: 'POST' });
-      showToast('Retrying download');
-      fetchDashboard();
-    }
-
-    async function removeTask(id, deleteFile = false) {
-      pendingGalleryIds.delete(id);
-      pausedTaskIds.delete(id);
-      smartResumeCandidates.delete(id);
-      speedSamples.delete(id);
-      selectedIds.delete(id);
-      await fetch(`${API_BASE}/api/delete/${id}?file=${deleteFile ? 'true' : 'false'}`, { method: 'DELETE' });
-      showToast(deleteFile ? 'File deleted' : 'Removed from list');
-      fetchDashboard();
-    }
-
-    async function clearHistory() {
-      const clearable = (latestData.downloads || []).filter(d =>
-        (d.status === 'COMPLETED' || d.status === 'FAILED') && !pausedTaskIds.has(d.id)
-      );
-      if (!clearable.length) return;
+    async function refreshDashboard() {
       try {
-        await Promise.all(
-          clearable.map(d => fetch(`${API_BASE}/api/delete/${d.id}?file=false`, { method: 'DELETE' }))
-        );
-        showToast('History cleared');
-        fetchDashboard();
-      } catch {
-        showToast('Unable to clear history');
-      }
+        const res = await fetch(apiBase() + "/api/dashboard");
+        if (!res.ok) return;
+        const data = await res.json();
+        setBanner(false);
+
+        const stats = data.stats || {};
+        $("statActive").textContent = stats.active || 0;
+        $("statCompleted").textContent = stats.completed || 0;
+        $("statFailed").textContent = stats.failed || 0;
+
+        state.downloads = data.downloads || [];
+        renderTasks();
+        renderLibrary(data.storage || {});
+      } catch {}
     }
 
-    document.getElementById('homeClearBtn').addEventListener('click', clearHistory);
-    document.getElementById('dlClearBtn').addEventListener('click', clearHistory);
+    function taskCardHTML(d) {
+      const status = d.status || "QUEUED";
+      const pct = Math.round(Number(d.progress) || 0);
+      const isFailed = status === "FAILED";
+      const isDone = status === "COMPLETED";
+      const isYt = (d.platform || "").toLowerCase() === "youtube" || isYouTubeUrl(d.url);
 
-    /* Filter Listeners */
-    document.querySelectorAll('#dlFilterRow .filter-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        dlFilter = btn.dataset.filter;
-        document.querySelectorAll('#dlFilterRow .filter-pill').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        renderDownloadsTab();
-      });
-    });
+      let badgeText = `${pct}%`;
+      if (isFailed) badgeText = "!";
+      else if (isDone) badgeText = "✓";
+      else if (status === "FETCHING" || status === "QUEUED") badgeText = "…";
 
-    document.querySelectorAll('#libCatRow .filter-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        libCatFilter = btn.dataset.cat;
-        document.querySelectorAll('#libCatRow .filter-pill').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        renderLibraryTab();
-      });
-    });
+      let subText = `${d.platform || "Web"} • ${status}`;
+      if (isFailed) subText = d.error || "Download failed";
+      else if (isDone) subText = `${d.platform || "Web"} • ${formatBytes(d.total_bytes)}`;
+      else if (status === "DOWNLOADING") {
+        subText = `${pct}% • ${formatBytes(d.downloaded_bytes)} / ${formatBytes(d.total_bytes)}`;
+      }
 
-    document.getElementById('librarySearchInput').addEventListener('input', renderLibraryTab);
+      let actions = "";
+      if (isDone) {
+        actions += `<a class="mini-btn accent" href="${apiBase()}/api/file/${d.id}" download title="Save to Phone">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>`;
+      } else if (isFailed) {
+        if (isYt) {
+          actions += `<button class="mini-btn accent" type="button" title="Open 1-Tap Bridge" onclick="openYtBridge('${escapeHtml(d.url).replace(/'/g, "\\'")}')">⚡</button>`;
+        }
+        actions += `<button class="mini-btn accent" type="button" title="Retry" onclick="taskAction('retry', ${d.id})">↻</button>`;
+      } else if (status === "PAUSED") {
+        actions += `<button class="mini-btn accent" type="button" title="Resume" onclick="taskAction('resume', ${d.id})">▶</button>`;
+      } else {
+        actions += `<button class="mini-btn" type="button" title="Cancel" onclick="taskAction('cancel', ${d.id})">■</button>`;
+      }
+      actions += `<button class="mini-btn" type="button" title="Delete" onclick="deleteTask(${d.id})">✕</button>`;
 
-    /* Empty State */
-    function renderEmpty(title, desc) {
       return `
-        <div class="empty-state">
-          <div class="empty-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3v12"/>
-              <polyline points="7 11 12 16 17 11"/>
-              <path d="M4 20h16"/>
-            </svg>
+        <div class="task-item">
+          <div class="task-top">
+            <div class="task-badge ${isFailed ? "failed" : ""} ${isDone ? "done" : ""}">${badgeText}</div>
+            <div class="task-info">
+              <div class="task-title">${escapeHtml(d.title || d.platform || "Media")}</div>
+              <div class="task-sub ${isFailed ? "err" : ""}">${escapeHtml(subText)}</div>
+            </div>
+            <div class="task-actions">${actions}</div>
           </div>
-          <div class="empty-title">${escapeHtml(title)}</div>
-          <div class="empty-desc">${escapeHtml(desc)}</div>
+          <div class="prog-track">
+            <div class="prog-fill ${isFailed ? "failed" : ""}" style="width:${isDone ? 100 : Math.max(pct, status === "FETCHING" ? 15 : 0)}%"></div>
+          </div>
         </div>
       `;
     }
 
-    /* Unified Item Card */
-    function renderItem(item, deleteFromDiskOnRemove = false, allowBulk = false) {
-      const isPaused = item.status === 'PAUSED' || (pausedTaskIds.has(item.id) && item.status !== 'COMPLETED' && !['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(item.status));
-      const isActive = ['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(item.status);
-      const isCompleted = item.status === 'COMPLETED';
-      const isFailed = !isPaused && item.status === 'FAILED';
-      const displayName = item.filename || item.title || 'Downloading media...';
-      const cat = (item.category || 'VIDEO').toUpperCase();
-      const isSelected = allowBulk && bulkMode && selectedIds.has(item.id);
-      const thumbUrl = getItemThumbnail(item);
-
-      const bulkBoxHtml = (allowBulk && bulkMode)
-        ? `<div class="bulk-check ${isSelected ? 'checked' : ''}" onclick="event.stopPropagation(); toggleSelectItem(${item.id})">${isSelected ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}</div>`
-        : '';
-
-      if (isCompleted) {
-        const sizePart = item.total_bytes > 0 ? formatBytes(item.total_bytes) : '';
-        const statusPart = savedGalleryIds.has(item.id) ? 'Saved to Gallery' : (item.platform || 'Ready');
-        const subText = sizePart ? `${sizePart} • ${statusPart}` : statusPart;
-        const badgeTag = cat === 'AUDIO' ? 'MP3' : (cat === 'VIDEO' ? 'MP4' : cat.slice(0, 3));
-
-        const fallbackIcon = cat === 'AUDIO'
-          ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`
-          : cat === 'VIDEO'
-            ? `<svg class="play-tri" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`
-            : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
-
-        const thumbInside = thumbUrl
-          ? `<img class="thumb-img" src="${escapeHtml(thumbUrl)}" alt="" loading="lazy" onerror="this.remove()" />
-             <span class="thumb-scrim"><span class="play-circle"><svg class="play-tri" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>`
-          : fallbackIcon;
-
-        const tapAction = (allowBulk && bulkMode) ? `toggleSelectItem(${item.id})` : `openMediaPlayer(${item.id})`;
-
-        return `
-          <div class="dl-item ${isSelected ? 'selected' : ''}" ${(allowBulk && bulkMode) ? `onclick="toggleSelectItem(${item.id})"` : ''}>
-            <div class="dl-top">
-              ${bulkBoxHtml}
-              <button class="square-play-btn" type="button" onclick="event.stopPropagation(); ${tapAction}" aria-label="Play Media" title="Play">
-                ${thumbInside}
-                <span class="media-type-badge">${badgeTag}</span>
-              </button>
-              <div class="dl-info clickable" onclick="event.stopPropagation(); ${tapAction}">
-                <div class="dl-name" title="${escapeHtml(displayName)}">${escapeHtml(displayName)}</div>
-                <div class="dl-sub tabular">${escapeHtml(subText)}</div>
-              </div>
-              ${!(allowBulk && bulkMode) ? `
-                <div class="dl-controls">
-                  <button class="ctrl-btn" type="button" onclick="shareMediaById(${item.id})" aria-label="Share" title="Share">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="18" cy="5" r="3"/>
-                      <circle cx="6" cy="12" r="3"/>
-                      <circle cx="18" cy="19" r="3"/>
-                      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-                      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-                    </svg>
-                  </button>
-                  <button class="ctrl-btn muted-btn" type="button" onclick="removeTask(${item.id}, ${deleteFromDiskOnRemove})" aria-label="Remove" title="${deleteFromDiskOnRemove ? 'Delete File' : 'Remove'}">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="18" y1="6" x2="6" y2="18"/>
-                      <line x1="6" y1="6" x2="18" y2="18"/>
-                    </svg>
-                  </button>
-                </div>
-              ` : ''}
-            </div>
-          </div>
-        `;
+    function renderTasks() {
+      const homeEl = $("homeTaskList");
+      const allEl = $("allTaskList");
+      if (!state.downloads.length) {
+        homeEl.innerHTML = `<div class="empty-state">No downloads yet. Paste any link above.</div>`;
+        allEl.innerHTML = `<div class="empty-state">No download history yet.</div>`;
+        return;
       }
+      homeEl.innerHTML = state.downloads.slice(0, 6).map(taskCardHTML).join("");
+      allEl.innerHTML = state.downloads.map(taskCardHTML).join("");
+    }
 
-      const pct = isFailed ? 0 : Math.min(Math.max(Number(item.progress || 0), 0), 100);
-      const dashOffset = RING_CIRCUMFERENCE * (1 - pct / 100);
-
-      let subText = '';
-      let etaLineHtml = '';
-      if (isPaused) {
-        const dlStr = item.downloaded_bytes > 0 ? formatBytes(item.downloaded_bytes) : '';
-        const totStr = item.total_bytes > 0 ? formatBytes(item.total_bytes) : '';
-        const sizePart = dlStr && totStr ? `${dlStr} / ${totStr}` : dlStr;
-        subText = sizePart ? `${sizePart} • Paused` : 'Paused — tap Resume';
-      } else if (isActive) {
-        const dlStr = item.downloaded_bytes > 0 ? formatBytes(item.downloaded_bytes) : '';
-        const totStr = item.total_bytes > 0 ? formatBytes(item.total_bytes) : '';
-        subText = dlStr && totStr ? `${dlStr} / ${totStr}` : (dlStr || (item.status === 'FETCHING' ? 'Fetching media...' : 'Queued'));
-        const { etaText, speedText } = getAvgSpeedAndEta(item);
-        const liveMetrics = [etaText, speedText].filter(Boolean).join(' • ');
-        if (liveMetrics) {
-          etaLineHtml = `<div class="dl-eta tabular">${escapeHtml(liveMetrics)}</div>`;
-        }
-      } else {
-        subText = item.error || 'Download failed';
+    function renderLibrary(storage) {
+      const completed = state.downloads.filter((d) => d.status === "COMPLETED");
+      $("storageLabel").textContent = `${completed.length} files • ${formatBytes(storage.app_used || 0)}`;
+      const libEl = $("libraryList");
+      if (!completed.length) {
+        libEl.innerHTML = `<div class="empty-state">Completed cloud files will appear here for saving to your phone.</div>`;
+        return;
       }
-
-      let controlsHtml = '';
-      if (!(allowBulk && bulkMode)) {
-        if (isActive) {
-          controlsHtml = `
-            <button class="ctrl-btn warn-btn" type="button" onclick="pauseTask(${item.id})" aria-label="Pause" title="Pause">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <rect x="6" y="5" width="4" height="14" rx="1"/>
-                <rect x="14" y="5" width="4" height="14" rx="1"/>
-              </svg>
-            </button>
-            <button class="ctrl-btn muted-btn" type="button" onclick="cancelTask(${item.id})" aria-label="Cancel" title="Cancel">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"/>
-                <line x1="6" y1="6" x2="18" y2="18"/>
-              </svg>
-            </button>
-          `;
-        } else if (isPaused) {
-          controlsHtml = `
-            <button class="ctrl-btn" type="button" onclick="resumeTask(${item.id})" aria-label="Resume" title="Resume">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="6 4 20 12 6 20 6 4"/>
-              </svg>
-            </button>
-            <button class="ctrl-btn muted-btn" type="button" onclick="removeTask(${item.id}, false)" aria-label="Remove" title="Remove">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"/>
-                <line x1="6" y1="6" x2="18" y2="18"/>
-              </svg>
-            </button>
-          `;
-        } else {
-          controlsHtml = `
-            <button class="ctrl-btn" type="button" onclick="retryTask(${item.id})" aria-label="Retry" title="Retry">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="23 4 23 10 17 10"/>
-                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-              </svg>
-            </button>
-            <button class="ctrl-btn muted-btn" type="button" onclick="removeTask(${item.id}, false)" aria-label="Remove" title="Remove">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"/>
-                <line x1="6" y1="6" x2="18" y2="18"/>
-              </svg>
-            </button>
-          `;
-        }
-      }
-
-      const activeBarWidth = Math.max(pct, 8);
-      const bufferWidth = isActive ? Math.min(18, Math.max(0, 100 - activeBarWidth)) : 0;
-      const barHtml = isFailed
-        ? `<div class="wide-fill failed" style="width:100%;"></div>`
-        : isPaused
-          ? `<div class="wide-fill paused" style="width:${activeBarWidth}%;"></div>`
-          : `<div class="wide-fill" style="width:${activeBarWidth}%;"></div>${bufferWidth > 0 ? `<div class="wide-buffer" style="width:${bufferWidth}%;"></div>` : ''}`;
-
-      const stateClass = isFailed ? 'failed' : (isPaused ? 'paused' : '');
-
-      return `
-        <div class="dl-item ${isSelected ? 'selected' : ''}" ${(allowBulk && bulkMode) ? `onclick="toggleSelectItem(${item.id})"` : ''}>
-          <div class="dl-top has-bar">
-            ${bulkBoxHtml}
-            <div class="ring-wrap">
-              <svg class="ring-svg" viewBox="0 0 50 50">
-                <circle class="ring-track" cx="25" cy="25" r="${RING_RADIUS}" />
-                <circle
-                  class="ring-progress ${stateClass}"
-                  cx="25"
-                  cy="25"
-                  r="${RING_RADIUS}"
-                  stroke-dasharray="${RING_CIRCUMFERENCE.toFixed(2)}"
-                  stroke-dashoffset="${isFailed ? 0 : dashOffset.toFixed(2)}"
-                />
-              </svg>
-              <span class="ring-label tabular ${stateClass}">${isFailed ? '!' : pct + '%'}</span>
-            </div>
-
-            <div class="dl-info">
-              <div class="dl-name" title="${escapeHtml(displayName)}">${escapeHtml(displayName)}</div>
-              <div class="dl-sub tabular ${isFailed ? 'error-text' : (isPaused ? 'paused-text' : '')}">${escapeHtml(subText)}</div>
-              ${etaLineHtml}
-            </div>
-
-            <div class="dl-controls">${controlsHtml}</div>
-          </div>
-
-          <div class="wide-bar">${barHtml}</div>
-        </div>
-      `;
+      libEl.innerHTML = completed.map(taskCardHTML).join("");
     }
 
-    function renderHomeTab() {
-      const { stats, downloads } = latestData;
-      const list = downloads || [];
-      const activeCount = stats.active || 0;
-
-      document.getElementById('statActive').textContent = activeCount;
-      document.getElementById('statCompleted').textContent = stats.completed || 0;
-      document.getElementById('statFailed').textContent = stats.failed || 0;
-
-      const navBadge = document.getElementById('navActiveBadge');
-      navBadge.textContent = activeCount;
-      navBadge.classList.toggle('show', activeCount > 0);
-
-      const speedChip = document.getElementById('topSpeedChip');
-      const spd = Number(stats.speed || 0);
-      if (spd > 0) {
-        speedChip.textContent = formatSpeed(spd);
-        speedChip.classList.add('show');
-      } else {
-        speedChip.classList.remove('show');
-      }
-
-      const hasClearable = list.some(d => (d.status === 'COMPLETED' || d.status === 'FAILED') && !pausedTaskIds.has(d.id));
-      document.getElementById('homeClearBtn').disabled = !hasClearable;
-      document.getElementById('dlClearBtn').disabled = !hasClearable;
-
-      const container = document.getElementById('homeDownloadsList');
-      container.innerHTML = list.length
-        ? list.slice(0, 8).map(item => renderItem(item, false, false)).join('')
-        : renderEmpty('No downloads yet', 'Paste a video link or share directly from any app');
-    }
-
-    function renderDownloadsTab() {
-      const list = (latestData.downloads || []).filter(d => {
-        const isPaused = d.status === 'PAUSED' || (pausedTaskIds.has(d.id) && d.status !== 'COMPLETED');
-        if (dlFilter === 'ACTIVE') return ['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(d.status) || isPaused;
-        if (dlFilter === 'COMPLETED') return d.status === 'COMPLETED';
-        if (dlFilter === 'FAILED') return d.status === 'FAILED' && !isPaused;
-        return true;
-      });
-      document.getElementById('allDownloadsList').innerHTML = list.length
-        ? list.map(item => renderItem(item, false, true)).join('')
-        : renderEmpty('Nothing here', 'No downloads match this filter');
-    }
-
-    function renderLibraryTab() {
-      const s = latestData.storage || {};
-      const pct = s.disk_percent || 0;
-      document.getElementById('storagePctLabel').textContent = pct + '% Used';
-      document.getElementById('storageFillBar').style.width = pct + '%';
-      document.getElementById('storageAppMeta').textContent =
-        `TurboLoad: ${formatBytes(s.app_used)} (${s.file_count || 0} files)`;
-      document.getElementById('storageFreeMeta').textContent = `Free: ${formatBytes(s.disk_free)}`;
-      document.getElementById('saveDirText').textContent = s.download_dir || 'Waiting for cloud engine...';
-
-      const q = (document.getElementById('librarySearchInput').value || '').toLowerCase().trim();
-      const files = (latestData.downloads || []).filter(d => {
-        if (d.status !== 'COMPLETED') return false;
-        if (libCatFilter !== 'ALL' && d.category !== libCatFilter) return false;
-        if (q && !(d.filename || d.title || '').toLowerCase().includes(q) && !(d.platform || '').toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      document.getElementById('libraryCountLabel').textContent = `${files.length} ${files.length === 1 ? 'item' : 'items'}`;
-      document.getElementById('libraryList').innerHTML = files.length
-        ? files.map(item => renderItem(item, true, true)).join('')
-        : renderEmpty('Library is empty', 'Completed videos and audio will appear here');
-    }
-
-    function renderAllViews() {
-      renderHomeTab();
-      renderDownloadsTab();
-      renderLibraryTab();
-      syncBulkUI();
-    }
-
-    /* Cloud Dashboard Fetch with Non-Overlapping Guard */
-    async function probeEngine(baseUrl) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 8000);
+    async function taskAction(action, id) {
       try {
-        const res = await fetch(baseUrl + '/api/dashboard', {
-          cache: 'no-store',
-          signal: controller.signal
-        });
-        clearTimeout(timer);
-        if (!res.ok) throw new Error();
-        return await res.json();
-      } catch (err) {
-        clearTimeout(timer);
-        throw err;
-      }
-    }
-
-    async function fetchDashboard() {
-      if (isFetching) return;
-      isFetching = true;
-      try {
-        const data = await probeEngine(API_BASE);
-        latestData = data;
-        setEngineState(true, false);
-        evaluateCrashRecovery(latestData.downloads || []);
-        persistActiveQueue(latestData.downloads || []);
-
-        for (const item of latestData.downloads || []) {
-          if (['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(item.status)) {
-            pendingGalleryIds.add(item.id);
-            smartResumeCandidates.add(item.id);
-            pausedTaskIds.delete(item.id);
-          } else if (item.status === 'COMPLETED' && pendingGalleryIds.has(item.id)) {
-            pendingGalleryIds.delete(item.id);
-            smartResumeCandidates.delete(item.id);
-            pausedTaskIds.delete(item.id);
-            speedSamples.delete(item.id);
-            if (autoGallerySave) saveToGallery(item, true);
-          } else if (item.status === 'FAILED' && !pausedTaskIds.has(item.id)) {
-            pendingGalleryIds.delete(item.id);
-            speedSamples.delete(item.id);
-          }
-        }
-
-        renderAllViews();
-
-        if (pendingSharedUrl) {
-          const urlToRun = pendingSharedUrl;
-          pendingSharedUrl = null;
-          startDownload(urlToRun, true);
-        }
+        await fetch(`${apiBase()}/api/${action}/${id}`, { method: "POST" });
+        refreshDashboard();
       } catch {
-        setEngineState(false, isConnectingEngine);
-        renderAllViews();
-      } finally {
-        isFetching = false;
+        showToast("Action failed");
       }
     }
 
-    /* Android Share Target */
-    function handleIncomingShare() {
+    async function deleteTask(id) {
+      try {
+        await fetch(`${apiBase()}/api/delete/${id}?file=true`, { method: "DELETE" });
+        refreshDashboard();
+      } catch {
+        showToast("Delete failed");
+      }
+    }
+
+    async function clearFailed() {
+      try {
+        await fetch(apiBase() + "/api/clear-failed", { method: "POST" });
+        showToast("Cleared failed tasks");
+        refreshDashboard();
+      } catch {
+        showToast("Unable to clear right now");
+      }
+    }
+
+    function saveSettings() {
+      const cUrl = $("cloudUrlInput").value.trim().replace(/\/+$/, "");
+      const lUrl = $("localUrlInput").value.trim().replace(/\/+$/, "");
+      if (cUrl) {
+        state.cloudUrl = cUrl;
+        localStorage.setItem("tl_cloud_url", cUrl);
+      }
+      if (lUrl) {
+        state.localUrl = lUrl;
+        localStorage.setItem("tl_local_url", lUrl);
+      }
+      showToast("Settings saved!");
+      pingServer(true);
+    }
+
+    async function updateEngine() {
+      showToast("Updating yt-dlp on server...");
+      try {
+        const res = await fetch(apiBase() + "/api/update-engine", { method: "POST" });
+        const data = await res.json();
+        showToast(data.ok ? (data.message || "Engine updated!") : (data.error || "Update failed"));
+      } catch {
+        showToast("Engine update request failed");
+      }
+    }
+
+    function checkSharedUrl() {
       const params = new URLSearchParams(window.location.search);
-      const candidate = params.get('shared_url') || params.get('shared_text') || params.get('shared_title') || '';
-      const sharedUrl = extractFirstUrl(candidate);
-      if (sharedUrl) {
-        document.getElementById('urlInput').value = sharedUrl;
+      const raw = params.get("url") || params.get("text") || params.get("title") || "";
+      const match = raw.match(/https?:\/\/[^\s]+/i);
+      if (match) {
+        $("urlInput").value = match[0];
+        updateYtHint();
+        if (state.cloudMode && state.ytBridgeEnabled && isYouTubeUrl(match[0])) {
+          openYtBridge(match[0]);
+        }
         window.history.replaceState({}, document.title, window.location.pathname);
-        pendingSharedUrl = sharedUrl;
-        showToast('Shared link received');
       }
     }
 
-    handleIncomingShare();
-    wakeCloudEngine(true);
-    setInterval(fetchDashboard, 2200);
+    // Event bindings
+    $("pasteBtn").addEventListener("click", async () => {
+      try {
+        const txt = await navigator.clipboard.readText();
+        if (txt) {
+          $("urlInput").value = txt.trim();
+          updateYtHint();
+        } else {
+          showToast("Clipboard is empty");
+        }
+      } catch {
+        showToast("Tap inside box and paste manually");
+      }
+    });
 
-    /* Service Worker & Install Prompt */
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+    $("urlInput").addEventListener("input", updateYtHint);
+    $("downloadBtn").addEventListener("click", handleDownloadClick);
+    $("clearFailedBtn").addEventListener("click", clearFailed);
+
+    document.querySelectorAll(".q-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".q-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.quality = btn.dataset.q;
       });
+    });
+
+    $("modePill").addEventListener("click", () => {
+      state.cloudMode = !state.cloudMode;
+      localStorage.setItem("tl_cloud_mode", String(state.cloudMode));
+      applyModeUI();
+      pingServer(true);
+    });
+
+    $("bridgeToggle").addEventListener("click", () => {
+      state.ytBridgeEnabled = !state.ytBridgeEnabled;
+      localStorage.setItem("tl_yt_bridge", String(state.ytBridgeEnabled));
+      applyModeUI();
+      showToast(state.ytBridgeEnabled ? "YouTube 1-Tap Bridge ON" : "YouTube 1-Tap Bridge OFF");
+    });
+
+    $("themeBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+    });
+
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+        $("view-" + btn.dataset.view).classList.add("active");
+      });
+    });
+
+    $("ytBridgeModal").addEventListener("click", (e) => {
+      if (e.target === $("ytBridgeModal")) closeYtBridge();
+    });
+
+    // Init
+    applyTheme();
+    applyModeUI();
+    checkSharedUrl();
+    pingServer(false);
+    state.pollTimer = setInterval(() => {
+      if (!document.hidden) refreshDashboard();
+    }, 3500);
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
-
-    let deferredPrompt = null;
-    const installBtn = document.getElementById('installAppBtn');
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installBtn.style.display = 'inline-flex';
-    });
-
-    installBtn.addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') {
-        installBtn.style.display = 'none';
-        showToast('TurboLoad installed');
-      }
-      deferredPrompt = null;
-    });
-
-    window.addEventListener('appinstalled', () => {
-      installBtn.style.display = 'none';
-      deferredPrompt = null;
-    });
   </script>
 </body>
 </html>
