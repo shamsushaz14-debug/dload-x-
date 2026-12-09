@@ -1,61 +1,81 @@
-const CACHE_NAME = 'turboload-gh-v2';
-const APP_SHELL = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+const CACHE_NAME = "turboload-pwa-v5";
+const CORE_ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.json"
 ];
 
-self.addEventListener('install', (event) => {
+// Install: cache core shell and activate immediately
+self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
   );
   self.skipWaiting();
 });
 
-self.addEventListener('activate', (event) => {
+// Activate: remove all older caches and take control immediately
+self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
       )
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
+// Fetch: bypass backend/external APIs, use Network-First for pages (supports Share Target query params)
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
 
-  if (event.request.method !== 'GET' || url.origin !== self.location.origin) {
+  const url = new URL(req.url);
+
+  // Never intercept backend APIs (Render, localhost/Termux) or third-party hosts
+  if (
+    url.origin !== self.location.origin ||
+    url.hostname.includes("onrender.com") ||
+    url.hostname === "127.0.0.1" ||
+    url.hostname === "localhost" ||
+    url.pathname.startsWith("/api/")
+  ) {
     return;
   }
 
-  if (event.request.mode === 'navigate') {
+  // Network-First for HTML navigations so UI updates load immediately
+  if (req.mode === "navigate" || req.destination === "document") {
     event.respondWith(
-      fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone));
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
           }
-          return response;
+          return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() =>
+          caches.match("./index.html", { ignoreSearch: true }).then((cached) => cached || caches.match("./"))
+        )
     );
     return;
   }
 
+  // Stale-While-Revalidate for static same-origin assets (manifest, icons, etc.)
   event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response && response.status === 200) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        }
-        return response;
-      })
-      .catch(() => caches.match(event.request, { ignoreSearch: true }))
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
+      const networkFetch = fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => cached);
+
+      return cached || networkFetch;
+    })
   );
 });
