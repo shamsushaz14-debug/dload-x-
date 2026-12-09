@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "DLOAD X",
-  "short_name": "DLOAD X",
-  "description": "One Link. Every File. Complete Control.",
+  "name": "TurboLoad",
+  "short_name": "TurboLoad",
+  "description": "Fast, Smart Media & File Downloader.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0F0F0F",
-  "theme_color": "#0F0F0F",
+  "background_color": "#0B0F14",
+  "theme_color": "#0B0F14",
   "icons": [
     {
       "src": "./icon-192.png",
