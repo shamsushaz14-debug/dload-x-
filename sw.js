@@ -1,4 +1,4 @@
-const CACHE_NAME = 'turboload-gh-v1';
+const CACHE_NAME = 'turboload-gh-v2';
 const APP_SHELL = [
   './',
   './index.html',
