@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0B0F14" />
-  <title>DLOAD X</title>
+  <title>TurboLoad</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-512.png" />
@@ -39,12 +39,13 @@
       --text-muted: #7C8B9B;
       --text-dim: #5A6978;
       --warning: #F59E0B;
-      --warning-soft: rgba(245, 158, 11, 0.14);
+      --warning-soft: rgba(245, 158, 11, 0.13);
+      --warning-text: #FCD34D;
       --danger: #F87171;
       --danger-soft: rgba(248, 113, 113, 0.13);
       --danger-text: #FCA5A5;
       --divider: rgba(255, 255, 255, 0.065);
-      --nav-bg: rgba(14, 19, 26, 0.86);
+      --nav-bg: rgba(14, 19, 26, 0.88);
       --toast-bg: #1B2530;
       --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
       --play-bg: linear-gradient(145deg, rgba(34, 211, 190, 0.18) 0%, rgba(13, 148, 136, 0.1) 100%);
@@ -76,12 +77,13 @@
       --text-muted: #64748B;
       --text-dim: #94A3B8;
       --warning: #D97706;
-      --warning-soft: rgba(217, 119, 6, 0.12);
+      --warning-soft: rgba(217, 119, 6, 0.11);
+      --warning-text: #B45309;
       --danger: #DC2626;
       --danger-soft: rgba(220, 38, 38, 0.09);
       --danger-text: #B91C1C;
       --divider: rgba(15, 23, 42, 0.07);
-      --nav-bg: rgba(255, 255, 255, 0.88);
+      --nav-bg: rgba(255, 255, 255, 0.9);
       --toast-bg: #0F172A;
       --card-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
       --play-bg: linear-gradient(145deg, rgba(13, 148, 136, 0.13) 0%, rgba(13, 148, 136, 0.06) 100%);
@@ -99,9 +101,13 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
       transition: background 0.22s ease, color 0.22s ease;
       -webkit-font-smoothing: antialiased;
+    }
+
+    body.has-bulk-bar {
+      padding-bottom: calc(162px + env(safe-area-inset-bottom));
     }
 
     .tabular { font-variant-numeric: tabular-nums; }
@@ -117,14 +123,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 2px 2px 16px;
+      padding: 2px 2px 15px;
       gap: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
     }
 
     .brand-icon {
@@ -135,9 +141,9 @@
     }
 
     .brand-name {
-      font-size: 1.3rem;
+      font-size: 1.28rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.2px;
       color: var(--accent);
       line-height: 1;
     }
@@ -274,56 +280,77 @@
       color: var(--accent);
     }
 
-    /* Offline Action Card */
-    .offline-card {
+    /* Alert / Recovery Cards */
+    .banner-card {
       display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: var(--danger-soft);
-      border: 1px solid rgba(248, 113, 113, 0.3);
+      gap: 10px;
       border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
     }
 
-    .offline-card.show { display: flex; }
-    .offline-info { min-width: 0; }
+    .banner-card.show { display: flex; }
 
-    .offline-title {
-      font-size: 0.82rem;
+    .banner-card.offline {
+      background: var(--danger-soft);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+    }
+
+    .banner-card.recovery {
+      background: var(--warning-soft);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+    }
+
+    .banner-info { min-width: 0; flex: 1; }
+
+    .banner-title {
+      font-size: 0.8rem;
       font-weight: 800;
-      color: var(--danger-text);
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .offline-desc {
-      font-size: 0.72rem;
+    .banner-card.offline .banner-title { color: var(--danger-text); }
+    .banner-card.recovery .banner-title { color: var(--warning-text); }
+
+    .banner-desc {
+      font-size: 0.71rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
 
-    .connect-engine-btn {
+    .banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-cta {
       background: var(--btn-bg);
       color: var(--btn-text);
       border: none;
-      border-radius: 11px;
-      padding: 8px 13px;
-      font-size: 0.76rem;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.74rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px var(--accent-glow);
-      transition: transform 0.15s;
     }
 
-    .connect-engine-btn:active { transform: scale(0.95); }
+    .mini-cta.ghost {
+      background: var(--chip-bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--card-border);
+    }
+
+    .mini-cta:active { transform: scale(0.95); }
 
     /* Tab Sections */
     .tab-section {
@@ -338,7 +365,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Main Panel Cards */
+    /* Panels */
     .panel {
       background: var(--card);
       border: 1px solid var(--card-border);
@@ -365,16 +392,27 @@
       letter-spacing: -0.01em;
     }
 
+    .panel-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .panel-action {
       background: none;
       border: none;
       color: var(--accent);
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
-      padding: 4px 6px;
+      padding: 4px 7px;
       border-radius: 8px;
       transition: background 0.15s, opacity 0.15s;
+    }
+
+    .panel-action.active-pill {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
     }
 
     .panel-action:active { background: var(--accent-soft); }
@@ -427,6 +465,124 @@
     .paste-chip:active {
       transform: scale(0.94);
       background: var(--chip-hover);
+    }
+
+    /* Duplicate Warning Strip */
+    .dup-alert {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--warning-soft);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 11px;
+    }
+
+    .dup-alert.show { display: flex; }
+
+    .dup-text {
+      font-size: 0.74rem;
+      color: var(--warning-text);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .dup-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Download Preview Card */
+    .preview-card {
+      display: none;
+      align-items: center;
+      gap: 11px;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 12px;
+      animation: fadeUp 0.18s ease;
+    }
+
+    .preview-card.show { display: flex; }
+
+    .preview-thumb-box {
+      width: 78px;
+      height: 50px;
+      border-radius: 10px;
+      background: var(--chip-bg);
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+
+    .preview-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-dur-badge {
+      position: absolute;
+      bottom: 3px;
+      right: 4px;
+      background: rgba(0, 0, 0, 0.78);
+      color: #FFF;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+
+    .preview-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .preview-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .preview-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .preview-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.66rem;
+      font-weight: 700;
     }
 
     /* Quality Pills */
@@ -586,8 +742,17 @@
     .dl-list { display: flex; flex-direction: column; }
 
     .dl-item {
-      padding: 14px 0;
+      padding: 13px 0;
       border-bottom: 1px solid var(--divider);
+      transition: background 0.15s;
+    }
+
+    .dl-item.selected {
+      background: var(--accent-soft);
+      margin: 0 -10px;
+      padding: 13px 10px;
+      border-radius: 14px;
+      border-bottom-color: transparent;
     }
 
     .dl-item:last-child {
@@ -598,10 +763,30 @@
     .dl-top {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
     }
 
-    .dl-top.has-bar { margin-bottom: 11px; }
+    .dl-top.has-bar { margin-bottom: 10px; }
+
+    /* Bulk Selection Checkbox */
+    .bulk-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1.8px solid var(--text-dim);
+      background: var(--input-bg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--btn-text);
+      transition: all 0.15s;
+    }
+
+    .bulk-check.checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
 
     /* Circular SVG Ring */
     .ring-wrap {
@@ -647,10 +832,10 @@
     .ring-label.paused { color: var(--warning); }
     .ring-label.failed { color: var(--danger); font-size: 0.85rem; }
 
-    /* Video Square Play Button */
+    /* Video Square Play Button with Thumbnail Support */
     .square-play-btn {
-      width: 48px;
-      height: 48px;
+      width: 52px;
+      height: 52px;
       border-radius: 13px;
       background: var(--play-bg);
       border: 1.5px solid var(--accent-border);
@@ -660,14 +845,39 @@
       flex-shrink: 0;
       cursor: pointer;
       position: relative;
-      transition: transform 0.15s ease, background 0.18s ease, color 0.18s ease;
+      overflow: hidden;
+      transition: transform 0.15s ease, border-color 0.18s ease;
     }
 
-    .square-play-btn:active {
-      transform: scale(0.92);
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border-color: transparent;
+    .square-play-btn:active { transform: scale(0.92); }
+
+    .square-play-btn .thumb-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .square-play-btn .thumb-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 10, 15, 0.42);
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+    }
+
+    .square-play-btn .play-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.58);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      display: grid;
+      place-items: center;
     }
 
     .square-play-btn .play-tri { margin-left: 2px; }
@@ -675,12 +885,16 @@
     .media-type-badge {
       position: absolute;
       bottom: 3px;
-      right: 5px;
-      font-size: 0.5rem;
+      right: 4px;
+      font-size: 0.48rem;
       font-weight: 800;
       letter-spacing: 0.3px;
-      opacity: 0.85;
+      z-index: 3;
       line-height: 1;
+      background: rgba(0, 0, 0, 0.65);
+      color: #FFF;
+      padding: 2px 4px;
+      border-radius: 4px;
     }
 
     /* Item Details */
@@ -688,7 +902,7 @@
     .dl-info.clickable { cursor: pointer; }
 
     .dl-name {
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       font-weight: 700;
       color: var(--text);
       white-space: nowrap;
@@ -698,8 +912,18 @@
     }
 
     .dl-sub {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dl-eta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -712,7 +936,7 @@
     .dl-controls {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       flex-shrink: 0;
     }
 
@@ -746,7 +970,7 @@
     /* Clean Wide Pill Progress Bar */
     .wide-bar {
       width: 100%;
-      height: 14px;
+      height: 13px;
       border-radius: 999px;
       background: var(--track-bg);
       border: 1px solid var(--track-border);
@@ -787,6 +1011,77 @@
       0%, 100% { opacity: 0.5; }
       50% { opacity: 0.92; }
     }
+
+    /* Floating Bulk Actions Bar */
+    .bulk-bar {
+      position: fixed;
+      bottom: calc(68px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translate(-50%, 18px);
+      width: calc(100% - 24px);
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 10px 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      z-index: 70;
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .bulk-bar.show {
+      display: flex;
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .bulk-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bulk-bar-btns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .bulk-act {
+      background: var(--chip-bg);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 8px 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .bulk-act.teal {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .bulk-act.danger {
+      background: var(--danger-soft);
+      border-color: rgba(248, 113, 113, 0.25);
+      color: var(--danger);
+    }
+
+    .bulk-act:active { transform: scale(0.95); }
 
     /* Storage Meta */
     .storage-meta {
@@ -834,7 +1129,6 @@
       word-break: break-all;
     }
 
-    /* Engine Update Button */
     .update-engine-btn {
       background: var(--accent-soft);
       color: var(--accent);
@@ -849,7 +1143,6 @@
       gap: 6px;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: transform 0.15s, opacity 0.15s;
     }
 
     .update-engine-btn:active { transform: scale(0.95); }
@@ -875,7 +1168,6 @@
       font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.16s;
     }
 
     .seg-btn.active {
@@ -1041,8 +1333,8 @@
 
     .nav-badge.show { display: grid; }
 
-    /* Built-in Media Player Modal */
-    .player-backdrop {
+    /* Modals (Media Player & Move Folder) */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(6, 9, 14, 0.78);
@@ -1055,9 +1347,9 @@
       padding: 16px;
     }
 
-    .player-backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex; }
 
-    .player-sheet {
+    .modal-sheet {
       width: 100%;
       max-width: 520px;
       background: var(--card);
@@ -1068,7 +1360,7 @@
       animation: fadeUp 0.18s ease;
     }
 
-    .player-head {
+    .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1077,8 +1369,8 @@
       border-bottom: 1px solid var(--divider);
     }
 
-    .player-title {
-      font-size: 0.9rem;
+    .modal-title {
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--text);
       white-space: nowrap;
@@ -1086,7 +1378,7 @@
       text-overflow: ellipsis;
     }
 
-    .player-meta {
+    .modal-sub {
       font-size: 0.72rem;
       color: var(--text-muted);
       margin-top: 2px;
@@ -1138,6 +1430,31 @@
     }
 
     .audio-stage audio { width: 100%; }
+
+    .modal-body { padding: 15px; }
+
+    .folder-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .folder-chip {
+      background: var(--chip-bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .folder-chip:active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
 
     .player-foot {
       display: flex;
@@ -1226,19 +1543,17 @@
     <header class="header">
       <div class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v12"/>
-            <polyline points="7 11 12 16 17 11"/>
-            <path d="M4 20h16"/>
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
           </svg>
         </span>
-        <h1 class="brand-name">DLOAD X</h1>
+        <h1 class="brand-name">TurboLoad</h1>
       </div>
 
       <div class="header-actions">
         <button class="install-btn" id="installAppBtn" type="button">Install</button>
         <div class="speed-chip tabular" id="topSpeedChip">0 B/s</div>
-        <button class="engine-switch" id="enginePowerSwitch" type="button" title="Tap to Wake & Connect Termux Engine">
+        <button class="engine-switch" id="enginePowerSwitch" type="button" title="Wake & Connect Termux Engine">
           <span class="switch-track-mini"></span>
           <span id="engineText">OFF</span>
         </button>
@@ -1246,10 +1561,10 @@
       </div>
     </header>
 
-    <!-- Offline 1-Tap Connect Card -->
-    <div class="offline-card" id="offlineCard">
-      <div class="offline-info">
-        <div class="offline-title">
+    <!-- Offline 1-Tap Connect Banner -->
+    <div class="banner-card offline" id="offlineCard">
+      <div class="banner-info">
+        <div class="banner-title">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"/>
             <line x1="12" y1="8" x2="12" y2="12"/>
@@ -1257,21 +1572,35 @@
           </svg>
           Engine Offline
         </div>
-        <div class="offline-desc">Tap Turn ON to launch Termux & auto-connect</div>
+        <div class="banner-desc">Tap Turn ON to launch Termux & auto-connect</div>
       </div>
-      <button class="connect-engine-btn" id="bannerConnectBtn" type="button">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
-          <line x1="12" y1="2" x2="12" y2="12"/>
-        </svg>
-        Turn ON
-      </button>
+      <div class="banner-actions">
+        <button class="mini-cta" id="bannerConnectBtn" type="button">Turn ON</button>
+      </div>
+    </div>
+
+    <!-- Crash Recovery Banner -->
+    <div class="banner-card recovery" id="recoveryCard">
+      <div class="banner-info">
+        <div class="banner-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          </svg>
+          Crash Recovery
+        </div>
+        <div class="banner-desc" id="recoveryDesc">Interrupted downloads found from previous session</div>
+      </div>
+      <div class="banner-actions">
+        <button class="mini-cta" id="restoreQueueBtn" type="button">Restore</button>
+        <button class="mini-cta ghost" id="dismissRecoveryBtn" type="button">Dismiss</button>
+      </div>
     </div>
 
     <!-- HOME TAB -->
     <section id="tab-home" class="tab-section active">
 
-      <!-- URL Input & Compact Download Card -->
+      <!-- URL Input, Preview, Duplicate Check & Compact Download -->
       <div class="panel">
         <div class="url-box">
           <input
@@ -1283,6 +1612,28 @@
             spellcheck="false"
           />
           <button class="paste-chip" id="pasteBtn" type="button">PASTE</button>
+        </div>
+
+        <!-- Duplicate Detection Alert -->
+        <div class="dup-alert" id="dupAlert">
+          <div class="dup-text" id="dupAlertText">This file is already in your downloads</div>
+          <button class="dup-btn" id="dupPlayBtn" type="button">Play Existing</button>
+        </div>
+
+        <!-- Download Preview Card -->
+        <div class="preview-card" id="previewCard">
+          <div class="preview-thumb-box" id="previewThumbBox">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+          </div>
+          <div class="preview-meta">
+            <div class="preview-title" id="previewTitle">Fetching preview...</div>
+            <div class="preview-tags tabular" id="previewTags">
+              <span class="preview-pill" id="previewPlatform">Detecting</span>
+              <span id="previewSize"></span>
+            </div>
+          </div>
         </div>
 
         <div class="quality-grid" id="homeQualityGrid">
@@ -1335,7 +1686,10 @@
       <div class="panel">
         <div class="panel-head">
           <h2 class="panel-title">Queue & History</h2>
-          <button class="panel-action" id="dlClearBtn" type="button">Clear</button>
+          <div class="panel-head-actions">
+            <button class="panel-action" id="dlSelectToggleBtn" type="button">Select</button>
+            <button class="panel-action" id="dlClearBtn" type="button">Clear</button>
+          </div>
         </div>
 
         <div class="filter-row" id="dlFilterRow">
@@ -1362,7 +1716,7 @@
           <div class="wide-fill full" id="storageFillBar" style="width:0%;"></div>
         </div>
         <div class="storage-meta tabular">
-          <span id="storageAppMeta">DLOAD X: 0 B (0 files)</span>
+          <span id="storageAppMeta">TurboLoad: 0 B (0 files)</span>
           <span id="storageFreeMeta">Free: 0 GB</span>
         </div>
       </div>
@@ -1371,7 +1725,10 @@
       <div class="panel">
         <div class="panel-head">
           <h2 class="panel-title">Media Library</h2>
-          <span class="tabular" style="font-size:0.76rem; font-weight:700; color:var(--text-muted);" id="libraryCountLabel">0 items</span>
+          <div class="panel-head-actions">
+            <span class="tabular" style="font-size:0.74rem; font-weight:700; color:var(--text-muted);" id="libraryCountLabel">0 items</span>
+            <button class="panel-action" id="libSelectToggleBtn" type="button">Select</button>
+          </div>
         </div>
 
         <div class="search-box">
@@ -1434,13 +1791,10 @@
           <div class="setting-block">
             <div class="setting-row">
               <div>
-                <div class="setting-label">Appearance</div>
-                <div class="setting-hint">Switch between Dark and Light mode</div>
+                <div class="setting-label">Smart Resume</div>
+                <div class="setting-hint">Auto-resume interrupted downloads when network returns</div>
               </div>
-              <div class="theme-segment" id="themeSegment">
-                <button class="seg-btn active" type="button" data-theme-val="dark">Dark</button>
-                <button class="seg-btn" type="button" data-theme-val="light">Light</button>
-              </div>
+              <button class="switch-btn on" id="smartResumeSwitch" type="button" aria-label="Smart Resume"></button>
             </div>
           </div>
 
@@ -1451,6 +1805,19 @@
                 <div class="setting-hint">Automatically save finished media to your Gallery</div>
               </div>
               <button class="switch-btn on" id="autoGallerySwitch" type="button" aria-label="Auto-Save to Gallery"></button>
+            </div>
+          </div>
+
+          <div class="setting-block">
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Appearance</div>
+                <div class="setting-hint">Switch between Dark and Light mode</div>
+              </div>
+              <div class="theme-segment" id="themeSegment">
+                <button class="seg-btn active" type="button" data-theme-val="dark">Dark</button>
+                <button class="seg-btn" type="button" data-theme-val="light">Light</button>
+              </div>
             </div>
           </div>
 
@@ -1482,6 +1849,23 @@
       </div>
     </section>
 
+  </div>
+
+  <!-- Floating Bulk Actions Bar -->
+  <div class="bulk-bar" id="bulkBar">
+    <div class="bulk-bar-top">
+      <span class="tabular" id="bulkCountText">0 selected</span>
+      <div style="display:flex; gap:10px;">
+        <button class="panel-action" id="bulkSelectAllBtn" type="button">Select All</button>
+        <button class="panel-action" id="bulkCancelBtn" type="button" style="color:var(--text-muted);">Done</button>
+      </div>
+    </div>
+    <div class="bulk-bar-btns">
+      <button class="bulk-act teal" id="bulkShareBtn" type="button">Share</button>
+      <button class="bulk-act teal" id="bulkGalleryBtn" type="button">Gallery</button>
+      <button class="bulk-act" id="bulkMoveBtn" type="button">Move</button>
+      <button class="bulk-act danger" id="bulkDeleteBtn" type="button">Delete</button>
+    </div>
   </div>
 
   <!-- Bottom Navigation -->
@@ -1531,12 +1915,12 @@
   </nav>
 
   <!-- Built-In Media Player Modal -->
-  <div class="player-backdrop" id="playerModal">
-    <div class="player-sheet">
-      <div class="player-head">
+  <div class="modal-backdrop" id="playerModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
         <div style="min-width:0;">
-          <div class="player-title" id="playerTitle">Media Player</div>
-          <div class="player-meta tabular" id="playerMeta"></div>
+          <div class="modal-title" id="playerTitle">Media Player</div>
+          <div class="modal-sub tabular" id="playerMeta"></div>
         </div>
         <button class="ctrl-btn muted-btn" id="closePlayerBtn" type="button" aria-label="Close Player">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1550,32 +1934,40 @@
 
       <div class="player-foot">
         <div class="player-foot-left">
-          <button class="foot-btn teal" id="playerShareBtn" type="button">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="18" cy="5" r="3"/>
-              <circle cx="6" cy="12" r="3"/>
-              <circle cx="18" cy="19" r="3"/>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-            </svg>
-            Share
-          </button>
-          <button class="foot-btn" id="playerGalleryBtn" type="button">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2"/>
-              <circle cx="8.5" cy="8.5" r="1.5"/>
-              <polyline points="21 15 16 10 5 21"/>
-            </svg>
-            Save
-          </button>
+          <button class="foot-btn teal" id="playerShareBtn" type="button">Share</button>
+          <button class="foot-btn" id="playerGalleryBtn" type="button">Save</button>
         </div>
-        <button class="foot-btn danger" id="playerDeleteBtn" type="button">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="3 6 5 6 21 6"/>
-            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+        <button class="foot-btn danger" id="playerDeleteBtn" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk Move Folder Modal -->
+  <div class="modal-backdrop" id="moveModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title">Move Selected Files</div>
+          <div class="modal-sub">Choose or enter a destination subfolder</div>
+        </div>
+        <button class="ctrl-btn muted-btn" id="closeMoveBtn" type="button" aria-label="Close">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
-          Delete
         </button>
+      </div>
+      <div class="modal-body">
+        <div class="folder-presets" id="folderPresets">
+          <button class="folder-chip" type="button" data-folder="Movies">Movies</button>
+          <button class="folder-chip" type="button" data-folder="Music">Music</button>
+          <button class="folder-chip" type="button" data-folder="Reels">Reels</button>
+          <button class="folder-chip" type="button" data-folder="Favorites">Favorites</button>
+        </div>
+        <div class="engine-row" style="margin-top:0;">
+          <input type="text" id="moveFolderInput" class="engine-input" placeholder="Folder name (e.g. Favorites)" />
+          <button class="save-mini-btn" id="confirmMoveBtn" type="button">Move</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1583,11 +1975,21 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    let API_BASE = (localStorage.getItem('dloadx_engine_url') || 'http://127.0.0.1:5000').replace(/\/+$/, '');
-    let selectedQuality = localStorage.getItem('dloadx_quality') || 'best';
-    let autoGallerySave = localStorage.getItem('dloadx_auto_gallery') !== 'false';
-    let currentTheme = localStorage.getItem('dloadx_theme') || 'dark';
+    function readPref(key, legacyKey, fallback) {
+      const v = localStorage.getItem(key);
+      if (v !== null) return v;
+      const legacy = localStorage.getItem(legacyKey);
+      return legacy !== null ? legacy : fallback;
+    }
+
+    let API_BASE = readPref('turboload_engine_url', 'dloadx_engine_url', 'http://127.0.0.1:5000').replace(/\/+$/, '');
+    let selectedQuality = readPref('turboload_quality', 'dloadx_quality', 'best');
+    let autoGallerySave = readPref('turboload_auto_gallery', 'dloadx_auto_gallery', 'true') !== 'false';
+    let smartResumeEnabled = readPref('turboload_smart_resume', 'dloadx_smart_resume', 'true') !== 'false';
+    let currentTheme = readPref('turboload_theme', 'dloadx_theme', 'dark');
     let latestData = { stats: {}, storage: {}, downloads: [] };
+
+    let activeTab = 'home';
     let dlFilter = 'ALL';
     let libCatFilter = 'ALL';
     let engineOnline = false;
@@ -1598,12 +2000,40 @@
     let activePlayerItem = null;
     let toastTimer = null;
     let burstTimer = null;
+    let previewDebounce = null;
+    let latestPreview = null;
+    let duplicateMatch = null;
+    let crashChecked = false;
+    let crashRecoveryItems = [];
 
+    // Bulk Selection State
+    let bulkMode = false;
+    const selectedIds = new Set();
+
+    // Runtime Caches
     const pendingGalleryIds = new Set();
     const savedGalleryIds = new Set();
     const activeSaveIds = new Set();
     const pausedTaskIds = new Set();
     const sharingIds = new Set();
+    const smartResumeCandidates = new Set();
+    const speedSamples = new Map();
+
+    // Persistent Thumbnail & Crash Queue Storage
+    let thumbCache = {};
+    try {
+      thumbCache = JSON.parse(readPref('turboload_thumb_cache', 'dloadx_thumb_cache', '{}'));
+    } catch {}
+
+    function saveThumbCache() {
+      try {
+        const keys = Object.keys(thumbCache);
+        if (keys.length > 150) {
+          keys.slice(0, keys.length - 150).forEach(k => delete thumbCache[k]);
+        }
+        localStorage.setItem('turboload_thumb_cache', JSON.stringify(thumbCache));
+      } catch {}
+    }
 
     const RING_RADIUS = 20;
     const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
@@ -1630,6 +2060,23 @@
       return match ? match[0] : '';
     }
 
+    function normalizeUrl(raw) {
+      const url = extractFirstUrl(raw);
+      if (!url) return '';
+      try {
+        const u = new URL(url);
+        ['si', 'igsh', 'igshid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'feature'].forEach(p => u.searchParams.delete(p));
+        return (u.origin + u.pathname.replace(/\/+$/, '') + (u.search || '')).toLowerCase();
+      } catch {
+        return url.trim().toLowerCase();
+      }
+    }
+
+    function getYoutubeThumb(url) {
+      const m = String(url || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` : '';
+    }
+
     function formatBytes(bytes) {
       const b = Number(bytes || 0);
       if (b <= 0) return '0 B';
@@ -1644,11 +2091,61 @@
       return formatBytes(n) + '/s';
     }
 
+    function formatDuration(sec) {
+      const s = Math.floor(Number(sec || 0));
+      if (s <= 0) return '';
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+      return `${m}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function formatEta(sec) {
+      const s = Math.ceil(Number(sec || 0));
+      if (!Number.isFinite(s) || s <= 0) return '';
+      if (s < 60) return `${s}s left`;
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      if (m < 60) return `${m}m ${rem}s left`;
+      const h = Math.floor(m / 60);
+      return `${h}h ${m % 60}m left`;
+    }
+
+    /* Rolling Average Speed & ETA Calculation */
+    function getAvgSpeedAndEta(item) {
+      const spd = Number(item.speed || 0);
+      let arr = speedSamples.get(item.id) || [];
+      if (spd > 0) {
+        arr.push(spd);
+        if (arr.length > 8) arr.shift();
+        speedSamples.set(item.id, arr);
+      }
+      const avgSpeed = arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length) : spd;
+      let etaSec = Number(item.eta || 0);
+      if (!etaSec && avgSpeed > 0 && item.total_bytes > 0 && item.downloaded_bytes >= 0) {
+        const remaining = Math.max(0, item.total_bytes - item.downloaded_bytes);
+        etaSec = remaining / avgSpeed;
+      }
+      return { avgSpeed, etaText: formatEta(etaSec), speedText: formatSpeed(avgSpeed) };
+    }
+
+    /* Thumbnail Lookup for List Items */
+    function getItemThumbnail(item) {
+      if (item.thumbnail) return item.thumbnail;
+      if (thumbCache['id_' + item.id]) return thumbCache['id_' + item.id];
+      const norm = normalizeUrl(item.url);
+      if (norm && thumbCache[norm]) return thumbCache[norm];
+      const yt = getYoutubeThumb(item.url);
+      if (yt) return yt;
+      return '';
+    }
+
     /* Theme Management */
     function applyTheme(theme) {
       currentTheme = theme === 'light' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', currentTheme);
-      localStorage.setItem('dloadx_theme', currentTheme);
+      localStorage.setItem('turboload_theme', currentTheme);
 
       document.getElementById('headerThemeBtn').innerHTML = currentTheme === 'dark' ? SUN_ICON : MOON_ICON;
       document.querySelectorAll('#themeSegment .seg-btn').forEach(btn => {
@@ -1670,6 +2167,251 @@
       btn.addEventListener('click', () => applyTheme(btn.dataset.themeVal));
     });
 
+    /* Duplicate Detection */
+    function checkDuplicate(rawUrl) {
+      const norm = normalizeUrl(rawUrl);
+      const alertBox = document.getElementById('dupAlert');
+      const alertText = document.getElementById('dupAlertText');
+      const playBtn = document.getElementById('dupPlayBtn');
+
+      if (!norm) {
+        duplicateMatch = null;
+        alertBox.classList.remove('show');
+        return null;
+      }
+
+      const match = (latestData.downloads || []).find(d => {
+        if (d.status === 'FAILED') return false;
+        const dNorm = normalizeUrl(d.url);
+        if (dNorm && dNorm === norm) return true;
+        if (latestPreview && latestPreview.title && d.title && d.title.toLowerCase() === latestPreview.title.toLowerCase()) return true;
+        return false;
+      });
+
+      duplicateMatch = match || null;
+      if (duplicateMatch) {
+        const isDone = duplicateMatch.status === 'COMPLETED';
+        alertText.textContent = isDone
+          ? 'Already downloaded — tap Download to save again'
+          : 'This URL is already in your active queue';
+        playBtn.style.display = isDone ? 'inline-block' : 'none';
+        alertBox.classList.add('show');
+      } else {
+        alertBox.classList.remove('show');
+      }
+      return duplicateMatch;
+    }
+
+    document.getElementById('dupPlayBtn').addEventListener('click', () => {
+      if (duplicateMatch) openMediaPlayer(duplicateMatch.id);
+    });
+
+    /* Download Preview (Before Download) */
+    function clearPreview() {
+      latestPreview = null;
+      document.getElementById('previewCard').classList.remove('show');
+      document.getElementById('dupAlert').classList.remove('show');
+    }
+
+    function renderPreviewUI(info, loading = false) {
+      const card = document.getElementById('previewCard');
+      const thumbBox = document.getElementById('previewThumbBox');
+      const titleEl = document.getElementById('previewTitle');
+      const platEl = document.getElementById('previewPlatform');
+      const sizeEl = document.getElementById('previewSize');
+
+      if (!info && !loading) {
+        card.classList.remove('show');
+        return;
+      }
+
+      card.classList.add('show');
+      if (loading) {
+        thumbBox.innerHTML = `<svg class="spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`;
+        titleEl.textContent = 'Fetching media preview...';
+        platEl.textContent = 'Analyzing';
+        sizeEl.textContent = '';
+        return;
+      }
+
+      const durText = formatDuration(info.duration);
+      if (info.thumbnail) {
+        thumbBox.innerHTML = `
+          <img src="${escapeHtml(info.thumbnail)}" alt="Preview" onerror="this.style.display='none'" />
+          ${durText ? `<span class="preview-dur-badge tabular">${durText}</span>` : ''}
+        `;
+      } else {
+        thumbBox.innerHTML = `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          ${durText ? `<span class="preview-dur-badge tabular">${durText}</span>` : ''}
+        `;
+      }
+
+      titleEl.textContent = info.title || 'Media Link Ready';
+      platEl.textContent = info.platform || 'Video';
+      const parts = [];
+      if (info.filesize > 0) parts.push('~' + formatBytes(info.filesize));
+      if (durText) parts.push(durText);
+      sizeEl.textContent = parts.join(' • ');
+    }
+
+    async function fetchPreviewForUrl(rawUrl) {
+      const url = extractFirstUrl(rawUrl);
+      checkDuplicate(url);
+      if (!url) {
+        clearPreview();
+        return;
+      }
+
+      const norm = normalizeUrl(url);
+      const ytThumb = getYoutubeThumb(url);
+
+      if (!engineOnline) {
+        if (ytThumb) {
+          latestPreview = { url, title: 'YouTube Video', thumbnail: ytThumb, platform: 'YouTube', duration: 0, filesize: 0 };
+          thumbCache[norm] = ytThumb;
+          saveThumbCache();
+          renderPreviewUI(latestPreview);
+        }
+        return;
+      }
+
+      renderPreviewUI(null, true);
+
+      try {
+        const res = await fetch(API_BASE + '/api/preview', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url, quality: selectedQuality })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          latestPreview = { ...data, url };
+          if (data.thumbnail) {
+            thumbCache[norm] = data.thumbnail;
+            saveThumbCache();
+          }
+          renderPreviewUI(latestPreview);
+          checkDuplicate(url);
+          return;
+        }
+      } catch {}
+
+      if (ytThumb) {
+        latestPreview = { url, title: 'YouTube Media', thumbnail: ytThumb, platform: 'YouTube', duration: 0, filesize: 0 };
+        thumbCache[norm] = ytThumb;
+        saveThumbCache();
+        renderPreviewUI(latestPreview);
+      } else {
+        document.getElementById('previewCard').classList.remove('show');
+      }
+    }
+
+    document.getElementById('urlInput').addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      clearTimeout(previewDebounce);
+      if (!val) {
+        clearPreview();
+        return;
+      }
+      checkDuplicate(val);
+      previewDebounce = setTimeout(() => fetchPreviewForUrl(val), 450);
+    });
+
+    /* Crash Recovery Queue Persistence */
+    function persistActiveQueue(downloads) {
+      const active = (downloads || [])
+        .filter(d => ['QUEUED', 'FETCHING', 'DOWNLOADING', 'PAUSED'].includes(d.status) || pausedTaskIds.has(d.id))
+        .map(d => ({
+          id: d.id,
+          url: d.url,
+          title: d.title || d.filename || 'Media',
+          quality: d.quality || selectedQuality
+        }));
+      try {
+        localStorage.setItem('turboload_crash_queue', JSON.stringify(active));
+      } catch {}
+    }
+
+    function evaluateCrashRecovery(downloads) {
+      if (crashChecked) return;
+      crashChecked = true;
+
+      let saved = [];
+      try { saved = JSON.parse(readPref('turboload_crash_queue', 'dloadx_crash_queue', '[]')); } catch {}
+      if (!saved.length) return;
+
+      const interrupted = [];
+      for (const s of saved) {
+        const current = (downloads || []).find(d => d.id === s.id || (s.url && normalizeUrl(d.url) === normalizeUrl(s.url)));
+        if (!current) {
+          interrupted.push({ type: 'requeue', ...s });
+        } else if (current.status === 'FAILED' || current.status === 'PAUSED') {
+          interrupted.push({ type: 'resume', id: current.id, ...s });
+        }
+      }
+
+      if (interrupted.length > 0) {
+        crashRecoveryItems = interrupted;
+        document.getElementById('recoveryDesc').textContent =
+          `${interrupted.length} interrupted download${interrupted.length > 1 ? 's' : ''} found from last session`;
+        document.getElementById('recoveryCard').classList.add('show');
+      }
+    }
+
+    document.getElementById('restoreQueueBtn').addEventListener('click', async () => {
+      const items = [...crashRecoveryItems];
+      crashRecoveryItems = [];
+      document.getElementById('recoveryCard').classList.remove('show');
+      if (!items.length) return;
+
+      showToast(`Restoring ${items.length} download${items.length > 1 ? 's' : ''}...`);
+      for (const item of items) {
+        if (item.type === 'resume' && item.id) {
+          await resumeTask(item.id);
+        } else if (item.url) {
+          await startDownload(item.url, true);
+        }
+      }
+    });
+
+    document.getElementById('dismissRecoveryBtn').addEventListener('click', () => {
+      crashRecoveryItems = [];
+      document.getElementById('recoveryCard').classList.remove('show');
+      localStorage.setItem('turboload_crash_queue', '[]');
+    });
+
+    /* Smart Resume */
+    const smartResumeSwitch = document.getElementById('smartResumeSwitch');
+    smartResumeSwitch.classList.toggle('on', smartResumeEnabled);
+    smartResumeSwitch.addEventListener('click', () => {
+      smartResumeEnabled = !smartResumeEnabled;
+      localStorage.setItem('turboload_smart_resume', String(smartResumeEnabled));
+      smartResumeSwitch.classList.toggle('on', smartResumeEnabled);
+      showToast(smartResumeEnabled ? 'Smart Resume enabled' : 'Smart Resume disabled');
+    });
+
+    async function runSmartResume() {
+      if (!smartResumeEnabled || !engineOnline || !navigator.onLine) return;
+      const toResume = [];
+      for (const item of latestData.downloads || []) {
+        if (item.status === 'FAILED' && !pausedTaskIds.has(item.id) && smartResumeCandidates.has(item.id)) {
+          toResume.push(item.id);
+        }
+      }
+      if (!toResume.length) return;
+      showToast(`Smart Resume: continuing ${toResume.length} file${toResume.length > 1 ? 's' : ''}...`);
+      for (const id of toResume) {
+        smartResumeCandidates.delete(id);
+        await resumeTask(id);
+      }
+    }
+
+    window.addEventListener('online', () => {
+      showToast('Network back online');
+      fetchDashboard().then(runSmartResume);
+    });
+
     /* Engine State & Manual ON Switch */
     function setEngineState(online) {
       const wasOffline = !engineOnline;
@@ -1677,7 +2419,10 @@
       if (online) {
         isConnectingEngine = false;
         clearInterval(burstTimer);
-        if (wasOffline) showToast('Engine Online');
+        if (wasOffline) {
+          showToast('Engine Online');
+          setTimeout(runSmartResume, 500);
+        }
       }
 
       const hdrSwitch = document.getElementById('enginePowerSwitch');
@@ -1764,10 +2509,10 @@
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
           status.textContent = data.message || 'yt-dlp is up to date';
-          showToast(data.message || 'Engine updated!');
+          showToast(data.message || 'Engine updated');
         } else {
-          status.textContent = data.error || 'Run Step 1 patch in Termux to enable in-app update';
-          showToast('Update failed — check Termux');
+          status.textContent = data.error || 'Engine update failed';
+          showToast('Update failed');
         }
       } catch {
         status.textContent = 'Could not reach update endpoint';
@@ -1782,6 +2527,8 @@
 
     /* Navigation */
     function switchTab(tab) {
+      activeTab = tab;
+      exitBulkMode();
       document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
       const target = document.getElementById('tab-' + tab);
       if (target) target.classList.add('active');
@@ -1800,6 +2547,191 @@
       renderAllViews();
     }
 
+    /* Bulk Actions Mode */
+    function getVisibleItemsForBulk() {
+      if (activeTab === 'library') {
+        const q = (document.getElementById('librarySearchInput').value || '').toLowerCase().trim();
+        return (latestData.downloads || []).filter(d => {
+          if (d.status !== 'COMPLETED') return false;
+          if (libCatFilter !== 'ALL' && d.category !== libCatFilter) return false;
+          if (q && !(d.filename || d.title || '').toLowerCase().includes(q) && !(d.platform || '').toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+      if (activeTab === 'downloads') {
+        return (latestData.downloads || []).filter(d => {
+          const isPaused = d.status === 'PAUSED' || (pausedTaskIds.has(d.id) && d.status !== 'COMPLETED');
+          if (dlFilter === 'ACTIVE') return ['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(d.status) || isPaused;
+          if (dlFilter === 'COMPLETED') return d.status === 'COMPLETED';
+          if (dlFilter === 'FAILED') return d.status === 'FAILED' && !isPaused;
+          return true;
+        });
+      }
+      return [];
+    }
+
+    function syncBulkUI() {
+      const bar = document.getElementById('bulkBar');
+      const dlBtn = document.getElementById('dlSelectToggleBtn');
+      const libBtn = document.getElementById('libSelectToggleBtn');
+      dlBtn.classList.toggle('active-pill', bulkMode && activeTab === 'downloads');
+      libBtn.classList.toggle('active-pill', bulkMode && activeTab === 'library');
+      dlBtn.textContent = (bulkMode && activeTab === 'downloads') ? 'Cancel' : 'Select';
+      libBtn.textContent = (bulkMode && activeTab === 'library') ? 'Cancel' : 'Select';
+
+      if (bulkMode) {
+        bar.classList.add('show');
+        document.body.classList.add('has-bulk-bar');
+        document.getElementById('bulkCountText').textContent = `${selectedIds.size} selected`;
+      } else {
+        bar.classList.remove('show');
+        document.body.classList.remove('has-bulk-bar');
+      }
+    }
+
+    function toggleBulkMode() {
+      bulkMode = !bulkMode;
+      selectedIds.clear();
+      syncBulkUI();
+      renderAllViews();
+    }
+
+    function exitBulkMode() {
+      bulkMode = false;
+      selectedIds.clear();
+      syncBulkUI();
+    }
+
+    function toggleSelectItem(id) {
+      if (selectedIds.has(id)) selectedIds.delete(id);
+      else selectedIds.add(id);
+      syncBulkUI();
+      renderAllViews();
+    }
+
+    document.getElementById('dlSelectToggleBtn').addEventListener('click', toggleBulkMode);
+    document.getElementById('libSelectToggleBtn').addEventListener('click', toggleBulkMode);
+    document.getElementById('bulkCancelBtn').addEventListener('click', () => { exitBulkMode(); renderAllViews(); });
+
+    document.getElementById('bulkSelectAllBtn').addEventListener('click', () => {
+      const visible = getVisibleItemsForBulk();
+      if (selectedIds.size === visible.length) {
+        selectedIds.clear();
+      } else {
+        visible.forEach(d => selectedIds.add(d.id));
+      }
+      syncBulkUI();
+      renderAllViews();
+    });
+
+    function getSelectedItems() {
+      return (latestData.downloads || []).filter(d => selectedIds.has(d.id));
+    }
+
+    /* Bulk Share */
+    document.getElementById('bulkShareBtn').addEventListener('click', async () => {
+      const items = getSelectedItems().filter(d => d.status === 'COMPLETED');
+      if (!items.length) { showToast('Select completed files to share'); return; }
+      if (!navigator.share) { showToast('Share not supported in this browser'); return; }
+
+      try {
+        showToast(`Preparing ${items.length} file${items.length > 1 ? 's' : ''}...`);
+        const files = [];
+        for (const item of items.slice(0, 10)) {
+          const res = await fetch(`${API_BASE}/api/file/${item.id}`);
+          if (!res.ok) continue;
+          const blob = await res.blob();
+          const fname = item.filename || `${(item.title || 'turboload_media').replace(/[\\/*?:"<>|]/g, '_')}.mp4`;
+          files.push(new File([blob], fname, { type: blob.type || 'video/mp4' }));
+        }
+        if (files.length && navigator.canShare && navigator.canShare({ files })) {
+          await navigator.share({ files, title: 'TurboLoad Media' });
+          exitBulkMode();
+          renderAllViews();
+        } else {
+          showToast('Multi-file share not supported on this device');
+        }
+      } catch (err) {
+        if (err && err.name !== 'AbortError') showToast('Unable to share selected files');
+      }
+    });
+
+    /* Bulk Save to Gallery */
+    document.getElementById('bulkGalleryBtn').addEventListener('click', async () => {
+      const items = getSelectedItems().filter(d => d.status === 'COMPLETED');
+      if (!items.length) { showToast('Select completed files first'); return; }
+      showToast(`Saving ${items.length} file${items.length > 1 ? 's' : ''} to Gallery...`);
+      for (const item of items) {
+        await saveToGallery(item, true);
+        await new Promise(r => setTimeout(r, 450));
+      }
+      exitBulkMode();
+      renderAllViews();
+    });
+
+    /* Bulk Delete */
+    document.getElementById('bulkDeleteBtn').addEventListener('click', async () => {
+      const items = getSelectedItems();
+      if (!items.length) { showToast('Select files to delete'); return; }
+      const delDisk = activeTab === 'library';
+      try {
+        await Promise.all(items.map(item =>
+          fetch(`${API_BASE}/api/delete/${item.id}?file=${delDisk ? 'true' : 'false'}`, { method: 'DELETE' })
+        ));
+        showToast(`${items.length} item${items.length > 1 ? 's' : ''} deleted`);
+        exitBulkMode();
+        fetchDashboard();
+      } catch {
+        showToast('Failed to delete selected items');
+      }
+    });
+
+    /* Bulk Move Modal */
+    const moveModal = document.getElementById('moveModal');
+    const moveFolderInput = document.getElementById('moveFolderInput');
+
+    document.getElementById('bulkMoveBtn').addEventListener('click', () => {
+      const items = getSelectedItems().filter(d => d.status === 'COMPLETED');
+      if (!items.length) { showToast('Select completed files to move'); return; }
+      moveFolderInput.value = 'Favorites';
+      moveModal.classList.add('open');
+    });
+
+    document.getElementById('closeMoveBtn').addEventListener('click', () => moveModal.classList.remove('open'));
+    moveModal.addEventListener('click', (e) => { if (e.target === moveModal) moveModal.classList.remove('open'); });
+
+    document.querySelectorAll('#folderPresets .folder-chip').forEach(btn => {
+      btn.addEventListener('click', () => { moveFolderInput.value = btn.dataset.folder; });
+    });
+
+    document.getElementById('confirmMoveBtn').addEventListener('click', async () => {
+      const folder = moveFolderInput.value.trim();
+      const items = getSelectedItems().filter(d => d.status === 'COMPLETED');
+      if (!folder || !items.length) return;
+      try {
+        const res = await fetch(API_BASE + '/api/move', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            folder,
+            ids: items.map(i => i.id),
+            filenames: items.map(i => i.filename || i.title)
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          showToast(`Moved ${data.moved || items.length} file(s) to ${data.folder}`);
+          moveModal.classList.remove('open');
+          exitBulkMode();
+          fetchDashboard();
+        } else {
+          showToast('Move not available on backend');
+        }
+      } catch {
+        showToast('Move failed — check engine');
+      }
+    });
+
     /* Quality Pills Sync */
     function syncQualityPills() {
       const valid = ['1080', '720', 'best', 'audio'];
@@ -1813,7 +2745,7 @@
     document.querySelectorAll('.q-pill[data-quality]').forEach(btn => {
       btn.addEventListener('click', () => {
         selectedQuality = btn.dataset.quality;
-        localStorage.setItem('dloadx_quality', selectedQuality);
+        localStorage.setItem('turboload_quality', selectedQuality);
         syncQualityPills();
       });
     });
@@ -1823,7 +2755,7 @@
     autoGallerySwitch.classList.toggle('on', autoGallerySave);
     autoGallerySwitch.addEventListener('click', () => {
       autoGallerySave = !autoGallerySave;
-      localStorage.setItem('dloadx_auto_gallery', String(autoGallerySave));
+      localStorage.setItem('turboload_auto_gallery', String(autoGallerySave));
       autoGallerySwitch.classList.toggle('on', autoGallerySave);
       showToast(autoGallerySave ? 'Auto-Save to Gallery enabled' : 'Auto-Save to Gallery disabled');
     });
@@ -1831,53 +2763,38 @@
     document.getElementById('engineUrlInput').value = API_BASE;
     document.getElementById('saveEngineBtn').addEventListener('click', () => {
       const val = document.getElementById('engineUrlInput').value.trim().replace(/\/+$/, '');
-      if (!val.startsWith('http')) {
-        showToast('Enter a valid http:// URL');
-        return;
-      }
+      if (!val.startsWith('http')) { showToast('Enter a valid http:// URL'); return; }
       API_BASE = val;
-      localStorage.setItem('dloadx_engine_url', API_BASE);
+      localStorage.setItem('turboload_engine_url', API_BASE);
       showToast('Engine URL saved');
       fetchDashboard();
     });
 
-    /* Share to WhatsApp & Other Apps (Web Share API with File) */
+    /* Single-File Share */
     async function shareMediaById(id) {
       const item = (latestData.downloads || []).find(d => d.id === id);
       if (!item || sharingIds.has(id)) return;
-
-      if (!navigator.share) {
-        showToast('Share not supported in this browser');
-        return;
-      }
+      if (!navigator.share) { showToast('Share not supported in this browser'); return; }
 
       sharingIds.add(id);
       const fileUrl = `${API_BASE}/api/file/${item.id}`;
-      const filename = item.filename || `${(item.title || 'dloadx_media').replace(/[\\/*?:"<>|]/g, '_')}.mp4`;
+      const filename = item.filename || `${(item.title || 'turboload_media').replace(/[\\/*?:"<>|]/g, '_')}.mp4`;
 
       try {
         showToast('Preparing file to share...');
         const res = await fetch(fileUrl);
-        if (!res.ok) throw new Error('Fetch failed');
+        if (!res.ok) throw new Error();
         const blob = await res.blob();
         const mime = blob.type || (item.category === 'AUDIO' ? 'audio/mpeg' : 'video/mp4');
         const file = new File([blob], filename, { type: mime });
 
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: item.title || filename
-          });
+          await navigator.share({ files: [file], title: item.title || filename });
         } else {
-          await navigator.share({
-            title: item.title || filename,
-            text: item.url || filename
-          });
+          await navigator.share({ title: item.title || filename, text: item.url || filename });
         }
       } catch (err) {
-        if (err && err.name !== 'AbortError') {
-          showToast('Unable to share this file directly');
-        }
+        if (err && err.name !== 'AbortError') showToast('Unable to share this file directly');
       } finally {
         sharingIds.delete(id);
       }
@@ -1888,10 +2805,10 @@
       if (!item || !item.id || activeSaveIds.has(item.id)) return;
       activeSaveIds.add(item.id);
       const fileUrl = `${API_BASE}/api/file/${item.id}`;
-      const filename = item.filename || `${(item.title || 'dloadx_media').replace(/[\\/*?:"<>|]/g, '_')}.mp4`;
+      const filename = item.filename || `${(item.title || 'turboload_media').replace(/[\\/*?:"<>|]/g, '_')}.mp4`;
 
       try {
-        showToast(isAuto ? 'Saving to Gallery...' : 'Saving copy to Gallery...');
+        if (!isAuto) showToast('Saving copy to Gallery...');
         if (!item.total_bytes || item.total_bytes <= 250 * 1024 * 1024) {
           const res = await fetch(fileUrl);
           if (!res.ok) throw new Error();
@@ -1986,18 +2903,9 @@
     }
 
     document.getElementById('closePlayerBtn').addEventListener('click', closeMediaPlayer);
-    playerModal.addEventListener('click', (e) => {
-      if (e.target === playerModal) closeMediaPlayer();
-    });
-
-    document.getElementById('playerShareBtn').addEventListener('click', () => {
-      if (activePlayerItem) shareMediaById(activePlayerItem.id);
-    });
-
-    document.getElementById('playerGalleryBtn').addEventListener('click', () => {
-      if (activePlayerItem) saveToGallery(activePlayerItem, false);
-    });
-
+    playerModal.addEventListener('click', (e) => { if (e.target === playerModal) closeMediaPlayer(); });
+    document.getElementById('playerShareBtn').addEventListener('click', () => { if (activePlayerItem) shareMediaById(activePlayerItem.id); });
+    document.getElementById('playerGalleryBtn').addEventListener('click', () => { if (activePlayerItem) saveToGallery(activePlayerItem, false); });
     document.getElementById('playerDeleteBtn').addEventListener('click', async () => {
       if (!activePlayerItem) return;
       const id = activePlayerItem.id;
@@ -2013,6 +2921,7 @@
         if (url) {
           document.getElementById('urlInput').value = url;
           showToast('Link pasted');
+          fetchPreviewForUrl(url);
         } else {
           showToast('Clipboard is empty');
         }
@@ -2022,7 +2931,7 @@
     });
 
     /* One-Tap Download */
-    async function startDownload(overrideUrl = null) {
+    async function startDownload(overrideUrl = null, skipDupGuard = false) {
       if (isSubmitting) return false;
       const input = document.getElementById('urlInput');
       const btn = document.getElementById('downloadBtn');
@@ -2037,6 +2946,7 @@
           if (clipUrl) {
             raw = clipUrl;
             input.value = clipUrl;
+            checkDuplicate(clipUrl);
           }
         } catch {}
       }
@@ -2046,6 +2956,14 @@
         input.focus();
         showToast('Paste a valid link first');
         return false;
+      }
+
+      if (!skipDupGuard) {
+        const dup = checkDuplicate(url);
+        if (dup && ['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(dup.status)) {
+          showToast('Already downloading this link');
+          return false;
+        }
       }
 
       if (!engineOnline) {
@@ -2071,10 +2989,17 @@
         }
         if (data.id) {
           pendingGalleryIds.add(data.id);
+          smartResumeCandidates.add(data.id);
           pausedTaskIds.delete(data.id);
+          if (latestPreview && latestPreview.thumbnail) {
+            thumbCache['id_' + data.id] = latestPreview.thumbnail;
+            thumbCache[normalizeUrl(url)] = latestPreview.thumbnail;
+            saveThumbCache();
+          }
         }
         input.value = '';
         pendingSharedUrl = null;
+        clearPreview();
         showToast('Download started');
         await fetchDashboard();
         return true;
@@ -2095,15 +3020,14 @@
       if (e.key === 'Enter') startDownload();
     });
 
-    /* Task Actions (Pause, Resume, Cancel, Retry, Remove) */
+    /* Task Actions */
     async function pauseTask(id) {
       pausedTaskIds.add(id);
+      smartResumeCandidates.delete(id);
       renderAllViews();
       try {
         const res = await fetch(API_BASE + '/api/pause/' + id, { method: 'POST' });
-        if (!res.ok) {
-          await fetch(API_BASE + '/api/cancel/' + id, { method: 'POST' });
-        }
+        if (!res.ok) await fetch(API_BASE + '/api/cancel/' + id, { method: 'POST' });
         showToast('Download paused');
       } catch {
         showToast('Unable to pause');
@@ -2114,12 +3038,12 @@
     async function resumeTask(id) {
       pausedTaskIds.delete(id);
       pendingGalleryIds.add(id);
+      smartResumeCandidates.add(id);
+      speedSamples.delete(id);
       renderAllViews();
       try {
         const res = await fetch(API_BASE + '/api/resume/' + id, { method: 'POST' });
-        if (!res.ok) {
-          await fetch(API_BASE + '/api/retry/' + id, { method: 'POST' });
-        }
+        if (!res.ok) await fetch(API_BASE + '/api/retry/' + id, { method: 'POST' });
         showToast('Resuming download');
       } catch {
         showToast('Unable to resume');
@@ -2130,6 +3054,8 @@
     async function cancelTask(id) {
       pendingGalleryIds.delete(id);
       pausedTaskIds.delete(id);
+      smartResumeCandidates.delete(id);
+      speedSamples.delete(id);
       await fetch(API_BASE + '/api/cancel/' + id, { method: 'POST' });
       showToast('Download cancelled');
       fetchDashboard();
@@ -2138,6 +3064,8 @@
     async function retryTask(id) {
       pausedTaskIds.delete(id);
       pendingGalleryIds.add(id);
+      smartResumeCandidates.add(id);
+      speedSamples.delete(id);
       await fetch(API_BASE + '/api/retry/' + id, { method: 'POST' });
       showToast('Retrying download');
       fetchDashboard();
@@ -2146,6 +3074,9 @@
     async function removeTask(id, deleteFile = false) {
       pendingGalleryIds.delete(id);
       pausedTaskIds.delete(id);
+      smartResumeCandidates.delete(id);
+      speedSamples.delete(id);
+      selectedIds.delete(id);
       await fetch(`${API_BASE}/api/delete/${id}?file=${deleteFile ? 'true' : 'false'}`, { method: 'DELETE' });
       showToast(deleteFile ? 'File deleted' : 'Removed from list');
       fetchDashboard();
@@ -2209,57 +3140,70 @@
     }
 
     /* Unified Item Card */
-    function renderItem(item, deleteFromDiskOnRemove = false) {
+    function renderItem(item, deleteFromDiskOnRemove = false, allowBulk = false) {
       const isPaused = item.status === 'PAUSED' || (pausedTaskIds.has(item.id) && item.status !== 'COMPLETED' && !['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(item.status));
       const isActive = ['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(item.status);
       const isCompleted = item.status === 'COMPLETED';
       const isFailed = !isPaused && item.status === 'FAILED';
       const displayName = item.filename || item.title || 'Downloading media...';
       const cat = (item.category || 'VIDEO').toUpperCase();
+      const isSelected = allowBulk && bulkMode && selectedIds.has(item.id);
+      const thumbUrl = getItemThumbnail(item);
+
+      const bulkBoxHtml = (allowBulk && bulkMode)
+        ? `<div class="bulk-check ${isSelected ? 'checked' : ''}" onclick="event.stopPropagation(); toggleSelectItem(${item.id})">${isSelected ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}</div>`
+        : '';
 
       if (isCompleted) {
         const sizePart = item.total_bytes > 0 ? formatBytes(item.total_bytes) : '';
         const statusPart = savedGalleryIds.has(item.id) ? 'Saved to Gallery' : (item.platform || 'Ready');
         const subText = sizePart ? `${sizePart} • ${statusPart}` : statusPart;
-        const badgeTag = cat === 'AUDIO' ? 'MP3' : (cat === 'VIDEO' ? 'PLAY' : cat.slice(0, 3));
+        const badgeTag = cat === 'AUDIO' ? 'MP3' : (cat === 'VIDEO' ? 'MP4' : cat.slice(0, 3));
 
-        const leftSquareBtn = `
-          <button class="square-play-btn" type="button" onclick="openMediaPlayer(${item.id})" aria-label="Play Media" title="Play">
-            ${cat === 'AUDIO'
-              ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`
-              : cat === 'VIDEO'
-                ? `<svg class="play-tri" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`
-                : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`
-            }
-            <span class="media-type-badge">${badgeTag}</span>
-          </button>
-        `;
+        const fallbackIcon = cat === 'AUDIO'
+          ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`
+          : cat === 'VIDEO'
+            ? `<svg class="play-tri" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`
+            : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+
+        const thumbInside = thumbUrl
+          ? `<img class="thumb-img" src="${escapeHtml(thumbUrl)}" alt="" loading="lazy" onerror="this.remove()" />
+             <span class="thumb-scrim"><span class="play-circle"><svg class="play-tri" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span></span>`
+          : fallbackIcon;
+
+        const tapAction = (allowBulk && bulkMode) ? `toggleSelectItem(${item.id})` : `openMediaPlayer(${item.id})`;
 
         return `
-          <div class="dl-item">
+          <div class="dl-item ${isSelected ? 'selected' : ''}" ${(allowBulk && bulkMode) ? `onclick="toggleSelectItem(${item.id})"` : ''}>
             <div class="dl-top">
-              ${leftSquareBtn}
-              <div class="dl-info clickable" onclick="openMediaPlayer(${item.id})">
+              ${bulkBoxHtml}
+              <button class="square-play-btn" type="button" onclick="event.stopPropagation(); ${tapAction}" aria-label="Play Media" title="Play">
+                ${thumbInside}
+                <span class="media-type-badge">${badgeTag}</span>
+              </button>
+              <div class="dl-info clickable" onclick="event.stopPropagation(); ${tapAction}">
                 <div class="dl-name" title="${escapeHtml(displayName)}">${escapeHtml(displayName)}</div>
                 <div class="dl-sub tabular">${escapeHtml(subText)}</div>
               </div>
-              <div class="dl-controls">
-                <button class="ctrl-btn" type="button" onclick="shareMediaById(${item.id})" aria-label="Share" title="Share to WhatsApp / Apps">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="18" cy="5" r="3"/>
-                    <circle cx="6" cy="12" r="3"/>
-                    <circle cx="18" cy="19" r="3"/>
-                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-                  </svg>
-                </button>
-                <button class="ctrl-btn muted-btn" type="button" onclick="removeTask(${item.id}, ${deleteFromDiskOnRemove})" aria-label="Remove" title="${deleteFromDiskOnRemove ? 'Delete File' : 'Remove'}">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"/>
-                    <line x1="6" y1="6" x2="18" y2="18"/>
-                  </svg>
-                </button>
-              </div>
+              ${!(allowBulk && bulkMode) ? `
+                <div class="dl-controls">
+                  <button class="ctrl-btn" type="button" onclick="shareMediaById(${item.id})" aria-label="Share" title="Share to WhatsApp / Apps">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="18" cy="5" r="3"/>
+                      <circle cx="6" cy="12" r="3"/>
+                      <circle cx="18" cy="19" r="3"/>
+                      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                    </svg>
+                  </button>
+                  <button class="ctrl-btn muted-btn" type="button" onclick="removeTask(${item.id}, ${deleteFromDiskOnRemove})" aria-label="Remove" title="${deleteFromDiskOnRemove ? 'Delete File' : 'Remove'}">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="18" y1="6" x2="6" y2="18"/>
+                      <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                  </button>
+                </div>
+              ` : ''}
             </div>
           </div>
         `;
@@ -2269,6 +3213,7 @@
       const dashOffset = RING_CIRCUMFERENCE * (1 - pct / 100);
 
       let subText = '';
+      let etaLineHtml = '';
       if (isPaused) {
         const dlStr = item.downloaded_bytes > 0 ? formatBytes(item.downloaded_bytes) : '';
         const totStr = item.total_bytes > 0 ? formatBytes(item.total_bytes) : '';
@@ -2277,58 +3222,63 @@
       } else if (isActive) {
         const dlStr = item.downloaded_bytes > 0 ? formatBytes(item.downloaded_bytes) : '';
         const totStr = item.total_bytes > 0 ? formatBytes(item.total_bytes) : '';
-        const sizePart = dlStr && totStr ? `${dlStr} / ${totStr}` : (dlStr || (item.status === 'FETCHING' ? 'Fetching media...' : 'Queued'));
-        const speedPart = formatSpeed(item.speed);
-        subText = speedPart ? `${sizePart} • ${speedPart}` : sizePart;
+        subText = dlStr && totStr ? `${dlStr} / ${totStr}` : (dlStr || (item.status === 'FETCHING' ? 'Fetching media...' : 'Queued'));
+        const { etaText, speedText } = getAvgSpeedAndEta(item);
+        const liveMetrics = [etaText, speedText].filter(Boolean).join(' • ');
+        if (liveMetrics) {
+          etaLineHtml = `<div class="dl-eta tabular">${escapeHtml(liveMetrics)}</div>`;
+        }
       } else {
         subText = item.error || 'Download failed';
       }
 
       let controlsHtml = '';
-      if (isActive) {
-        controlsHtml = `
-          <button class="ctrl-btn warn-btn" type="button" onclick="pauseTask(${item.id})" aria-label="Pause" title="Pause">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <rect x="6" y="5" width="4" height="14" rx="1"/>
-              <rect x="14" y="5" width="4" height="14" rx="1"/>
-            </svg>
-          </button>
-          <button class="ctrl-btn muted-btn" type="button" onclick="cancelTask(${item.id})" aria-label="Cancel" title="Cancel">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"/>
-              <line x1="6" y1="6" x2="18" y2="18"/>
-            </svg>
-          </button>
-        `;
-      } else if (isPaused) {
-        controlsHtml = `
-          <button class="ctrl-btn" type="button" onclick="resumeTask(${item.id})" aria-label="Resume" title="Resume">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="6 4 20 12 6 20 6 4"/>
-            </svg>
-          </button>
-          <button class="ctrl-btn muted-btn" type="button" onclick="removeTask(${item.id}, false)" aria-label="Remove" title="Remove">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"/>
-              <line x1="6" y1="6" x2="18" y2="18"/>
-            </svg>
-          </button>
-        `;
-      } else {
-        controlsHtml = `
-          <button class="ctrl-btn" type="button" onclick="retryTask(${item.id})" aria-label="Retry" title="Retry">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="23 4 23 10 17 10"/>
-              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-            </svg>
-          </button>
-          <button class="ctrl-btn muted-btn" type="button" onclick="removeTask(${item.id}, false)" aria-label="Remove" title="Remove">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"/>
-              <line x1="6" y1="6" x2="18" y2="18"/>
-            </svg>
-          </button>
-        `;
+      if (!(allowBulk && bulkMode)) {
+        if (isActive) {
+          controlsHtml = `
+            <button class="ctrl-btn warn-btn" type="button" onclick="pauseTask(${item.id})" aria-label="Pause" title="Pause">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="5" width="4" height="14" rx="1"/>
+                <rect x="14" y="5" width="4" height="14" rx="1"/>
+              </svg>
+            </button>
+            <button class="ctrl-btn muted-btn" type="button" onclick="cancelTask(${item.id})" aria-label="Cancel" title="Cancel">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          `;
+        } else if (isPaused) {
+          controlsHtml = `
+            <button class="ctrl-btn" type="button" onclick="resumeTask(${item.id})" aria-label="Resume" title="Resume">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 4 20 12 6 20 6 4"/>
+              </svg>
+            </button>
+            <button class="ctrl-btn muted-btn" type="button" onclick="removeTask(${item.id}, false)" aria-label="Remove" title="Remove">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          `;
+        } else {
+          controlsHtml = `
+            <button class="ctrl-btn" type="button" onclick="retryTask(${item.id})" aria-label="Retry" title="Retry">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"/>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+              </svg>
+            </button>
+            <button class="ctrl-btn muted-btn" type="button" onclick="removeTask(${item.id}, false)" aria-label="Remove" title="Remove">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          `;
+        }
       }
 
       const activeBarWidth = Math.max(pct, 8);
@@ -2342,8 +3292,9 @@
       const stateClass = isFailed ? 'failed' : (isPaused ? 'paused' : '');
 
       return `
-        <div class="dl-item">
+        <div class="dl-item ${isSelected ? 'selected' : ''}" ${(allowBulk && bulkMode) ? `onclick="toggleSelectItem(${item.id})"` : ''}>
           <div class="dl-top has-bar">
+            ${bulkBoxHtml}
             <div class="ring-wrap">
               <svg class="ring-svg" viewBox="0 0 50 50">
                 <circle class="ring-track" cx="25" cy="25" r="${RING_RADIUS}" />
@@ -2362,6 +3313,7 @@
             <div class="dl-info">
               <div class="dl-name" title="${escapeHtml(displayName)}">${escapeHtml(displayName)}</div>
               <div class="dl-sub tabular ${isFailed ? 'error-text' : (isPaused ? 'paused-text' : '')}">${escapeHtml(subText)}</div>
+              ${etaLineHtml}
             </div>
 
             <div class="dl-controls">${controlsHtml}</div>
@@ -2400,7 +3352,7 @@
 
       const container = document.getElementById('homeDownloadsList');
       container.innerHTML = list.length
-        ? list.slice(0, 8).map(item => renderItem(item, false)).join('')
+        ? list.slice(0, 8).map(item => renderItem(item, false, false)).join('')
         : renderEmpty('No downloads yet', 'Paste a video link or share directly from any app');
     }
 
@@ -2413,7 +3365,7 @@
         return true;
       });
       document.getElementById('allDownloadsList').innerHTML = list.length
-        ? list.map(item => renderItem(item, false)).join('')
+        ? list.map(item => renderItem(item, false, true)).join('')
         : renderEmpty('Nothing here', 'No downloads match this filter');
     }
 
@@ -2423,7 +3375,7 @@
       document.getElementById('storagePctLabel').textContent = pct + '% Used';
       document.getElementById('storageFillBar').style.width = pct + '%';
       document.getElementById('storageAppMeta').textContent =
-        `DLOAD X: ${formatBytes(s.app_used)} (${s.file_count || 0} files)`;
+        `TurboLoad: ${formatBytes(s.app_used)} (${s.file_count || 0} files)`;
       document.getElementById('storageFreeMeta').textContent = `Free: ${formatBytes(s.disk_free)}`;
       document.getElementById('saveDirText').textContent = s.download_dir || 'Waiting for local engine...';
 
@@ -2437,7 +3389,7 @@
 
       document.getElementById('libraryCountLabel').textContent = `${files.length} ${files.length === 1 ? 'item' : 'items'}`;
       document.getElementById('libraryList').innerHTML = files.length
-        ? files.map(item => renderItem(item, true)).join('')
+        ? files.map(item => renderItem(item, true, true)).join('')
         : renderEmpty('Library is empty', 'Completed videos and audio will appear here');
     }
 
@@ -2445,6 +3397,7 @@
       renderHomeTab();
       renderDownloadsTab();
       renderLibraryTab();
+      syncBulkUI();
     }
 
     /* Smart Fetch with Automatic 127.0.0.1 <-> localhost Failover */
@@ -2477,7 +3430,7 @@
           try {
             data = await probeEngine(alt);
             API_BASE = alt;
-            localStorage.setItem('dloadx_engine_url', API_BASE);
+            localStorage.setItem('turboload_engine_url', API_BASE);
             document.getElementById('engineUrlInput').value = API_BASE;
           } catch {}
         }
@@ -2486,17 +3439,23 @@
       if (data) {
         latestData = data;
         setEngineState(true);
+        evaluateCrashRecovery(latestData.downloads || []);
+        persistActiveQueue(latestData.downloads || []);
 
         for (const item of latestData.downloads || []) {
           if (['QUEUED', 'FETCHING', 'DOWNLOADING'].includes(item.status)) {
             pendingGalleryIds.add(item.id);
+            smartResumeCandidates.add(item.id);
             pausedTaskIds.delete(item.id);
           } else if (item.status === 'COMPLETED' && pendingGalleryIds.has(item.id)) {
             pendingGalleryIds.delete(item.id);
+            smartResumeCandidates.delete(item.id);
             pausedTaskIds.delete(item.id);
+            speedSamples.delete(item.id);
             if (autoGallerySave) saveToGallery(item, true);
           } else if (item.status === 'FAILED' && !pausedTaskIds.has(item.id)) {
             pendingGalleryIds.delete(item.id);
+            speedSamples.delete(item.id);
           }
         }
 
@@ -2505,7 +3464,7 @@
         if (pendingSharedUrl) {
           const urlToRun = pendingSharedUrl;
           pendingSharedUrl = null;
-          startDownload(urlToRun);
+          startDownload(urlToRun, true);
         }
       } else {
         setEngineState(false);
@@ -2528,7 +3487,7 @@
 
     handleIncomingShare();
     fetchDashboard();
-    setInterval(fetchDashboard, 1500);
+    setInterval(fetchDashboard, 1400);
 
     /* Service Worker & Install Prompt */
     if ('serviceWorker' in navigator) {
@@ -2552,7 +3511,7 @@
       const { outcome } = await deferredPrompt.userChoice;
       if (outcome === 'accepted') {
         installBtn.style.display = 'none';
-        showToast('DLOAD X installed');
+        showToast('TurboLoad installed');
       }
       deferredPrompt = null;
     });
