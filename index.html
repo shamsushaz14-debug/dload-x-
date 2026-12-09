@@ -181,7 +181,7 @@
       cursor: pointer;
     }
 
-    /* Engine Power Switch */
+    /* Cloud Engine Status Switch */
     .engine-switch {
       display: inline-flex;
       align-items: center;
@@ -208,8 +208,9 @@
     }
 
     .engine-switch.connecting {
-      border-color: var(--accent-border);
-      color: var(--accent);
+      background: var(--warning-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: var(--warning-text);
     }
 
     .switch-track-mini {
@@ -245,8 +246,13 @@
       transform: translateX(12px);
     }
 
+    .engine-switch.connecting .switch-track-mini {
+      background: var(--warning-soft);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
     .engine-switch.connecting .switch-track-mini::after {
-      background: var(--accent);
+      background: var(--warning);
       transform: translateX(6px);
       animation: pulseDot 0.8s infinite;
     }
@@ -298,6 +304,11 @@
       border: 1px solid rgba(248, 113, 113, 0.3);
     }
 
+    .banner-card.waking {
+      background: var(--warning-soft);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+    }
+
     .banner-card.recovery {
       background: var(--warning-soft);
       border: 1px solid rgba(245, 158, 11, 0.32);
@@ -314,6 +325,7 @@
     }
 
     .banner-card.offline .banner-title { color: var(--danger-text); }
+    .banner-card.waking .banner-title,
     .banner-card.recovery .banner-title { color: var(--warning-text); }
 
     .banner-desc {
@@ -1333,7 +1345,7 @@
 
     .nav-badge.show { display: grid; }
 
-    /* Modals (Media Player & Move Folder) */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1530,13 +1542,6 @@
 </head>
 <body>
 
-  <!-- Hidden Android Intent Launcher for Termux -->
-  <a
-    id="termuxIntentLink"
-    href="intent://#Intent;package=com.termux;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end"
-    style="display:none;"
-  >Launch Termux</a>
-
   <div class="app-shell">
 
     <!-- Persistent Top Header -->
@@ -1553,29 +1558,27 @@
       <div class="header-actions">
         <button class="install-btn" id="installAppBtn" type="button">Install</button>
         <div class="speed-chip tabular" id="topSpeedChip">0 B/s</div>
-        <button class="engine-switch" id="enginePowerSwitch" type="button" title="Wake & Connect Termux Engine">
+        <button class="engine-switch" id="enginePowerSwitch" type="button" title="Wake & Connect Cloud Engine">
           <span class="switch-track-mini"></span>
-          <span id="engineText">OFF</span>
+          <span id="engineText">Waking</span>
         </button>
         <button class="theme-btn" id="headerThemeBtn" type="button" aria-label="Toggle Theme"></button>
       </div>
     </header>
 
-    <!-- Offline 1-Tap Connect Banner -->
-    <div class="banner-card offline" id="offlineCard">
+    <!-- Cloud Engine Wake / Offline Banner -->
+    <div class="banner-card waking" id="offlineCard">
       <div class="banner-info">
-        <div class="banner-title">
+        <div class="banner-title" id="offlineTitle">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <line x1="12" y1="8" x2="12" y2="12"/>
-            <line x1="12" y1="16" x2="12.01" y2="16"/>
+            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
           </svg>
-          Engine Offline
+          Connecting to Cloud Engine
         </div>
-        <div class="banner-desc">Tap Turn ON to launch Termux & auto-connect</div>
+        <div class="banner-desc" id="offlineDesc">Free server wakes up in ~30–50 seconds</div>
       </div>
       <div class="banner-actions">
-        <button class="mini-cta" id="bannerConnectBtn" type="button">Turn ON</button>
+        <button class="mini-cta" id="bannerConnectBtn" type="button">Wake</button>
       </div>
     </div>
 
@@ -1600,7 +1603,6 @@
     <!-- HOME TAB -->
     <section id="tab-home" class="tab-section active">
 
-      <!-- URL Input, Preview, Duplicate Check & Compact Download -->
       <div class="panel">
         <div class="url-box">
           <input
@@ -1709,7 +1711,7 @@
       <!-- Storage Card -->
       <div class="panel">
         <div class="panel-head" style="padding-bottom:8px; border-bottom:none;">
-          <h2 class="panel-title">Storage</h2>
+          <h2 class="panel-title">Cloud Temp Storage</h2>
           <span class="tabular" style="font-size:0.79rem; font-weight:700; color:var(--accent);" id="storagePctLabel">0% Used</span>
         </div>
         <div class="wide-bar compact">
@@ -1763,10 +1765,10 @@
           <div class="setting-block">
             <div class="setting-row">
               <div>
-                <div class="setting-label">Termux Engine</div>
-                <div class="setting-hint" id="settingsEngineHint">Tap to wake Termux & reconnect</div>
+                <div class="setting-label">Cloud Engine</div>
+                <div class="setting-hint" id="settingsEngineHint">Connecting to Render Cloud Server...</div>
               </div>
-              <button class="switch-btn" id="settingsEngineSwitch" type="button" aria-label="Engine Power Switch"></button>
+              <button class="switch-btn" id="settingsEngineSwitch" type="button" aria-label="Wake Cloud Engine"></button>
             </div>
           </div>
 
@@ -1802,7 +1804,7 @@
             <div class="setting-row">
               <div>
                 <div class="setting-label">Auto-Save to Gallery</div>
-                <div class="setting-hint">Automatically save finished media to your Gallery</div>
+                <div class="setting-hint">Keep ON so finished files download straight to your phone</div>
               </div>
               <button class="switch-btn on" id="autoGallerySwitch" type="button" aria-label="Auto-Save to Gallery"></button>
             </div>
@@ -1833,8 +1835,8 @@
           </div>
 
           <div class="setting-block">
-            <div class="setting-label">Local Engine URL</div>
-            <div class="setting-hint">Default: http://127.0.0.1:5000</div>
+            <div class="setting-label">Cloud Engine URL</div>
+            <div class="setting-hint">Default: https://turboload-backend.onrender.com</div>
             <div class="engine-row">
               <input type="url" id="engineUrlInput" class="engine-input" />
               <button class="save-mini-btn" id="saveEngineBtn" type="button">Save</button>
@@ -1842,8 +1844,8 @@
           </div>
 
           <div class="setting-block">
-            <div class="setting-label">Save Directory</div>
-            <div class="setting-hint" id="saveDirText">Waiting for local engine...</div>
+            <div class="setting-label">Server Directory</div>
+            <div class="setting-hint" id="saveDirText">Waiting for cloud engine...</div>
           </div>
         </div>
       </div>
@@ -1975,14 +1977,16 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const DEFAULT_CLOUD_API = 'https://turboload-backend.onrender.com';
+
     function readPref(key, legacyKey, fallback) {
       const v = localStorage.getItem(key);
       if (v !== null) return v;
-      const legacy = localStorage.getItem(legacyKey);
+      const legacy = legacyKey ? localStorage.getItem(legacyKey) : null;
       return legacy !== null ? legacy : fallback;
     }
 
-    let API_BASE = readPref('turboload_engine_url', 'dloadx_engine_url', 'http://127.0.0.1:5000').replace(/\/+$/, '');
+    let API_BASE = (localStorage.getItem('turboload_cloud_url_v2') || DEFAULT_CLOUD_API).replace(/\/+$/, '');
     let selectedQuality = readPref('turboload_quality', 'dloadx_quality', 'best');
     let autoGallerySave = readPref('turboload_auto_gallery', 'dloadx_auto_gallery', 'true') !== 'false';
     let smartResumeEnabled = readPref('turboload_smart_resume', 'dloadx_smart_resume', 'true') !== 'false';
@@ -1993,13 +1997,14 @@
     let dlFilter = 'ALL';
     let libCatFilter = 'ALL';
     let engineOnline = false;
-    let isConnectingEngine = false;
+    let isConnectingEngine = true;
+    let isFetching = false;
     let isUpdatingEngine = false;
     let pendingSharedUrl = null;
     let isSubmitting = false;
     let activePlayerItem = null;
     let toastTimer = null;
-    let burstTimer = null;
+    let wakeTimer = null;
     let previewDebounce = null;
     let latestPreview = null;
     let duplicateMatch = null;
@@ -2019,7 +2024,7 @@
     const smartResumeCandidates = new Set();
     const speedSamples = new Map();
 
-    // Persistent Thumbnail & Crash Queue Storage
+    // Persistent Thumbnail Storage
     let thumbCache = {};
     try {
       thumbCache = JSON.parse(readPref('turboload_thumb_cache', 'dloadx_thumb_cache', '{}'));
@@ -2112,7 +2117,7 @@
       return `${h}h ${m % 60}m left`;
     }
 
-    /* Rolling Average Speed & ETA Calculation */
+    /* Rolling Average Speed & ETA */
     function getAvgSpeedAndEta(item) {
       const spd = Number(item.speed || 0);
       let arr = speedSamples.get(item.id) || [];
@@ -2130,7 +2135,7 @@
       return { avgSpeed, etaText: formatEta(etaSec), speedText: formatSpeed(avgSpeed) };
     }
 
-    /* Thumbnail Lookup for List Items */
+    /* Thumbnail Lookup */
     function getItemThumbnail(item) {
       if (item.thumbnail) return item.thumbnail;
       if (thumbCache['id_' + item.id]) return thumbCache['id_' + item.id];
@@ -2206,7 +2211,7 @@
       if (duplicateMatch) openMediaPlayer(duplicateMatch.id);
     });
 
-    /* Download Preview (Before Download) */
+    /* Download Preview */
     function clearPreview() {
       latestPreview = null;
       document.getElementById('previewCard').classList.remove('show');
@@ -2412,15 +2417,16 @@
       fetchDashboard().then(runSmartResume);
     });
 
-    /* Engine State & Manual ON Switch */
-    function setEngineState(online) {
+    /* Cloud Engine State & Auto-Wake */
+    function setEngineState(online, waking = false) {
       const wasOffline = !engineOnline;
       engineOnline = online;
+      isConnectingEngine = waking && !online;
+
       if (online) {
-        isConnectingEngine = false;
-        clearInterval(burstTimer);
+        clearInterval(wakeTimer);
         if (wasOffline) {
-          showToast('Engine Online');
+          showToast('Cloud Engine Online');
           setTimeout(runSmartResume, 500);
         }
       }
@@ -2430,56 +2436,67 @@
       const setSwitch = document.getElementById('settingsEngineSwitch');
       const setHint = document.getElementById('settingsEngineHint');
       const offlineCard = document.getElementById('offlineCard');
+      const offlineTitle = document.getElementById('offlineTitle');
+      const offlineDesc = document.getElementById('offlineDesc');
+      const bannerBtn = document.getElementById('bannerConnectBtn');
 
       hdrSwitch.classList.toggle('online', online);
-      hdrSwitch.classList.toggle('connecting', !online && isConnectingEngine);
+      hdrSwitch.classList.toggle('connecting', isConnectingEngine);
       hdrText.textContent = online ? 'ON' : (isConnectingEngine ? 'Waking...' : 'OFF');
 
       setSwitch.classList.toggle('on', online);
       setHint.textContent = online
-        ? 'Connected to local Termux server'
-        : 'Offline — tap switch to launch Termux & connect';
+        ? 'Connected to TurboLoad Cloud Engine'
+        : (isConnectingEngine ? 'Waking Render free server (~30–50s)...' : 'Server sleeping — tap to wake');
 
       offlineCard.classList.toggle('show', !online);
+      offlineCard.classList.toggle('waking', !online && isConnectingEngine);
+      offlineCard.classList.toggle('offline', !online && !isConnectingEngine);
+
+      if (!online && isConnectingEngine) {
+        offlineTitle.innerHTML = `<svg class="spin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Waking Cloud Engine...`;
+        offlineDesc.textContent = 'Free server takes ~30–50s to start. Please wait.';
+        bannerBtn.textContent = 'Waking...';
+      } else if (!online) {
+        offlineTitle.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Cloud Engine Sleeping`;
+        offlineDesc.textContent = 'Tap Wake to start your Render backend';
+        bannerBtn.textContent = 'Wake';
+      }
     }
 
-    function startReconnectBurst() {
-      clearInterval(burstTimer);
-      let attempts = 0;
-      burstTimer = setInterval(() => {
-        attempts++;
-        fetchDashboard();
-        if (engineOnline || attempts >= 24) {
-          clearInterval(burstTimer);
-          if (!engineOnline) {
-            isConnectingEngine = false;
-            setEngineState(false);
-          }
-        }
-      }, 600);
-    }
-
-    function wakeTermuxEngine() {
+    function wakeCloudEngine(silent = false) {
       if (engineOnline) {
-        showToast('Engine is already Online');
+        if (!silent) showToast('Cloud Engine is already Online');
         fetchDashboard();
         return;
       }
-      isConnectingEngine = true;
-      setEngineState(false);
-      showToast('Launching Termux — press Back once started');
-      document.getElementById('termuxIntentLink').click();
-      startReconnectBurst();
+      setEngineState(false, true);
+      if (!silent) showToast('Waking Cloud Engine (~30s)...');
+
+      // Send a long-timeout wake-up ping to the root health endpoint
+      fetch(API_BASE + '/', { cache: 'no-store' })
+        .then(r => { if (r.ok) fetchDashboard(); })
+        .catch(() => {});
+
+      clearInterval(wakeTimer);
+      let tries = 0;
+      wakeTimer = setInterval(() => {
+        tries++;
+        fetchDashboard();
+        if (engineOnline || tries >= 25) {
+          clearInterval(wakeTimer);
+          if (!engineOnline) setEngineState(false, false);
+        }
+      }, 2500);
     }
 
-    document.getElementById('enginePowerSwitch').addEventListener('click', wakeTermuxEngine);
-    document.getElementById('bannerConnectBtn').addEventListener('click', wakeTermuxEngine);
-    document.getElementById('settingsEngineSwitch').addEventListener('click', wakeTermuxEngine);
+    document.getElementById('enginePowerSwitch').addEventListener('click', () => wakeCloudEngine(false));
+    document.getElementById('bannerConnectBtn').addEventListener('click', () => wakeCloudEngine(false));
+    document.getElementById('settingsEngineSwitch').addEventListener('click', () => wakeCloudEngine(false));
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         fetchDashboard();
-        if (!engineOnline) startReconnectBurst();
       }
     });
     window.addEventListener('focus', () => fetchDashboard());
@@ -2488,8 +2505,8 @@
     document.getElementById('updateEngineBtn').addEventListener('click', async () => {
       if (isUpdatingEngine) return;
       if (!engineOnline) {
-        showToast('Turn ON the engine first');
-        wakeTermuxEngine();
+        showToast('Wait for Cloud Engine to wake up');
+        wakeCloudEngine(false);
         return;
       }
 
@@ -2502,7 +2519,7 @@
       btn.disabled = true;
       icon.classList.add('spin');
       text.textContent = 'Updating...';
-      status.textContent = 'Updating yt-dlp via pip, please wait...';
+      status.textContent = 'Updating yt-dlp on cloud server...';
 
       try {
         const res = await fetch(API_BASE + '/api/update-engine', { method: 'POST' });
@@ -2763,11 +2780,11 @@
     document.getElementById('engineUrlInput').value = API_BASE;
     document.getElementById('saveEngineBtn').addEventListener('click', () => {
       const val = document.getElementById('engineUrlInput').value.trim().replace(/\/+$/, '');
-      if (!val.startsWith('http')) { showToast('Enter a valid http:// URL'); return; }
+      if (!val.startsWith('http')) { showToast('Enter a valid https:// URL'); return; }
       API_BASE = val;
-      localStorage.setItem('turboload_engine_url', API_BASE);
-      showToast('Engine URL saved');
-      fetchDashboard();
+      localStorage.setItem('turboload_cloud_url_v2', API_BASE);
+      showToast('Cloud Engine URL saved');
+      wakeCloudEngine(true);
     });
 
     /* Single-File Share */
@@ -2809,7 +2826,7 @@
 
       try {
         if (!isAuto) showToast('Saving copy to Gallery...');
-        if (!item.total_bytes || item.total_bytes <= 250 * 1024 * 1024) {
+        if (!item.total_bytes || item.total_bytes <= 150 * 1024 * 1024) {
           const res = await fetch(fileUrl);
           if (!res.ok) throw new Error();
           const blob = await res.blob();
@@ -2968,7 +2985,7 @@
 
       if (!engineOnline) {
         pendingSharedUrl = url;
-        wakeTermuxEngine();
+        wakeCloudEngine(false);
         return false;
       }
 
@@ -3004,9 +3021,8 @@
         await fetchDashboard();
         return true;
       } catch {
-        setEngineState(false);
         pendingSharedUrl = url;
-        showToast('Tap Turn ON to start Termux');
+        wakeCloudEngine(false);
         return false;
       } finally {
         isSubmitting = false;
@@ -3187,7 +3203,7 @@
               </div>
               ${!(allowBulk && bulkMode) ? `
                 <div class="dl-controls">
-                  <button class="ctrl-btn" type="button" onclick="shareMediaById(${item.id})" aria-label="Share" title="Share to WhatsApp / Apps">
+                  <button class="ctrl-btn" type="button" onclick="shareMediaById(${item.id})" aria-label="Share" title="Share">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                       <circle cx="18" cy="5" r="3"/>
                       <circle cx="6" cy="12" r="3"/>
@@ -3377,7 +3393,7 @@
       document.getElementById('storageAppMeta').textContent =
         `TurboLoad: ${formatBytes(s.app_used)} (${s.file_count || 0} files)`;
       document.getElementById('storageFreeMeta').textContent = `Free: ${formatBytes(s.disk_free)}`;
-      document.getElementById('saveDirText').textContent = s.download_dir || 'Waiting for local engine...';
+      document.getElementById('saveDirText').textContent = s.download_dir || 'Waiting for cloud engine...';
 
       const q = (document.getElementById('librarySearchInput').value || '').toLowerCase().trim();
       const files = (latestData.downloads || []).filter(d => {
@@ -3400,10 +3416,10 @@
       syncBulkUI();
     }
 
-    /* Smart Fetch with Automatic 127.0.0.1 <-> localhost Failover */
+    /* Cloud Dashboard Fetch with Non-Overlapping Guard */
     async function probeEngine(baseUrl) {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 1600);
+      const timer = setTimeout(() => controller.abort(), 8000);
       try {
         const res = await fetch(baseUrl + '/api/dashboard', {
           cache: 'no-store',
@@ -3419,26 +3435,12 @@
     }
 
     async function fetchDashboard() {
-      let data = null;
+      if (isFetching) return;
+      isFetching = true;
       try {
-        data = await probeEngine(API_BASE);
-      } catch {
-        const alt = API_BASE.includes('127.0.0.1')
-          ? API_BASE.replace('127.0.0.1', 'localhost')
-          : (API_BASE.includes('localhost') ? API_BASE.replace('localhost', '127.0.0.1') : null);
-        if (alt) {
-          try {
-            data = await probeEngine(alt);
-            API_BASE = alt;
-            localStorage.setItem('turboload_engine_url', API_BASE);
-            document.getElementById('engineUrlInput').value = API_BASE;
-          } catch {}
-        }
-      }
-
-      if (data) {
+        const data = await probeEngine(API_BASE);
         latestData = data;
-        setEngineState(true);
+        setEngineState(true, false);
         evaluateCrashRecovery(latestData.downloads || []);
         persistActiveQueue(latestData.downloads || []);
 
@@ -3466,9 +3468,11 @@
           pendingSharedUrl = null;
           startDownload(urlToRun, true);
         }
-      } else {
-        setEngineState(false);
+      } catch {
+        setEngineState(false, isConnectingEngine);
         renderAllViews();
+      } finally {
+        isFetching = false;
       }
     }
 
@@ -3486,8 +3490,8 @@
     }
 
     handleIncomingShare();
-    fetchDashboard();
-    setInterval(fetchDashboard, 1400);
+    wakeCloudEngine(true);
+    setInterval(fetchDashboard, 2200);
 
     /* Service Worker & Install Prompt */
     if ('serviceWorker' in navigator) {
