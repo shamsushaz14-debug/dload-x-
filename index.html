@@ -19,7 +19,6 @@
       --accent-soft: rgba(20, 216, 180, 0.14);
       --danger: #ff5c6c;
       --danger-soft: rgba(255, 92, 108, 0.14);
-      --warn: #f5b942;
       --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
       --nav-h: 68px;
     }
@@ -61,7 +60,6 @@
       padding: 14px 16px 24px;
     }
 
-    /* Header */
     .topbar {
       display: flex;
       align-items: center;
@@ -169,7 +167,6 @@
       stroke-width: 2;
     }
 
-    /* Status strip */
     .server-banner {
       display: none;
       align-items: center;
@@ -184,21 +181,18 @@
       color: var(--text);
     }
 
-    .server-banner.show {
-      display: flex;
-    }
+    .server-banner.show { display: flex; }
 
     .server-banner.error {
       background: var(--danger-soft);
       border-color: rgba(255, 92, 108, 0.35);
     }
 
-    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 16px;
+      padding: 15px;
       box-shadow: var(--shadow);
       margin-bottom: 14px;
     }
@@ -210,14 +204,12 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 6px 6px 6px 14px;
-      margin-bottom: 12px;
+      padding: 5px 5px 5px 13px;
+      margin-bottom: 11px;
       transition: border-color 0.2s;
     }
 
-    .input-wrap:focus-within {
-      border-color: var(--accent);
-    }
+    .input-wrap:focus-within { border-color: var(--accent); }
 
     .url-input {
       flex: 1;
@@ -225,21 +217,19 @@
       border: none;
       outline: none;
       color: var(--text);
-      font-size: 14px;
+      font-size: 13.5px;
       min-width: 0;
     }
 
-    .url-input::placeholder {
-      color: var(--muted);
-    }
+    .url-input::placeholder { color: var(--muted); }
 
     .paste-btn {
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 10px;
       border: 1px solid rgba(20, 216, 180, 0.35);
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.4px;
       cursor: pointer;
@@ -249,30 +239,28 @@
       display: none;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--accent);
-      margin: -4px 0 10px 4px;
+      margin: -3px 0 10px 4px;
       font-weight: 600;
     }
 
-    .yt-hint.show {
-      display: flex;
-    }
+    .yt-hint.show { display: flex; }
 
     .quality-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 12px;
     }
 
     .q-btn {
-      padding: 10px 6px;
-      border-radius: 12px;
+      padding: 8px 6px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.18s;
@@ -284,36 +272,57 @@
       border-color: var(--accent);
     }
 
-    .dl-btn {
-      width: 100%;
-      padding: 14px;
-      border-radius: 14px;
-      border: none;
-      background: var(--accent);
-      color: #05201c;
-      font-size: 15px;
-      font-weight: 800;
+    /* Compact & Clean Download Button */
+    .dl-btn-wrap {
       display: flex;
-      align-items: center;
       justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: transform 0.12s, background 0.18s;
     }
 
-    .dl-btn:active {
-      transform: scale(0.985);
+    .dl-btn {
+      min-width: 152px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #05201c;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(20, 216, 180, 0.22);
+      transition: transform 0.12s, background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .dl-btn:active { transform: scale(0.96); }
+
+    .dl-btn.downloading {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(20, 216, 180, 0.45);
+      box-shadow: none;
     }
 
     .dl-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 15px;
+      height: 15px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2.5;
+      stroke-width: 2.4;
+      flex-shrink: 0;
     }
 
-    /* Stats */
+    .spin {
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -342,7 +351,6 @@
     .stat-val.active { color: var(--accent); }
     .stat-val.failed { color: var(--danger); }
 
-    /* Section Header */
     .sec-head {
       display: flex;
       align-items: center;
@@ -364,7 +372,6 @@
       cursor: pointer;
     }
 
-    /* Task Items */
     .task-list {
       display: flex;
       flex-direction: column;
@@ -409,9 +416,7 @@
       color: var(--danger);
     }
 
-    .task-badge.done {
-      background: var(--accent-soft);
-    }
+    .task-badge.done { background: var(--accent-soft); }
 
     .task-info {
       flex: 1;
@@ -435,9 +440,7 @@
       text-overflow: ellipsis;
     }
 
-    .task-sub.err {
-      color: var(--danger);
-    }
+    .task-sub.err { color: var(--danger); }
 
     .task-actions {
       display: flex;
@@ -493,11 +496,9 @@
       width: 100% !important;
     }
 
-    /* Views */
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Settings */
     .setting-row {
       display: flex;
       align-items: center;
@@ -541,18 +542,17 @@
 
     .sec-btn {
       width: 100%;
-      padding: 12px;
+      padding: 11px;
       border-radius: 12px;
       border: 1px solid rgba(20, 216, 180, 0.35);
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       margin-top: 10px;
       cursor: pointer;
     }
 
-    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -602,7 +602,6 @@
       stroke-width: 2;
     }
 
-    /* 1-Tap YouTube Bridge Sheet */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -615,9 +614,7 @@
       padding: 12px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .bridge-sheet {
       width: 100%;
@@ -723,9 +720,7 @@
       border-color: var(--accent);
     }
 
-    .bridge-btn-left {
-      text-align: left;
-    }
+    .bridge-btn-left { text-align: left; }
 
     .bridge-btn-title {
       font-size: 14px;
@@ -755,7 +750,6 @@
       cursor: pointer;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
@@ -786,7 +780,6 @@
 </head>
 <body>
   <div class="app">
-    <!-- Top Bar -->
     <header class="topbar">
       <div class="brand">
         <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linejoin="round" stroke-linecap="round"/></svg>
@@ -803,20 +796,18 @@
       </div>
     </header>
 
-    <!-- Cloud Wake Banner -->
     <div id="serverBanner" class="server-banner">
       <span id="serverBannerText">Waking up cloud engine...</span>
       <button class="text-btn" onclick="pingServer(true)">Retry</button>
     </div>
 
-    <!-- HOME VIEW -->
     <section id="view-home" class="view active">
       <div class="card">
         <div class="input-wrap">
           <input id="urlInput" class="url-input" type="url" placeholder="Paste video link" autocomplete="off" />
           <button id="pasteBtn" class="paste-btn" type="button">PASTE</button>
         </div>
-        <div id="ytHint" class="yt-hint">⚡ YouTube detected — 1-Tap Bridge ready (No Termux needed)</div>
+        <div id="ytHint" class="yt-hint">⚡ YouTube detected — 1-Tap Bridge ready</div>
 
         <div class="quality-row">
           <button class="q-btn" data-q="1080" type="button">1080p</button>
@@ -825,10 +816,12 @@
           <button class="q-btn" data-q="audio" type="button">MP3</button>
         </div>
 
-        <button id="downloadBtn" class="dl-btn" type="button">
-          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span id="downloadBtnText">Download</span>
-        </button>
+        <div class="dl-btn-wrap">
+          <button id="downloadBtn" class="dl-btn" type="button">
+            <span id="downloadBtnIcon"></span>
+            <span id="downloadBtnText">Download</span>
+          </button>
+        </div>
       </div>
 
       <div class="stats-grid">
@@ -857,7 +850,6 @@
       </div>
     </section>
 
-    <!-- DOWNLOADS VIEW -->
     <section id="view-downloads" class="view">
       <div class="card">
         <div class="sec-head">
@@ -870,7 +862,6 @@
       </div>
     </section>
 
-    <!-- LIBRARY VIEW -->
     <section id="view-library" class="view">
       <div class="card">
         <div class="sec-head">
@@ -883,7 +874,6 @@
       </div>
     </section>
 
-    <!-- SETTINGS VIEW -->
     <section id="view-settings" class="view">
       <div class="card">
         <div class="sec-head">
@@ -913,7 +903,6 @@
     </section>
   </div>
 
-  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-item active" data-view="home" type="button">
@@ -935,7 +924,6 @@
     </div>
   </nav>
 
-  <!-- 1-Tap YouTube Bridge Modal -->
   <div id="ytBridgeModal" class="modal-backdrop">
     <div class="bridge-sheet">
       <div class="bridge-head">
@@ -993,6 +981,12 @@
     const DEFAULT_CLOUD_URL = "https://turboload-backend.onrender.com";
     const DEFAULT_LOCAL_URL = "http://127.0.0.1:5000";
 
+    const ICONS = {
+      download: `<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      spinner: `<svg class="spin" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>`,
+      bolt: `<svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linejoin="round" stroke-linecap="round"/></svg>`
+    };
+
     const state = {
       cloudMode: localStorage.getItem("tl_cloud_mode") !== "false",
       ytBridgeEnabled: localStorage.getItem("tl_yt_bridge") !== "false",
@@ -1001,6 +995,10 @@
       theme: localStorage.getItem("tl_theme") || "dark",
       quality: "best",
       downloads: [],
+      activeCount: 0,
+      isStarting: false,
+      lastAutoUrl: "",
+      lastAutoTime: 0,
       pendingYtUrl: "",
       pendingYtId: "",
       pollTimer: null
@@ -1034,6 +1032,11 @@
       return (b / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1) + " " + units[i];
     }
 
+    function extractFirstUrl(text) {
+      const m = String(text || "").match(/https?:\/\/[^\s"'<>]+/i);
+      return m ? m[0].replace(/[),.;]+$/, "") : "";
+    }
+
     function extractYouTubeId(url) {
       const m = String(url || "").match(/(?:youtube\.com\/(?:watch\?.*v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
       return m ? m[1] : null;
@@ -1049,6 +1052,33 @@
       localStorage.setItem("tl_theme", state.theme);
     }
 
+    function updateButtonUI() {
+      const btn = $("downloadBtn");
+      const iconEl = $("downloadBtnIcon");
+      const textEl = $("downloadBtnText");
+      const url = $("urlInput").value.trim();
+      const showYtBridge = state.cloudMode && state.ytBridgeEnabled && isYouTubeUrl(url);
+
+      $("ytHint").classList.toggle("show", showYtBridge);
+
+      // Show "Downloading..." while starting or while any task is active (unless a fresh URL is typed)
+      const isBusy = state.isStarting || (state.activeCount > 0 && !url);
+
+      if (isBusy) {
+        btn.classList.add("downloading");
+        iconEl.innerHTML = ICONS.spinner;
+        textEl.textContent = "Downloading...";
+      } else if (showYtBridge) {
+        btn.classList.remove("downloading");
+        iconEl.innerHTML = ICONS.bolt;
+        textEl.textContent = "YouTube Bridge";
+      } else {
+        btn.classList.remove("downloading");
+        iconEl.innerHTML = ICONS.download;
+        textEl.textContent = "Download";
+      }
+    }
+
     function applyModeUI() {
       const pill = $("modePill");
       const label = $("modeLabel");
@@ -1062,14 +1092,7 @@
 
       $("cloudUrlInput").value = state.cloudUrl;
       $("localUrlInput").value = state.localUrl;
-      updateYtHint();
-    }
-
-    function updateYtHint() {
-      const url = $("urlInput").value.trim();
-      const show = state.cloudMode && state.ytBridgeEnabled && isYouTubeUrl(url);
-      $("ytHint").classList.toggle("show", show);
-      $("downloadBtnText").textContent = show ? "Open 1-Tap YouTube Bridge" : "Download";
+      updateButtonUI();
     }
 
     async function copyText(text) {
@@ -1090,7 +1113,6 @@
       }
     }
 
-    // 1-Tap YouTube Bridge
     async function openYtBridge(url) {
       const vid = extractYouTubeId(url);
       state.pendingYtUrl = url;
@@ -1141,7 +1163,6 @@
       if (url) await sendToBackendDownload(url, state.quality);
     }
 
-    // Backend communication
     function setBanner(show, text = "", isErr = false) {
       const b = $("serverBanner");
       b.classList.toggle("show", show);
@@ -1167,33 +1188,76 @@
       return false;
     }
 
-    async function sendToBackendDownload(url, quality) {
+    async function sendToBackendDownload(url, quality, retryCount = 0) {
+      state.isStarting = true;
+      updateButtonUI();
       try {
-        showToast("Sending to engine...");
+        showToast(retryCount === 0 ? "Downloading started..." : "Waking up cloud server — retrying...");
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 30000);
         const res = await fetch(apiBase() + "/api/download", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url, quality })
+          body: JSON.stringify({ url, quality }),
+          signal: ctrl.signal
         });
+        clearTimeout(tid);
         const data = await res.json();
         if (res.ok && data.ok) {
           $("urlInput").value = "";
-          updateYtHint();
-          showToast(`Started ${data.platform || "media"} download`);
+          state.isStarting = false;
+          state.activeCount = Math.max(state.activeCount, 1);
+          updateButtonUI();
+          setBanner(false);
+          showToast(`Downloading ${data.platform || "media"}...`);
           refreshDashboard();
         } else {
+          state.isStarting = false;
+          updateButtonUI();
           showToast(data.error || "Failed to start download");
         }
       } catch {
-        setBanner(true, "Engine waking up — wait 15s and try again", true);
-        showToast("Server waking up, please retry");
+        if (state.cloudMode && retryCount < 1) {
+          setBanner(true, "Waking up Render cloud server (~30-50s)...", false);
+          setTimeout(() => sendToBackendDownload(url, quality, retryCount + 1), 6000);
+        } else {
+          state.isStarting = false;
+          updateButtonUI();
+          setBanner(true, "Engine waking up — wait 15s and tap Download again", true);
+          showToast("Server waking up — tap Download again");
+        }
+      }
+    }
+
+    async function autoTriggerUrl(rawText) {
+      const url = extractFirstUrl(rawText);
+      if (!url) return;
+
+      const now = Date.now();
+      if (url === state.lastAutoUrl && now - state.lastAutoTime < 2500) return;
+      state.lastAutoUrl = url;
+      state.lastAutoTime = now;
+
+      $("urlInput").value = url;
+      updateButtonUI();
+
+      if (state.cloudMode && state.ytBridgeEnabled && isYouTubeUrl(url)) {
+        await openYtBridge(url);
+      } else {
+        await sendToBackendDownload(url, state.quality);
       }
     }
 
     async function handleDownloadClick() {
-      const url = $("urlInput").value.trim();
-      if (!url || !/^https?:\/\//i.test(url)) {
-        showToast("Paste a valid video URL first");
+      if (state.isStarting) return;
+
+      const url = extractFirstUrl($("urlInput").value.trim());
+      if (!url) {
+        if (state.activeCount > 0) {
+          showToast("Download already in progress");
+        } else {
+          showToast("Paste a valid video URL first");
+        }
         return;
       }
 
@@ -1213,13 +1277,15 @@
         setBanner(false);
 
         const stats = data.stats || {};
-        $("statActive").textContent = stats.active || 0;
+        state.activeCount = Number(stats.active) || 0;
+        $("statActive").textContent = state.activeCount;
         $("statCompleted").textContent = stats.completed || 0;
         $("statFailed").textContent = stats.failed || 0;
 
         state.downloads = data.downloads || [];
         renderTasks();
         renderLibrary(data.storage || {});
+        updateButtonUI();
       } catch {}
     }
 
@@ -1353,27 +1419,46 @@
       }
     }
 
-    function checkSharedUrl() {
+    function extractSharedUrlFromLocation() {
+      const candidates = [];
       const params = new URLSearchParams(window.location.search);
-      const raw = params.get("url") || params.get("text") || params.get("title") || "";
-      const match = raw.match(/https?:\/\/[^\s]+/i);
-      if (match) {
-        $("urlInput").value = match[0];
-        updateYtHint();
-        if (state.cloudMode && state.ytBridgeEnabled && isYouTubeUrl(match[0])) {
-          openYtBridge(match[0]);
-        }
-        window.history.replaceState({}, document.title, window.location.pathname);
+      for (const val of params.values()) {
+        if (val) candidates.push(val);
       }
+      if (window.location.search) {
+        try { candidates.push(decodeURIComponent(window.location.search)); } catch {}
+      }
+      if (window.location.hash) {
+        candidates.push(window.location.hash);
+        try { candidates.push(decodeURIComponent(window.location.hash)); } catch {}
+      }
+      for (const raw of candidates) {
+        const found = extractFirstUrl(raw);
+        if (found) return found;
+      }
+      return "";
     }
 
-    // Event bindings
+    async function checkSharedUrl() {
+      const sharedUrl = extractSharedUrlFromLocation();
+      if (!sharedUrl) return;
+      try {
+        window.history.replaceState({}, document.title, "./");
+      } catch {}
+      await autoTriggerUrl(sharedUrl);
+    }
+
+    // Paste button: reads clipboard, detects link, and auto-starts download
     $("pasteBtn").addEventListener("click", async () => {
       try {
         const txt = await navigator.clipboard.readText();
-        if (txt) {
+        const found = extractFirstUrl(txt);
+        if (found) {
+          await autoTriggerUrl(found);
+        } else if (txt && txt.trim()) {
           $("urlInput").value = txt.trim();
-          updateYtHint();
+          updateButtonUI();
+          showToast("No valid link found in clipboard");
         } else {
           showToast("Clipboard is empty");
         }
@@ -1382,7 +1467,17 @@
       }
     });
 
-    $("urlInput").addEventListener("input", updateYtHint);
+    // Direct paste inside input box: auto-detects link and auto-starts
+    $("urlInput").addEventListener("paste", (e) => {
+      const pasted = (e.clipboardData || window.clipboardData)?.getData("text") || "";
+      const found = extractFirstUrl(pasted);
+      if (found) {
+        e.preventDefault();
+        autoTriggerUrl(found);
+      }
+    });
+
+    $("urlInput").addEventListener("input", updateButtonUI);
     $("downloadBtn").addEventListener("click", handleDownloadClick);
     $("clearFailedBtn").addEventListener("click", clearFailed);
 
@@ -1426,14 +1521,13 @@
       if (e.target === $("ytBridgeModal")) closeYtBridge();
     });
 
-    // Init
     applyTheme();
     applyModeUI();
     checkSharedUrl();
     pingServer(false);
     state.pollTimer = setInterval(() => {
       if (!document.hidden) refreshDashboard();
-    }, 3500);
+    }, 3000);
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
