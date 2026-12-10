@@ -203,7 +203,8 @@
       transition: border-color 0.2s;
     }
 
-    .input-wrap:focus-within { border-color: var(--accent); }
+    .input-wrap:focus-within,
+    .input-wrap.has-link { border-color: var(--accent); }
 
     .url-input {
       flex: 1;
@@ -246,17 +247,17 @@
       flex-shrink: 0;
     }
 
-    .yt-hint {
+    .platform-hint {
       display: none;
       align-items: center;
       gap: 6px;
       font-size: 11.5px;
       color: var(--accent);
       margin: -3px 0 10px 4px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .yt-hint.show { display: flex; }
+    .platform-hint.show { display: flex; }
 
     .quality-row {
       display: grid;
@@ -289,7 +290,7 @@
     }
 
     .dl-btn {
-      min-width: 156px;
+      min-width: 158px;
       padding: 9px 22px;
       border-radius: 999px;
       border: 1px solid transparent;
@@ -303,11 +304,20 @@
       justify-content: center;
       gap: 7px;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(20, 216, 180, 0.22);
+      box-shadow: 0 4px 14px rgba(20, 216, 180, 0.24);
       transition: transform 0.12s, background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
 
     .dl-btn:active { transform: scale(0.96); }
+
+    .dl-btn.ready-pulse {
+      animation: readyPulse 1.5s ease-in-out 2;
+    }
+
+    @keyframes readyPulse {
+      0%, 100% { box-shadow: 0 4px 14px rgba(20, 216, 180, 0.25); }
+      50% { box-shadow: 0 0 0 8px rgba(20, 216, 180, 0.2); }
+    }
 
     .dl-btn.downloading {
       background: var(--accent-soft);
@@ -936,12 +946,12 @@
 
     <section id="view-home" class="view active">
       <div class="card">
-        <div class="input-wrap">
-          <input id="urlInput" class="url-input" type="url" placeholder="Paste video link" autocomplete="off" />
+        <div id="inputWrap" class="input-wrap">
+          <input id="urlInput" class="url-input" type="url" placeholder="Share or paste video link" autocomplete="off" />
           <button id="clearInputBtn" class="clear-input-btn" type="button" title="Clear">✕</button>
           <button id="pasteBtn" class="paste-btn" type="button">PASTE</button>
         </div>
-        <div id="ytHint" class="yt-hint">⚡ VidsSave Bridge ready — tap Download</div>
+        <div id="platformHint" class="platform-hint"></div>
 
         <div class="quality-row">
           <button class="q-btn" data-q="1080" type="button">1080p</button>
@@ -982,7 +992,7 @@
           <button id="clearFailedBtn" class="text-btn" type="button">Clear</button>
         </div>
         <div id="homeTaskList" class="task-list">
-          <div class="empty-state">No downloads yet. Paste a link and tap Download.</div>
+          <div class="empty-state">Share any social media video to TurboLoad or paste a link above.</div>
         </div>
       </div>
     </section>
@@ -1031,7 +1041,7 @@
         <div class="setting-row">
           <div>
             <div class="setting-label">YouTube VidsSave Bridge</div>
-            <div class="setting-desc">Copies link & opens VidsSave when you tap Download</div>
+            <div class="setting-desc">Copies YouTube link & opens VidsSave when you tap Download</div>
           </div>
           <div id="bridgeToggle" class="mode-pill on" role="button" tabindex="0">
             <div class="switch-track"><div class="switch-thumb"></div></div>
@@ -1042,7 +1052,7 @@
         <div class="setting-row">
           <div>
             <div class="setting-label">Auto-Paste Clipboard</div>
-            <div class="setting-desc">Automatically fills copied links (waits for Download tap)</div>
+            <div class="setting-desc">Automatically fills copied links when opening app</div>
           </div>
           <div id="autoPasteToggle" class="mode-pill on" role="button" tabindex="0">
             <div class="switch-track"><div class="switch-thumb"></div></div>
@@ -1134,6 +1144,7 @@
       totalSpeed: 0,
       isStarting: false,
       lastAutoUrl: "",
+      receivedViaShare: false,
       pollTimer: null,
       savedIds: loadSavedIds(),
       seededInitial: localStorage.getItem("tl_saved_seeded") === "true"
@@ -1188,8 +1199,35 @@
     }
 
     function extractFirstUrl(text) {
-      const m = String(text || "").match(/https?:\/\/[^\s"'<>]+/i);
-      return m ? m[0].replace(/[),.;]+$/, "") : "";
+      const str = String(text || "").trim();
+      if (!str) return "";
+      const httpMatch = str.match(/https?:\/\/[^\s"'<>]+/i);
+      if (httpMatch) {
+        return httpMatch[0].replace(/[),.;!?'"\]}]+$/, "");
+      }
+      const bareMatch = str.match(/(?:www\.)?(?:youtube\.com|youtu\.be|instagram\.com|instagr\.am|facebook\.com|fb\.watch|x\.com|twitter\.com|threads\.net|threads\.com|pinterest\.com|pin\.it|reddit\.com|redd\.it|tiktok\.com|vm\.tiktok\.com|snapchat\.com|linkedin\.com|sharechat\.com|t\.me|vimeo\.com|dailymotion\.com)\/[^\s"'<>]+/i);
+      if (bareMatch) {
+        return "https://" + bareMatch[0].replace(/[),.;!?'"\]}]+$/, "");
+      }
+      return "";
+    }
+
+    function detectPlatformName(url) {
+      const u = String(url || "").toLowerCase();
+      if (u.includes("youtube.com") || u.includes("youtu.be")) return "YouTube";
+      if (u.includes("instagram.com") || u.includes("instagr.am")) return "Instagram";
+      if (u.includes("facebook.com") || u.includes("fb.watch") || u.includes("fb.com")) return "Facebook";
+      if (u.includes("x.com") || u.includes("twitter.com")) return "X";
+      if (u.includes("threads.net") || u.includes("threads.com")) return "Threads";
+      if (u.includes("pinterest.com") || u.includes("pin.it")) return "Pinterest";
+      if (u.includes("reddit.com") || u.includes("redd.it")) return "Reddit";
+      if (u.includes("tiktok.com")) return "TikTok";
+      if (u.includes("snapchat.com")) return "Snapchat";
+      if (u.includes("linkedin.com")) return "LinkedIn";
+      if (u.includes("sharechat.com")) return "ShareChat";
+      if (u.includes("t.me") || u.includes("telegram.")) return "Telegram";
+      if (u.includes("vimeo.com")) return "Vimeo";
+      return "Social Video";
     }
 
     function isYouTubeUrl(url) {
@@ -1201,6 +1239,15 @@
       return state.downloads.filter((d) => ["QUEUED", "FETCHING", "DOWNLOADING"].includes(d.status)).length;
     }
 
+    function switchView(viewName) {
+      document.querySelectorAll(".nav-item").forEach((b) => {
+        b.classList.toggle("active", b.dataset.view === viewName);
+      });
+      document.querySelectorAll(".view").forEach((v) => {
+        v.classList.toggle("active", v.id === "view-" + viewName);
+      });
+    }
+
     function applyTheme() {
       document.documentElement.setAttribute("data-theme", state.theme);
       localStorage.setItem("tl_theme", state.theme);
@@ -1210,18 +1257,31 @@
       const btn = $("downloadBtn");
       const iconEl = $("downloadBtnIcon");
       const textEl = $("downloadBtnText");
-      const hintEl = $("ytHint");
+      const hintEl = $("platformHint");
       const clearEl = $("clearInputBtn");
-      const url = $("urlInput").value.trim();
-      const useVidsSave = state.cloudMode && state.vidssaveBridge && isYouTubeUrl(url);
+      const inputWrap = $("inputWrap");
+      const rawVal = $("urlInput").value.trim();
+      const validUrl = extractFirstUrl(rawVal);
+      const useVidsSave = state.cloudMode && state.vidssaveBridge && isYouTubeUrl(validUrl);
 
-      clearEl.classList.toggle("show", url.length > 0);
-      hintEl.classList.toggle("show", useVidsSave);
+      clearEl.classList.toggle("show", rawVal.length > 0);
+      inputWrap.classList.toggle("has-link", !!validUrl);
 
-      const isBusy = state.isStarting || (getActiveCount() > 0 && !url);
+      if (validUrl) {
+        const plat = detectPlatformName(validUrl);
+        hintEl.textContent = useVidsSave
+          ? "⚡ YouTube (VidsSave Bridge) ready — tap Download"
+          : `✓ ${plat} link ready — tap Download to save to Gallery`;
+        hintEl.classList.add("show");
+      } else {
+        hintEl.classList.remove("show");
+      }
+
+      const isBusy = state.isStarting || (getActiveCount() > 0 && !validUrl);
 
       if (isBusy) {
         btn.classList.add("downloading");
+        btn.classList.remove("ready-pulse");
         iconEl.innerHTML = ICONS.spinner;
         textEl.textContent = "Downloading...";
       } else if (useVidsSave) {
@@ -1273,7 +1333,7 @@
 
     async function openVidsSave(url) {
       await copyText(url);
-      showToast("Link copied — opening VidsSave...");
+      showToast("YouTube link copied — opening VidsSave...");
       const win = window.open(VIDSSAVE_URL, "_blank", "noopener,noreferrer");
       if (!win) window.location.href = VIDSSAVE_URL;
     }
@@ -1299,7 +1359,6 @@
     function checkAutoSaveCompleted(list) {
       const completed = list.filter((d) => d.status === "COMPLETED");
 
-      // First run ever: mark older history as already seen so it doesn't flood Downloads
       if (!state.seededInitial) {
         for (const d of completed) state.savedIds.add(String(d.id));
         state.seededInitial = true;
@@ -1316,7 +1375,7 @@
         state.savedIds.add(String(d.id));
         setTimeout(() => {
           triggerPhoneSave(d);
-          showToast("Saving to Gallery... ✓");
+          showToast("Saved to Gallery ✓");
         }, idx * 700);
       });
       persistSavedIds();
@@ -1361,19 +1420,29 @@
       }
     }
 
-    // ---- Auto-Paste Only (Waits for Download Tap) ----
-    function fillInputOnly(rawText, toastMsg = "") {
+    // ---- Share & Auto-Paste Handler (Always waits for Download tap) ----
+    function fillInputOnly(rawText, fromShare = false) {
       const url = extractFirstUrl(rawText);
       if (!url) return false;
+
       $("urlInput").value = url;
       state.lastAutoUrl = url;
+      if (fromShare) state.receivedViaShare = true;
+      switchView("home");
       updateButtonUI();
-      if (toastMsg) showToast(toastMsg);
+
+      const btn = $("downloadBtn");
+      btn.classList.remove("ready-pulse");
+      void btn.offsetWidth;
+      btn.classList.add("ready-pulse");
+
+      const plat = detectPlatformName(url);
+      showToast(fromShare ? `${plat} link received — tap Download` : `${plat} link pasted — tap Download`);
       return true;
     }
 
     async function tryAutoPaste() {
-      if (!state.autoPaste) return;
+      if (!state.autoPaste || state.receivedViaShare) return;
       if (!navigator.clipboard || !navigator.clipboard.readText) return;
       try {
         const txt = await navigator.clipboard.readText();
@@ -1381,8 +1450,45 @@
         if (!url) return;
         const current = $("urlInput").value.trim();
         if (url === current || url === state.lastAutoUrl) return;
-        fillInputOnly(url, "Link auto-pasted — tap Download");
+        fillInputOnly(url, false);
       } catch {}
+    }
+
+    function extractSharedUrlFromLocation() {
+      const candidates = [];
+      const params = new URLSearchParams(window.location.search);
+
+      // Priority order used by Android Share Target across all social apps
+      for (const key of ["url", "text", "title", "link", "shared"]) {
+        const val = params.get(key);
+        if (val) candidates.push(val);
+      }
+      for (const val of params.values()) {
+        if (val) candidates.push(val);
+      }
+      if (window.location.search) {
+        try { candidates.push(decodeURIComponent(window.location.search)); } catch {}
+        candidates.push(window.location.search);
+      }
+      if (window.location.hash) {
+        candidates.push(window.location.hash);
+        try { candidates.push(decodeURIComponent(window.location.hash)); } catch {}
+      }
+
+      for (const raw of candidates) {
+        const found = extractFirstUrl(raw);
+        if (found) return found;
+      }
+      return "";
+    }
+
+    function checkSharedUrl() {
+      const sharedUrl = extractSharedUrlFromLocation();
+      if (!sharedUrl) return false;
+      try {
+        window.history.replaceState({}, document.title, window.location.pathname || "./");
+      } catch {}
+      return fillInputOnly(sharedUrl, true);
     }
 
     // ---- Backend Communication & Dynamic Live Polling ----
@@ -1416,7 +1522,7 @@
           return true;
         }
       } catch {}
-      setBanner(true, state.cloudMode ? "Cloud server sleeping (VidsSave YouTube still works)" : "Local Termux server offline", true);
+      setBanner(true, state.cloudMode ? "Cloud server waking up — tap Retry if needed" : "Local Termux server offline", true);
       return false;
     }
 
@@ -1424,7 +1530,7 @@
       state.isStarting = true;
       updateButtonUI();
       try {
-        showToast(retryCount === 0 ? "Fast download started..." : "Waking up cloud server — retrying...");
+        showToast(retryCount === 0 ? "Downloading started..." : "Waking up cloud server — retrying...");
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), 30000);
         const res = await fetch(apiBase() + "/api/download", {
@@ -1437,6 +1543,7 @@
         const data = await res.json();
         if (res.ok && data.ok) {
           $("urlInput").value = "";
+          state.receivedViaShare = false;
           state.isStarting = false;
           setBanner(false);
           if (data.id) {
@@ -1444,7 +1551,7 @@
             state.seededInitial = true;
             persistSavedIds();
           }
-          showToast(`Downloading ${data.platform || "media"}...`);
+          showToast(`Downloading ${data.platform || "video"}...`);
           await refreshDashboard();
           scheduleNextPoll();
         } else {
@@ -1469,12 +1576,13 @@
       if (state.isStarting) return;
       const url = extractFirstUrl($("urlInput").value.trim());
       if (!url) {
-        showToast(getActiveCount() > 0 ? "Download already in progress" : "Paste a valid video URL first");
+        showToast(getActiveCount() > 0 ? "Download already in progress" : "Share or paste a valid video URL first");
         return;
       }
 
       if (state.cloudMode && state.vidssaveBridge && isYouTubeUrl(url)) {
         $("urlInput").value = "";
+        state.receivedViaShare = false;
         updateButtonUI();
         await openVidsSave(url);
         return;
@@ -1544,7 +1652,6 @@
       const isLive = ["QUEUED", "FETCHING", "DOWNLOADING"].includes(status);
       const isYt = (d.platform || "").toLowerCase() === "youtube" || isYouTubeUrl(d.url);
 
-      // Completed → Square Play Preview Card
       if (isDone) {
         const href = `${apiBase()}/api/file/${d.id}`;
         const dlName = d.filename ? `download="${escapeHtml(d.filename)}"` : "download";
@@ -1564,7 +1671,6 @@
         `;
       }
 
-      // Active / Paused / Failed → Live Download Bar Card
       let badgeText = `${pctRound}%`;
       if (isFailed) badgeText = "!";
       else if (status === "FETCHING" || status === "QUEUED") badgeText = "…";
@@ -1621,7 +1727,7 @@
       const homeEl = $("homeTaskList");
       const allEl = $("allTaskList");
       if (!list.length) {
-        homeEl.innerHTML = `<div class="empty-state">No downloads yet. Paste a link and tap Download.</div>`;
+        homeEl.innerHTML = `<div class="empty-state">Share any social media video to TurboLoad or paste a link above.</div>`;
         allEl.innerHTML = `<div class="empty-state">No download history yet.</div>`;
         return;
       }
@@ -1718,38 +1824,12 @@
       }
     }
 
-    function extractSharedUrlFromLocation() {
-      const candidates = [];
-      const params = new URLSearchParams(window.location.search);
-      for (const val of params.values()) {
-        if (val) candidates.push(val);
-      }
-      if (window.location.search) {
-        try { candidates.push(decodeURIComponent(window.location.search)); } catch {}
-      }
-      if (window.location.hash) {
-        candidates.push(window.location.hash);
-        try { candidates.push(decodeURIComponent(window.location.hash)); } catch {}
-      }
-      for (const raw of candidates) {
-        const found = extractFirstUrl(raw);
-        if (found) return found;
-      }
-      return "";
-    }
-
-    function checkSharedUrl() {
-      const sharedUrl = extractSharedUrlFromLocation();
-      if (!sharedUrl) return false;
-      try { window.history.replaceState({}, document.title, "./"); } catch {}
-      return fillInputOnly(sharedUrl, "Link pasted — tap Download");
-    }
-
     // ---- Event Listeners ----
     $("pasteBtn").addEventListener("click", async () => {
       try {
         const txt = await navigator.clipboard.readText();
-        if (fillInputOnly(txt, "Link pasted — tap Download")) return;
+        state.receivedViaShare = false;
+        if (fillInputOnly(txt, false)) return;
         if (txt && txt.trim()) {
           $("urlInput").value = txt.trim();
           updateButtonUI();
@@ -1764,6 +1844,7 @@
 
     $("clearInputBtn").addEventListener("click", () => {
       $("urlInput").value = "";
+      state.receivedViaShare = false;
       updateButtonUI();
       $("urlInput").focus();
     });
@@ -1773,7 +1854,8 @@
       const found = extractFirstUrl(pasted);
       if (found) {
         e.preventDefault();
-        fillInputOnly(found, "Link pasted — tap Download");
+        state.receivedViaShare = false;
+        fillInputOnly(found, false);
       }
     });
 
@@ -1781,7 +1863,11 @@
       if (!$("urlInput").value.trim()) tryAutoPaste();
     });
 
-    $("urlInput").addEventListener("input", updateButtonUI);
+    $("urlInput").addEventListener("input", () => {
+      if (!$("urlInput").value.trim()) state.receivedViaShare = false;
+      updateButtonUI();
+    });
+
     $("downloadBtn").addEventListener("click", handleDownloadClick);
     $("clearFailedBtn").addEventListener("click", clearFailed);
 
@@ -1827,22 +1913,31 @@
     });
 
     document.querySelectorAll(".nav-item").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-        $("view-" + btn.dataset.view).classList.add("active");
-      });
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
     $("playerModal").addEventListener("click", (e) => {
       if (e.target === $("playerModal")) closePlayer();
     });
 
-    window.addEventListener("focus", tryAutoPaste);
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) tryAutoPaste();
+    // Listen for shares arriving when app is already open
+    window.addEventListener("popstate", checkSharedUrl);
+    window.addEventListener("hashchange", checkSharedUrl);
+    window.addEventListener("focus", () => {
+      if (!checkSharedUrl()) tryAutoPaste();
     });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !checkSharedUrl()) tryAutoPaste();
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.addEventListener("message", (event) => {
+        if (event.data && event.data.sharedUrl) {
+          fillInputOnly(event.data.sharedUrl, true);
+        }
+      });
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
 
     applyTheme();
     applyModeUI();
@@ -1850,10 +1945,6 @@
       tryAutoPaste();
     }
     pingServer(false).then(scheduleNextPoll);
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
   </script>
 </body>
 </html>
