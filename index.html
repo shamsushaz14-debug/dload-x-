@@ -714,7 +714,7 @@
       border-radius: 8px;
     }
 
-    /* Media Player Modal */
+    /* Modals (Player + VidsSave Paste Instruction Popup) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -724,7 +724,7 @@
       align-items: center;
       justify-content: center;
       z-index: 110;
-      padding: 14px;
+      padding: 16px;
     }
 
     .modal-backdrop.open { display: flex; }
@@ -793,6 +793,91 @@
       font-weight: 800;
       text-align: center;
       text-decoration: none;
+    }
+
+    /* VidsSave Paste Instruction Popup */
+    .vs-popup {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border: 1px solid rgba(20, 216, 180, 0.42);
+      border-radius: 22px;
+      padding: 20px 18px 16px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .vs-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(20, 216, 180, 0.4);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+      font-size: 22px;
+    }
+
+    .vs-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .vs-msg {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .vs-msg strong {
+      color: var(--accent);
+    }
+
+    .vs-timer {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .vs-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .vs-btn-cancel {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .vs-btn-open {
+      flex: 1.6;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #05201c;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .view { display: none; }
@@ -1107,6 +1192,20 @@
     </div>
   </div>
 
+  <!-- VidsSave Long-Press Paste Popup -->
+  <div id="vidsSaveModal" class="modal-backdrop">
+    <div class="vs-popup">
+      <div class="vs-icon">⚡</div>
+      <div class="vs-title">Link Copied!</div>
+      <div class="vs-msg">When VidsSave opens, <strong>long-press</strong> the input box and tap <strong>Paste</strong>.</div>
+      <div id="vsCountdownText" class="vs-timer">Opening VidsSave in 2s...</div>
+      <div class="vs-actions">
+        <button class="vs-btn-cancel" type="button" onclick="closeVidsSaveModal()">Cancel</button>
+        <button class="vs-btn-open" type="button" onclick="launchVidsSaveNow(true)">Open VidsSave ↗</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
@@ -1146,6 +1245,7 @@
       lastAutoUrl: "",
       receivedViaShare: false,
       pollTimer: null,
+      vsInterval: null,
       savedIds: loadSavedIds(),
       seededInitial: localStorage.getItem("tl_saved_seeded") === "true"
     };
@@ -1331,11 +1431,45 @@
       }
     }
 
+    // ---- VidsSave Long-Press Paste Popup ----
+    function clearVidsSaveTimers() {
+      if (state.vsInterval) {
+        clearInterval(state.vsInterval);
+        state.vsInterval = null;
+      }
+    }
+
+    function closeVidsSaveModal() {
+      clearVidsSaveTimers();
+      $("vidsSaveModal").classList.remove("open");
+    }
+
+    function launchVidsSaveNow(fromClick = true) {
+      closeVidsSaveModal();
+      if (fromClick) {
+        const win = window.open(VIDSSAVE_URL, "_blank", "noopener,noreferrer");
+        if (!win) window.location.href = VIDSSAVE_URL;
+      } else {
+        window.location.href = VIDSSAVE_URL;
+      }
+    }
+
     async function openVidsSave(url) {
       await copyText(url);
-      showToast("YouTube link copied — opening VidsSave...");
-      const win = window.open(VIDSSAVE_URL, "_blank", "noopener,noreferrer");
-      if (!win) window.location.href = VIDSSAVE_URL;
+      clearVidsSaveTimers();
+
+      let sec = 2;
+      $("vsCountdownText").textContent = `Opening VidsSave in ${sec}s...`;
+      $("vidsSaveModal").classList.add("open");
+
+      state.vsInterval = setInterval(() => {
+        sec -= 1;
+        if (sec > 0) {
+          $("vsCountdownText").textContent = `Opening VidsSave in ${sec}s...`;
+        } else {
+          launchVidsSaveNow(false);
+        }
+      }, 1000);
     }
 
     function openVidsSaveById(taskId) {
@@ -1458,7 +1592,6 @@
       const candidates = [];
       const params = new URLSearchParams(window.location.search);
 
-      // Priority order used by Android Share Target across all social apps
       for (const key of ["url", "text", "title", "link", "shared"]) {
         const val = params.get(key);
         if (val) candidates.push(val);
@@ -1920,14 +2053,21 @@
       if (e.target === $("playerModal")) closePlayer();
     });
 
-    // Listen for shares arriving when app is already open
+    $("vidsSaveModal").addEventListener("click", (e) => {
+      if (e.target === $("vidsSaveModal")) closeVidsSaveModal();
+    });
+
     window.addEventListener("popstate", checkSharedUrl);
     window.addEventListener("hashchange", checkSharedUrl);
     window.addEventListener("focus", () => {
       if (!checkSharedUrl()) tryAutoPaste();
     });
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && !checkSharedUrl()) tryAutoPaste();
+      if (document.hidden) {
+        closeVidsSaveModal();
+      } else if (!checkSharedUrl()) {
+        tryAutoPaste();
+      }
     });
 
     if ("serviceWorker" in navigator) {
