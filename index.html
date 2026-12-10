@@ -194,7 +194,7 @@
     .input-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -217,6 +217,22 @@
 
     .url-input::placeholder { color: var(--muted); }
 
+    .clear-input-btn {
+      display: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: none;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .clear-input-btn.show { display: grid; place-items: center; }
+
     .paste-btn {
       padding: 7px 11px;
       border-radius: 10px;
@@ -227,6 +243,7 @@
       font-weight: 700;
       letter-spacing: 0.4px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .yt-hint {
@@ -272,7 +289,7 @@
     }
 
     .dl-btn {
-      min-width: 152px;
+      min-width: 156px;
       padding: 9px 22px;
       border-radius: 999px;
       border: 1px solid transparent;
@@ -573,139 +590,6 @@
       stroke-width: 2;
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 100;
-      padding: 12px;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .bridge-sheet {
-      width: 100%;
-      max-width: 480px;
-      background: var(--surface);
-      border: 1px solid rgba(20, 216, 180, 0.3);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-      animation: slideUp 0.2s ease-out;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(24px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .bridge-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .bridge-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .yt-preview {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
-      margin-bottom: 14px;
-    }
-
-    .yt-thumb {
-      width: 92px;
-      height: 54px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: var(--surface-2);
-      flex-shrink: 0;
-    }
-
-    .yt-meta { flex: 1; min-width: 0; }
-
-    .yt-copied {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 8px;
-      border-radius: 999px;
-      margin-bottom: 5px;
-    }
-
-    .yt-url-text {
-      font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .bridge-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-bottom: 12px;
-    }
-
-    .bridge-btn {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-decoration: none;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .bridge-btn.primary {
-      background: var(--accent);
-      color: #05201c;
-      border-color: var(--accent);
-    }
-
-    .bridge-btn-left { text-align: left; }
-    .bridge-btn-title { font-size: 14px; font-weight: 800; display: block; }
-    .bridge-btn-sub { font-size: 11px; opacity: 0.8; }
-
-    .bridge-footer { display: flex; gap: 8px; }
-
-    .bridge-sub-btn {
-      flex: 1;
-      padding: 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
     .toast {
       position: fixed;
       left: 50%;
@@ -761,9 +645,10 @@
       <div class="card">
         <div class="input-wrap">
           <input id="urlInput" class="url-input" type="url" placeholder="Paste video link" autocomplete="off" />
+          <button id="clearInputBtn" class="clear-input-btn" type="button" title="Clear">✕</button>
           <button id="pasteBtn" class="paste-btn" type="button">PASTE</button>
         </div>
-        <div id="ytHint" class="yt-hint">⚡ Direct HD YouTube Engine ready</div>
+        <div id="ytHint" class="yt-hint">⚡ VidsSave Bridge ready — tap Download</div>
 
         <div class="quality-row">
           <button class="q-btn" data-q="1080" type="button">1080p</button>
@@ -801,7 +686,7 @@
           <button id="clearFailedBtn" class="text-btn" type="button">Clear</button>
         </div>
         <div id="homeTaskList" class="task-list">
-          <div class="empty-state">No downloads yet. Paste any link above.</div>
+          <div class="empty-state">No downloads yet. Paste a link and tap Download.</div>
         </div>
       </div>
     </section>
@@ -838,28 +723,25 @@
 
         <div class="setting-row">
           <div>
-            <div class="setting-label">YouTube Direct HD (No Termux)</div>
-            <div class="setting-desc">Downloads & merges 1080p/720p directly on phone via Cloudflare</div>
+            <div class="setting-label">YouTube VidsSave Bridge</div>
+            <div class="setting-desc">Copies link & opens VidsSave when you tap Download</div>
           </div>
-          <div id="directYtToggle" class="mode-pill on" role="button" tabindex="0">
+          <div id="bridgeToggle" class="mode-pill on" role="button" tabindex="0">
             <div class="switch-track"><div class="switch-thumb"></div></div>
-            <span id="directYtLabel" class="mode-label">ON</span>
+            <span id="bridgeToggleLabel" class="mode-label">ON</span>
           </div>
         </div>
 
         <div class="setting-row">
           <div>
-            <div class="setting-label">YouTube 1-Tap Bridge</div>
-            <div class="setting-desc">Use external downloader sheet instead of Direct HD</div>
+            <div class="setting-label">Auto-Paste Clipboard</div>
+            <div class="setting-desc">Automatically fills copied links (waits for Download tap)</div>
           </div>
-          <div id="bridgeToggle" class="mode-pill" role="button" tabindex="0">
+          <div id="autoPasteToggle" class="mode-pill on" role="button" tabindex="0">
             <div class="switch-track"><div class="switch-thumb"></div></div>
-            <span id="bridgeToggleLabel" class="mode-label">OFF</span>
+            <span id="autoPasteLabel" class="mode-label">ON</span>
           </div>
         </div>
-
-        <label class="field-label" for="cfRelayInput">Cloudflare YouTube Relay URL</label>
-        <input id="cfRelayInput" class="text-field" type="url" />
 
         <label class="field-label" for="cloudUrlInput">Cloud Backend URL (Render)</label>
         <input id="cloudUrlInput" class="text-field" type="url" />
@@ -894,63 +776,12 @@
     </div>
   </nav>
 
-  <div id="ytBridgeModal" class="modal-backdrop">
-    <div class="bridge-sheet">
-      <div class="bridge-head">
-        <div class="bridge-title">
-          <span>⚡ YouTube 1-Tap Bridge</span>
-        </div>
-        <button class="mini-btn" type="button" onclick="closeYtBridge()">✕</button>
-      </div>
-
-      <div class="yt-preview">
-        <img id="bridgeThumb" class="yt-thumb" alt="YouTube preview" />
-        <div class="yt-meta">
-          <span id="bridgeStatusBadge" class="yt-copied">Link Copied ✓</span>
-          <div id="bridgeQualityText" style="font-size:13px;font-weight:700;margin-bottom:2px;">Best Quality</div>
-          <div id="bridgeUrlText" class="yt-url-text"></div>
-        </div>
-      </div>
-
-      <div class="bridge-grid">
-        <button class="bridge-btn primary" type="button" onclick="launchBridge('cobalt')">
-          <div class="bridge-btn-left">
-            <span class="bridge-btn-title">1. Open Cobalt (Ad-Free • Fastest)</span>
-            <span class="bridge-btn-sub">Link already copied — just tap Paste & Download</span>
-          </div>
-          <span>↗</span>
-        </button>
-
-        <button class="bridge-btn" type="button" onclick="launchBridge('ssyoutube')">
-          <div class="bridge-btn-left">
-            <span class="bridge-btn-title">2. Auto-Fill Video Bridge (SSYouTube)</span>
-            <span class="bridge-btn-sub">Opens with your YouTube video pre-loaded</span>
-          </div>
-          <span>↗</span>
-        </button>
-
-        <button class="bridge-btn" type="button" onclick="launchBridge('ezmp3')">
-          <div class="bridge-btn-left">
-            <span class="bridge-btn-title">3. Clean MP3 Audio (EzMP3)</span>
-            <span class="bridge-btn-sub">Best for YouTube songs & audio downloads</span>
-          </div>
-          <span>↗</span>
-        </button>
-      </div>
-
-      <div class="bridge-footer">
-        <button class="bridge-sub-btn" type="button" onclick="copyBridgeLink()">Copy Link Again</button>
-        <button class="bridge-sub-btn" type="button" onclick="runDirectFromBridge()">Try Direct HD</button>
-      </div>
-    </div>
-  </div>
-
   <div id="toast" class="toast"></div>
 
   <script>
     const DEFAULT_CLOUD_URL = "https://turboload-backend.onrender.com";
     const DEFAULT_LOCAL_URL = "http://127.0.0.1:5000";
-    const DEFAULT_CF_RELAY_URL = "https://yt-relay-test.shamsushaz14.workers.dev";
+    const VIDSSAVE_URL = "https://vidssave.com/yt-downloader-3bx";
 
     const ICONS = {
       download: `<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -960,28 +791,18 @@
 
     const state = {
       cloudMode: localStorage.getItem("tl_cloud_mode") !== "false",
-      directYtEnabled: localStorage.getItem("tl_direct_yt") !== "false",
-      ytBridgeEnabled: localStorage.getItem("tl_yt_bridge") === "true",
-      cfRelayUrl: (localStorage.getItem("tl_cf_relay_url") || DEFAULT_CF_RELAY_URL).replace(/\/+$/, ""),
+      vidssaveBridge: localStorage.getItem("tl_vidssave_bridge") !== "false",
+      autoPaste: localStorage.getItem("tl_auto_paste") !== "false",
       cloudUrl: (localStorage.getItem("tl_cloud_url") || DEFAULT_CLOUD_URL).replace(/\/+$/, ""),
       localUrl: (localStorage.getItem("tl_local_url") || DEFAULT_LOCAL_URL).replace(/\/+$/, ""),
       theme: localStorage.getItem("tl_theme") || "dark",
       quality: "best",
-      backendDownloads: [],
-      localTasks: [],
-      backendStorageBytes: 0,
+      downloads: [],
+      storageBytes: 0,
       isStarting: false,
       lastAutoUrl: "",
-      lastAutoTime: 0,
-      pendingYtUrl: "",
-      pendingYtId: "",
       pollTimer: null
     };
-
-    const localControllers = new Map();
-    let ffmpegInstance = null;
-    let ffmpegLoadPromise = null;
-    let ffmpegQueue = Promise.resolve();
 
     const $ = (id) => document.getElementById(id);
 
@@ -1003,13 +824,6 @@
       }[m]));
     }
 
-    function safeFileName(name) {
-      return String(name || "YouTube_Video")
-        .replace(/[\\/*?:"<>|\r\n]+/g, "")
-        .trim()
-        .slice(0, 75) || "YouTube_Video";
-    }
-
     function formatBytes(bytes) {
       const b = Number(bytes) || 0;
       if (!b) return "0 B";
@@ -1023,22 +837,13 @@
       return m ? m[0].replace(/[),.;]+$/, "") : "";
     }
 
-    function extractYouTubeId(url) {
-      const m = String(url || "").match(/(?:youtube\.com\/(?:watch\?.*v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
-      return m ? m[1] : null;
-    }
-
     function isYouTubeUrl(url) {
       const u = String(url || "").toLowerCase();
       return u.includes("youtube.com") || u.includes("youtu.be");
     }
 
-    function allTasks() {
-      return [...state.localTasks, ...state.backendDownloads];
-    }
-
     function getActiveCount() {
-      return allTasks().filter((d) => ["QUEUED", "FETCHING", "DOWNLOADING", "MERGING"].includes(d.status)).length;
+      return state.downloads.filter((d) => ["QUEUED", "FETCHING", "DOWNLOADING"].includes(d.status)).length;
     }
 
     function applyTheme() {
@@ -1051,32 +856,23 @@
       const iconEl = $("downloadBtnIcon");
       const textEl = $("downloadBtnText");
       const hintEl = $("ytHint");
+      const clearEl = $("clearInputBtn");
       const url = $("urlInput").value.trim();
-      const isYt = isYouTubeUrl(url);
-      const showBridge = state.cloudMode && state.ytBridgeEnabled && isYt;
-      const showDirectYt = state.cloudMode && !state.ytBridgeEnabled && state.directYtEnabled && isYt;
+      const useVidsSave = state.cloudMode && state.vidssaveBridge && isYouTubeUrl(url);
 
-      if (showBridge) {
-        hintEl.textContent = "⚡ YouTube 1-Tap Bridge ready";
-        hintEl.classList.add("show");
-      } else if (showDirectYt) {
-        hintEl.textContent = "⚡ Direct HD YouTube Engine ready (No Termux)";
-        hintEl.classList.add("show");
-      } else {
-        hintEl.classList.remove("show");
-      }
+      clearEl.classList.toggle("show", url.length > 0);
+      hintEl.classList.toggle("show", useVidsSave);
 
-      const activeCount = getActiveCount();
-      const isBusy = state.isStarting || (activeCount > 0 && !url);
+      const isBusy = state.isStarting || (getActiveCount() > 0 && !url);
 
       if (isBusy) {
         btn.classList.add("downloading");
         iconEl.innerHTML = ICONS.spinner;
         textEl.textContent = "Downloading...";
-      } else if (showBridge) {
+      } else if (useVidsSave) {
         btn.classList.remove("downloading");
         iconEl.innerHTML = ICONS.bolt;
-        textEl.textContent = "YouTube Bridge";
+        textEl.textContent = "Download";
       } else {
         btn.classList.remove("downloading");
         iconEl.innerHTML = ICONS.download;
@@ -1088,13 +884,12 @@
       $("modePill").classList.toggle("on", state.cloudMode);
       $("modeLabel").textContent = state.cloudMode ? "ON" : "OFF";
 
-      $("directYtToggle").classList.toggle("on", state.directYtEnabled);
-      $("directYtLabel").textContent = state.directYtEnabled ? "ON" : "OFF";
+      $("bridgeToggle").classList.toggle("on", state.vidssaveBridge);
+      $("bridgeToggleLabel").textContent = state.vidssaveBridge ? "ON" : "OFF";
 
-      $("bridgeToggle").classList.toggle("on", state.ytBridgeEnabled);
-      $("bridgeToggleLabel").textContent = state.ytBridgeEnabled ? "ON" : "OFF";
+      $("autoPasteToggle").classList.toggle("on", state.autoPaste);
+      $("autoPasteLabel").textContent = state.autoPaste ? "ON" : "OFF";
 
-      $("cfRelayInput").value = state.cfRelayUrl;
       $("cloudUrlInput").value = state.cloudUrl;
       $("localUrlInput").value = state.localUrl;
       updateButtonUI();
@@ -1118,429 +913,43 @@
       }
     }
 
-    // ---- In-Browser FFmpeg Single-Threaded Engine (Zero COOP/COEP needed) ----
-    function loadScriptOnce(urls) {
-      if (window.FFmpegWASM && window.FFmpegWASM.FFmpeg) return Promise.resolve();
-      return new Promise(async (resolve, reject) => {
-        for (const src of urls) {
-          try {
-            await new Promise((res, rej) => {
-              const s = document.createElement("script");
-              s.src = src;
-              s.async = true;
-              s.onload = () => (window.FFmpegWASM && window.FFmpegWASM.FFmpeg) ? res() : rej(new Error("FFmpeg global missing"));
-              s.onerror = () => rej(new Error("Script load failed"));
-              document.head.appendChild(s);
-            });
-            return resolve();
-          } catch {}
-        }
-        reject(new Error("Could not load FFmpeg script"));
-      });
-    }
-
-    async function fetchToBlobUrl(urls, mime, onProgress) {
-      let lastErr = null;
-      for (const url of urls) {
-        try {
-          const res = await fetch(url);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const total = Number(res.headers.get("content-length")) || 0;
-          if (!res.body || !onProgress) {
-            const buf = await res.arrayBuffer();
-            return URL.createObjectURL(new Blob([buf], { type: mime }));
-          }
-          const reader = res.body.getReader();
-          const chunks = [];
-          let received = 0;
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            chunks.push(value);
-            received += value.byteLength;
-            onProgress(received, total);
-          }
-          return URL.createObjectURL(new Blob(chunks, { type: mime }));
-        } catch (e) {
-          lastErr = e;
-        }
-      }
-      throw lastErr || new Error("Asset download failed");
-    }
-
-    async function ensureFFmpeg(onStatus) {
-      if (ffmpegInstance) return ffmpegInstance;
-      if (ffmpegLoadPromise) return ffmpegLoadPromise;
-
-      ffmpegLoadPromise = (async () => {
-        if (onStatus) onStatus("Loading HD Merge Engine...");
-        await loadScriptOnce([
-          "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.js",
-          "https://unpkg.com/@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.js"
-        ]);
-
-        const classWorkerURL = await fetchToBlobUrl([
-          "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/umd/814.ffmpeg.js",
-          "https://unpkg.com/@ffmpeg/ffmpeg@0.12.15/dist/umd/814.ffmpeg.js"
-        ], "text/javascript");
-
-        const coreURL = await fetchToBlobUrl([
-          "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js",
-          "https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js"
-        ], "text/javascript");
-
-        const wasmURL = await fetchToBlobUrl([
-          "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm",
-          "https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm"
-        ], "application/wasm", (got, tot) => {
-          if (onStatus && tot > 0) {
-            onStatus(`Loading HD Merge Engine (${Math.round((got / tot) * 100)}%)...`);
-          }
-        });
-
-        const ff = new window.FFmpegWASM.FFmpeg();
-        await ff.load({ classWorkerURL, coreURL, wasmURL });
-        ffmpegInstance = ff;
-        return ff;
-      })();
-
-      try {
-        return await ffmpegLoadPromise;
-      } catch (e) {
-        ffmpegLoadPromise = null;
-        throw e;
-      }
-    }
-
-    async function fetchBytesWithProgress(url, signal, onChunk) {
-      const res = await fetch(url, { signal });
-      if (!res.ok) throw new Error(`Stream blocked (HTTP ${res.status})`);
-      const total = Number(res.headers.get("content-length")) || 0;
-      const contentType = res.headers.get("content-type") || "";
-      if (!res.body) {
-        const buf = new Uint8Array(await res.arrayBuffer());
-        if (onChunk) onChunk(buf.byteLength, total || buf.byteLength);
-        return { bytes: buf, contentType };
-      }
-      const reader = res.body.getReader();
-      const chunks = [];
-      let received = 0;
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        chunks.push(value);
-        received += value.byteLength;
-        if (onChunk) onChunk(received, total);
-      }
-      const out = new Uint8Array(received);
-      let offset = 0;
-      for (const c of chunks) {
-        out.set(c, offset);
-        offset += c.byteLength;
-      }
-      return { bytes: out, contentType };
-    }
-
-    function triggerBrowserSave(blobUrl, filename) {
-      const a = document.createElement("a");
-      a.href = blobUrl;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => a.remove(), 500);
-    }
-
-    function updateLocalTask(id, patch) {
-      const task = state.localTasks.find((t) => t.id === id);
-      if (!task) return;
-      Object.assign(task, patch);
-      renderAllViews();
-    }
-
-    async function startDirectYouTubeDownload(url, quality) {
-      const videoId = extractYouTubeId(url);
-      if (!videoId) {
-        showToast("Invalid YouTube URL");
-        return;
-      }
-
-      const taskId = "yt_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
-      const maxH = quality === "720" ? 720 : 1080;
-      const ctrl = new AbortController();
-      localControllers.set(taskId, ctrl);
-
-      const task = {
-        id: taskId,
-        isLocal: true,
-        url,
-        quality,
-        platform: "YouTube",
-        title: "Fetching HD stream info...",
-        status: "FETCHING",
-        progress: 4,
-        downloaded_bytes: 0,
-        total_bytes: 0,
-        note: "Connecting to Cloudflare Edge...",
-        error: "",
-        blobUrl: "",
-        filename: ""
-      };
-      state.localTasks.unshift(task);
-      $("urlInput").value = "";
-      renderAllViews();
-      showToast("Direct HD download started...");
-
-      try {
-        const infoRes = await fetch(`${state.cfRelayUrl}/?id=${videoId}&mode=info&maxh=${maxH}`, {
-          signal: ctrl.signal
-        });
-        const info = await infoRes.json();
-        if (!infoRes.ok || !info.ok) {
-          throw new Error(info.reason || info.status || "YouTube stream unavailable");
-        }
-
-        const cleanTitle = safeFileName(info.title || `YouTube_${videoId}`);
-        const estTotal = Number(info.est_bytes) || 0;
-        const heightTag = info.video_height ? `${info.video_height}p` : "HD";
-        updateLocalTask(taskId, {
-          title: cleanTitle,
-          status: "DOWNLOADING",
-          progress: 8,
-          total_bytes: estTotal,
-          note: quality === "audio" ? "Downloading audio stream..." : `Downloading ${heightTag} video...`
-        });
-
-        // AUDIO MODE (MP3 / M4A)
-        if (quality === "audio") {
-          const aRes = await fetchBytesWithProgress(
-            `${state.cfRelayUrl}/?id=${videoId}&mode=audio`,
-            ctrl.signal,
-            (got, tot) => {
-              const p = tot > 0 ? Math.min(8 + Math.round((got / tot) * 70), 78) : 45;
-              updateLocalTask(taskId, {
-                progress: p,
-                downloaded_bytes: got,
-                total_bytes: tot || estTotal,
-                note: `Downloading audio • ${formatBytes(got)}${tot ? " / " + formatBytes(tot) : ""}`
-              });
-            }
-          );
-
-          let finalBlob;
-          let finalName;
-          try {
-            updateLocalTask(taskId, { status: "MERGING", progress: 82, note: "Converting to MP3..." });
-            finalBlob = await (ffmpegQueue = ffmpegQueue.then(async () => {
-              const ff = await ensureFFmpeg((msg) => updateLocalTask(taskId, { note: msg }));
-              await ff.writeFile("a_in.bin", aRes.bytes);
-              const ret = await ff.exec(["-i", "a_in.bin", "-vn", "-c:a", "libmp3lame", "-q:a", "2", "out.mp3"]);
-              if (ret !== 0) throw new Error("MP3 convert error");
-              const data = await ff.readFile("out.mp3");
-              try { await ff.deleteFile("a_in.bin"); await ff.deleteFile("out.mp3"); } catch {}
-              return new Blob([data], { type: "audio/mpeg" });
-            }));
-            finalName = `${cleanTitle}.mp3`;
-          } catch {
-            // Instant lossless M4A fallback if MP3 conversion is interrupted
-            const ext = aRes.contentType.includes("webm") ? "webm" : "m4a";
-            finalBlob = new Blob([aRes.bytes], { type: aRes.contentType || "audio/mp4" });
-            finalName = `${cleanTitle}.${ext}`;
-          }
-
-          const blobUrl = URL.createObjectURL(finalBlob);
-          updateLocalTask(taskId, {
-            status: "COMPLETED",
-            progress: 100,
-            downloaded_bytes: finalBlob.size,
-            total_bytes: finalBlob.size,
-            filename: finalName,
-            blobUrl,
-            note: `Saved • ${formatBytes(finalBlob.size)}`
-          });
-          triggerBrowserSave(blobUrl, finalName);
-          showToast("Audio saved to phone!");
-          return;
-        }
-
-        // VIDEO MODE: Separate HD Video + Audio → In-Browser Merge
-        if (info.has_video && info.has_audio) {
-          const vRes = await fetchBytesWithProgress(
-            `${state.cfRelayUrl}/?id=${videoId}&mode=video&maxh=${maxH}`,
-            ctrl.signal,
-            (got, tot) => {
-              const p = tot > 0 ? Math.min(8 + Math.round((got / tot) * 52), 60) : 35;
-              updateLocalTask(taskId, {
-                progress: p,
-                downloaded_bytes: got,
-                total_bytes: Math.max(estTotal, tot),
-                note: `Video ${heightTag} • ${formatBytes(got)}${tot ? " / " + formatBytes(tot) : ""}`
-              });
-            }
-          );
-
-          const vSize = vRes.bytes.byteLength;
-          updateLocalTask(taskId, { progress: 62, note: "Downloading audio track..." });
-
-          const aRes = await fetchBytesWithProgress(
-            `${state.cfRelayUrl}/?id=${videoId}&mode=audio`,
-            ctrl.signal,
-            (got, tot) => {
-              const p = tot > 0 ? Math.min(62 + Math.round((got / tot) * 18), 80) : 70;
-              updateLocalTask(taskId, {
-                progress: p,
-                downloaded_bytes: vSize + got,
-                total_bytes: vSize + (tot || got),
-                note: `Audio track • ${formatBytes(got)}${tot ? " / " + formatBytes(tot) : ""}`
-              });
-            }
-          );
-
-          updateLocalTask(taskId, {
-            status: "MERGING",
-            progress: 84,
-            note: "Merging HD video + audio..."
-          });
-
-          const mergedBlob = await (ffmpegQueue = ffmpegQueue.then(async () => {
-            const ff = await ensureFFmpeg((msg) => updateLocalTask(taskId, { note: msg }));
-            if (ctrl.signal.aborted) throw new DOMException("Aborted", "AbortError");
-            updateLocalTask(taskId, { progress: 90, note: `Merging ${heightTag} MP4...` });
-            await ff.writeFile("v_in.mp4", vRes.bytes);
-            await ff.writeFile("a_in.bin", aRes.bytes);
-            const args = info.audio_is_mp4
-              ? ["-i", "v_in.mp4", "-i", "a_in.bin", "-c", "copy", "-movflags", "+faststart", "out.mp4"]
-              : ["-i", "v_in.mp4", "-i", "a_in.bin", "-c:v", "copy", "-c:a", "aac", "-movflags", "+faststart", "out.mp4"];
-            const ret = await ff.exec(args);
-            if (ret !== 0) throw new Error("MP4 merge failed");
-            const outData = await ff.readFile("out.mp4");
-            try {
-              await ff.deleteFile("v_in.mp4");
-              await ff.deleteFile("a_in.bin");
-              await ff.deleteFile("out.mp4");
-            } catch {}
-            return new Blob([outData], { type: "video/mp4" });
-          }));
-
-          const finalName = `${cleanTitle} [${heightTag}].mp4`;
-          const blobUrl = URL.createObjectURL(mergedBlob);
-          updateLocalTask(taskId, {
-            status: "COMPLETED",
-            progress: 100,
-            downloaded_bytes: mergedBlob.size,
-            total_bytes: mergedBlob.size,
-            filename: finalName,
-            blobUrl,
-            note: `${heightTag} MP4 • ${formatBytes(mergedBlob.size)}`
-          });
-          triggerBrowserSave(blobUrl, finalName);
-          showToast(`${heightTag} MP4 saved to phone!`);
-          return;
-        }
-
-        // FALLBACK: Muxed single stream (no merge needed)
-        if (info.has_muxed) {
-          const mRes = await fetchBytesWithProgress(
-            `${state.cfRelayUrl}/?id=${videoId}&mode=muxed`,
-            ctrl.signal,
-            (got, tot) => {
-              const p = tot > 0 ? Math.min(10 + Math.round((got / tot) * 85), 95) : 50;
-              updateLocalTask(taskId, {
-                progress: p,
-                downloaded_bytes: got,
-                total_bytes: tot || estTotal,
-                note: `Downloading MP4 • ${formatBytes(got)}`
-              });
-            }
-          );
-          const blob = new Blob([mRes.bytes], { type: "video/mp4" });
-          const finalName = `${cleanTitle}.mp4`;
-          const blobUrl = URL.createObjectURL(blob);
-          updateLocalTask(taskId, {
-            status: "COMPLETED",
-            progress: 100,
-            downloaded_bytes: blob.size,
-            total_bytes: blob.size,
-            filename: finalName,
-            blobUrl,
-            note: `MP4 • ${formatBytes(blob.size)}`
-          });
-          triggerBrowserSave(blobUrl, finalName);
-          showToast("Video saved to phone!");
-          return;
-        }
-
-        throw new Error("No downloadable stream found");
-      } catch (err) {
-        const msg = err && err.name === "AbortError" ? "Cancelled by user" : (err?.message || "Direct HD failed");
-        updateLocalTask(taskId, {
-          status: "FAILED",
-          error: msg,
-          note: msg
-        });
-        showToast(msg);
-      } finally {
-        localControllers.delete(taskId);
-        renderAllViews();
-      }
-    }
-
-    // ---- 1-Tap Bridge Modal ----
-    async function openYtBridge(url) {
-      const vid = extractYouTubeId(url);
-      state.pendingYtUrl = url;
-      state.pendingYtId = vid || "";
-
-      const copied = await copyText(url);
-      $("bridgeStatusBadge").textContent = copied ? "Link Copied ✓" : "Ready — Tap Copy";
-      $("bridgeThumb").src = vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : "";
-      $("bridgeThumb").style.display = vid ? "block" : "none";
-
-      const qMap = { "1080": "1080p HD Video", "720": "720p HD Video", "best": "Best Quality Video", "audio": "MP3 Audio" };
-      $("bridgeQualityText").textContent = qMap[state.quality] || "Best Quality";
-      $("bridgeUrlText").textContent = url;
-      $("ytBridgeModal").classList.add("open");
-    }
-
-    function openYtBridgeById(taskId) {
-      const t = allTasks().find((x) => String(x.id) === String(taskId));
-      if (t && t.url) openYtBridge(t.url);
-    }
-
-    function closeYtBridge() {
-      $("ytBridgeModal").classList.remove("open");
-    }
-
-    async function copyBridgeLink() {
-      if (!state.pendingYtUrl) return;
-      const ok = await copyText(state.pendingYtUrl);
-      showToast(ok ? "YouTube link copied!" : "Copy failed — copy manually");
-    }
-
-    async function launchBridge(target) {
-      const url = state.pendingYtUrl;
-      const vid = state.pendingYtId;
-      if (!url) return;
+    async function openVidsSave(url) {
       await copyText(url);
-
-      let dest = "https://cobalt.tools/";
-      if (target === "ssyoutube") {
-        dest = vid ? `https://www.ssyoutube.com/watch?v=${vid}` : "https://www.ssyoutube.com/";
-      } else if (target === "ezmp3") {
-        dest = "https://ezmp3.cc/";
-      }
-
-      showToast("Link copied — opening downloader...");
-      window.open(dest, "_blank", "noopener,noreferrer");
-      closeYtBridge();
+      showToast("Link copied — opening VidsSave...");
+      const win = window.open(VIDSSAVE_URL, "_blank", "noopener,noreferrer");
+      if (!win) window.location.href = VIDSSAVE_URL;
     }
 
-    async function runDirectFromBridge() {
-      const url = state.pendingYtUrl;
-      closeYtBridge();
-      if (url) await startDirectYouTubeDownload(url, state.quality);
+    function openVidsSaveById(taskId) {
+      const found = state.downloads.find((d) => String(d.id) === String(taskId));
+      if (found && found.url) openVidsSave(found.url);
     }
 
-    // ---- Backend (Render / Local Termux) Communication ----
+    // ---- Auto-Paste Only (NEVER auto-starts download) ----
+    function fillInputOnly(rawText, toastMsg = "") {
+      const url = extractFirstUrl(rawText);
+      if (!url) return false;
+      $("urlInput").value = url;
+      state.lastAutoUrl = url;
+      updateButtonUI();
+      if (toastMsg) showToast(toastMsg);
+      return true;
+    }
+
+    async function tryAutoPaste() {
+      if (!state.autoPaste) return;
+      if (!navigator.clipboard || !navigator.clipboard.readText) return;
+      try {
+        const txt = await navigator.clipboard.readText();
+        const url = extractFirstUrl(txt);
+        if (!url) return;
+        const current = $("urlInput").value.trim();
+        if (url === current || url === state.lastAutoUrl) return;
+        fillInputOnly(url, "Link auto-pasted — tap Download");
+      } catch {}
+    }
+
+    // ---- Backend Communication ----
     function setBanner(show, text = "", isErr = false) {
       const b = $("serverBanner");
       b.classList.toggle("show", show);
@@ -1549,7 +958,7 @@
     }
 
     async function pingServer(verbose = false) {
-      if (verbose) setBanner(true, state.cloudMode ? "Waking up Render cloud server (up to 50s)..." : "Connecting to local server...", false);
+      if (verbose) setBanner(true, state.cloudMode ? "Waking up Render cloud server..." : "Connecting to local server...", false);
       try {
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), 20000);
@@ -1562,7 +971,7 @@
           return true;
         }
       } catch {}
-      setBanner(true, state.cloudMode ? "Cloud server sleeping (YouTube Direct HD still works)" : "Local Termux server offline", true);
+      setBanner(true, state.cloudMode ? "Cloud server sleeping (VidsSave YouTube still works)" : "Local Termux server offline", true);
       return false;
     }
 
@@ -1605,34 +1014,7 @@
       }
     }
 
-    async function routeDownload(url, quality) {
-      if (state.cloudMode && isYouTubeUrl(url)) {
-        if (state.ytBridgeEnabled) {
-          await openYtBridge(url);
-          return;
-        }
-        if (state.directYtEnabled && state.cfRelayUrl) {
-          await startDirectYouTubeDownload(url, quality);
-          return;
-        }
-      }
-      await sendToBackendDownload(url, quality);
-    }
-
-    async function autoTriggerUrl(rawText) {
-      const url = extractFirstUrl(rawText);
-      if (!url) return;
-
-      const now = Date.now();
-      if (url === state.lastAutoUrl && now - state.lastAutoTime < 2500) return;
-      state.lastAutoUrl = url;
-      state.lastAutoTime = now;
-
-      $("urlInput").value = url;
-      updateButtonUI();
-      await routeDownload(url, state.quality);
-    }
-
+    // ---- Download starts ONLY when user taps Download ----
     async function handleDownloadClick() {
       if (state.isStarting) return;
       const url = extractFirstUrl($("urlInput").value.trim());
@@ -1640,7 +1022,15 @@
         showToast(getActiveCount() > 0 ? "Download already in progress" : "Paste a valid video URL first");
         return;
       }
-      await routeDownload(url, state.quality);
+
+      if (state.cloudMode && state.vidssaveBridge && isYouTubeUrl(url)) {
+        $("urlInput").value = "";
+        updateButtonUI();
+        await openVidsSave(url);
+        return;
+      }
+
+      await sendToBackendDownload(url, state.quality);
     }
 
     async function refreshDashboard() {
@@ -1649,24 +1039,24 @@
         if (!res.ok) return;
         const data = await res.json();
         setBanner(false);
-        state.backendDownloads = data.downloads || [];
-        state.backendStorageBytes = Number(data.storage?.app_used) || 0;
+        state.downloads = data.downloads || [];
+        state.storageBytes = Number(data.storage?.app_used) || 0;
         renderAllViews();
       } catch {}
     }
 
     function renderAllViews() {
-      const combined = allTasks();
-      const active = combined.filter((d) => ["QUEUED", "FETCHING", "DOWNLOADING", "MERGING"].includes(d.status)).length;
-      const completed = combined.filter((d) => d.status === "COMPLETED").length;
-      const failed = combined.filter((d) => d.status === "FAILED").length;
+      const list = state.downloads;
+      const active = list.filter((d) => ["QUEUED", "FETCHING", "DOWNLOADING"].includes(d.status)).length;
+      const completed = list.filter((d) => d.status === "COMPLETED").length;
+      const failed = list.filter((d) => d.status === "FAILED").length;
 
       $("statActive").textContent = active;
       $("statCompleted").textContent = completed;
       $("statFailed").textContent = failed;
 
-      renderTasks(combined);
-      renderLibrary(combined);
+      renderTasks(list);
+      renderLibrary(list);
       updateButtonUI();
     }
 
@@ -1676,40 +1066,37 @@
       const isFailed = status === "FAILED";
       const isDone = status === "COMPLETED";
       const isYt = (d.platform || "").toLowerCase() === "youtube" || isYouTubeUrl(d.url);
-      const safeId = escapeHtml(String(d.id));
 
       let badgeText = `${pct}%`;
       if (isFailed) badgeText = "!";
       else if (isDone) badgeText = "✓";
       else if (status === "FETCHING" || status === "QUEUED") badgeText = "…";
 
-      let subText = d.note || `${d.platform || "Web"} • ${status}`;
-      if (!d.isLocal) {
-        if (isFailed) subText = d.error || "Download failed";
-        else if (isDone) subText = `${d.platform || "Web"} • ${formatBytes(d.total_bytes)}`;
-        else if (status === "DOWNLOADING") {
-          subText = `${pct}% • ${formatBytes(d.downloaded_bytes)} / ${formatBytes(d.total_bytes)}`;
-        }
+      let subText = `${d.platform || "Web"} • ${status}`;
+      if (isFailed) subText = d.error || "Download failed";
+      else if (isDone) subText = `${d.platform || "Web"} • ${formatBytes(d.total_bytes)}`;
+      else if (status === "DOWNLOADING") {
+        subText = `${pct}% • ${formatBytes(d.downloaded_bytes)} / ${formatBytes(d.total_bytes)}`;
       }
 
       let actions = "";
       if (isDone) {
-        const href = d.isLocal ? d.blobUrl : `${apiBase()}/api/file/${d.id}`;
+        const href = `${apiBase()}/api/file/${d.id}`;
         const dlName = d.filename ? `download="${escapeHtml(d.filename)}"` : "download";
         actions += `<a class="mini-btn accent" href="${href}" ${dlName} title="Save to Phone">
           <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>`;
       } else if (isFailed) {
         if (isYt) {
-          actions += `<button class="mini-btn accent" type="button" title="Open 1-Tap Bridge" onclick="openYtBridgeById('${safeId}')">⚡</button>`;
+          actions += `<button class="mini-btn accent" type="button" title="Open in VidsSave" onclick="openVidsSaveById(${d.id})">⚡</button>`;
         }
-        actions += `<button class="mini-btn accent" type="button" title="Retry" onclick="retryAnyTask('${safeId}')">↻</button>`;
+        actions += `<button class="mini-btn accent" type="button" title="Retry" onclick="taskAction('retry', ${d.id})">↻</button>`;
       } else if (status === "PAUSED") {
-        actions += `<button class="mini-btn accent" type="button" title="Resume" onclick="taskAction('resume', '${safeId}')">▶</button>`;
+        actions += `<button class="mini-btn accent" type="button" title="Resume" onclick="taskAction('resume', ${d.id})">▶</button>`;
       } else {
-        actions += `<button class="mini-btn" type="button" title="Cancel" onclick="cancelAnyTask('${safeId}')">■</button>`;
+        actions += `<button class="mini-btn" type="button" title="Cancel" onclick="taskAction('cancel', ${d.id})">■</button>`;
       }
-      actions += `<button class="mini-btn" type="button" title="Delete" onclick="deleteAnyTask('${safeId}')">✕</button>`;
+      actions += `<button class="mini-btn" type="button" title="Delete" onclick="deleteTask(${d.id})">✕</button>`;
 
       return `
         <div class="task-item">
@@ -1728,24 +1115,21 @@
       `;
     }
 
-    function renderTasks(combined) {
+    function renderTasks(list) {
       const homeEl = $("homeTaskList");
       const allEl = $("allTaskList");
-      if (!combined.length) {
-        homeEl.innerHTML = `<div class="empty-state">No downloads yet. Paste any link above.</div>`;
+      if (!list.length) {
+        homeEl.innerHTML = `<div class="empty-state">No downloads yet. Paste a link and tap Download.</div>`;
         allEl.innerHTML = `<div class="empty-state">No download history yet.</div>`;
         return;
       }
-      homeEl.innerHTML = combined.slice(0, 6).map(taskCardHTML).join("");
-      allEl.innerHTML = combined.map(taskCardHTML).join("");
+      homeEl.innerHTML = list.slice(0, 6).map(taskCardHTML).join("");
+      allEl.innerHTML = list.map(taskCardHTML).join("");
     }
 
-    function renderLibrary(combined) {
-      const completed = combined.filter((d) => d.status === "COMPLETED");
-      const localBytes = state.localTasks
-        .filter((d) => d.status === "COMPLETED")
-        .reduce((sum, d) => sum + (Number(d.total_bytes) || 0), 0);
-      $("storageLabel").textContent = `${completed.length} files • ${formatBytes(state.backendStorageBytes + localBytes)}`;
+    function renderLibrary(list) {
+      const completed = list.filter((d) => d.status === "COMPLETED");
+      $("storageLabel").textContent = `${completed.length} files • ${formatBytes(state.storageBytes)}`;
       const libEl = $("libraryList");
       if (!completed.length) {
         libEl.innerHTML = `<div class="empty-state">Completed files will appear here for saving to your phone.</div>`;
@@ -1754,40 +1138,7 @@
       libEl.innerHTML = completed.map(taskCardHTML).join("");
     }
 
-    async function cancelAnyTask(id) {
-      if (String(id).startsWith("yt_")) {
-        const ctrl = localControllers.get(id);
-        if (ctrl) ctrl.abort();
-        updateLocalTask(id, { status: "FAILED", error: "Cancelled", note: "Cancelled" });
-        return;
-      }
-      await taskAction("cancel", id);
-    }
-
-    async function retryAnyTask(id) {
-      if (String(id).startsWith("yt_")) {
-        const old = state.localTasks.find((t) => t.id === id);
-        if (old) {
-          state.localTasks = state.localTasks.filter((t) => t.id !== id);
-          await startDirectYouTubeDownload(old.url, old.quality || state.quality);
-        }
-        return;
-      }
-      await taskAction("retry", id);
-    }
-
-    async function deleteAnyTask(id) {
-      if (String(id).startsWith("yt_")) {
-        const ctrl = localControllers.get(id);
-        if (ctrl) ctrl.abort();
-        const found = state.localTasks.find((t) => t.id === id);
-        if (found && found.blobUrl) {
-          try { URL.revokeObjectURL(found.blobUrl); } catch {}
-        }
-        state.localTasks = state.localTasks.filter((t) => t.id !== id);
-        renderAllViews();
-        return;
-      }
+    async function deleteTask(id) {
       try {
         await fetch(`${apiBase()}/api/delete/${id}?file=true`, { method: "DELETE" });
         refreshDashboard();
@@ -1806,8 +1157,6 @@
     }
 
     async function clearFailed() {
-      state.localTasks = state.localTasks.filter((t) => t.status !== "FAILED");
-      renderAllViews();
       try {
         await fetch(apiBase() + "/api/clear-failed", { method: "POST" });
         refreshDashboard();
@@ -1816,13 +1165,8 @@
     }
 
     function saveSettings() {
-      const cfUrl = $("cfRelayInput").value.trim().replace(/\/+$/, "");
       const cUrl = $("cloudUrlInput").value.trim().replace(/\/+$/, "");
       const lUrl = $("localUrlInput").value.trim().replace(/\/+$/, "");
-      if (cfUrl) {
-        state.cfRelayUrl = cfUrl;
-        localStorage.setItem("tl_cf_relay_url", cfUrl);
-      }
       if (cUrl) {
         state.cloudUrl = cUrl;
         localStorage.setItem("tl_cloud_url", cUrl);
@@ -1866,20 +1210,19 @@
       return "";
     }
 
-    async function checkSharedUrl() {
+    function checkSharedUrl() {
       const sharedUrl = extractSharedUrlFromLocation();
-      if (!sharedUrl) return;
+      if (!sharedUrl) return false;
       try { window.history.replaceState({}, document.title, "./"); } catch {}
-      await autoTriggerUrl(sharedUrl);
+      return fillInputOnly(sharedUrl, "Link pasted — tap Download");
     }
 
+    // ---- Event Listeners ----
     $("pasteBtn").addEventListener("click", async () => {
       try {
         const txt = await navigator.clipboard.readText();
-        const found = extractFirstUrl(txt);
-        if (found) {
-          await autoTriggerUrl(found);
-        } else if (txt && txt.trim()) {
+        if (fillInputOnly(txt, "Link pasted — tap Download")) return;
+        if (txt && txt.trim()) {
           $("urlInput").value = txt.trim();
           updateButtonUI();
           showToast("No valid link found in clipboard");
@@ -1891,13 +1234,23 @@
       }
     });
 
+    $("clearInputBtn").addEventListener("click", () => {
+      $("urlInput").value = "";
+      updateButtonUI();
+      $("urlInput").focus();
+    });
+
     $("urlInput").addEventListener("paste", (e) => {
       const pasted = (e.clipboardData || window.clipboardData)?.getData("text") || "";
       const found = extractFirstUrl(pasted);
       if (found) {
         e.preventDefault();
-        autoTriggerUrl(found);
+        fillInputOnly(found, "Link pasted — tap Download");
       }
+    });
+
+    $("urlInput").addEventListener("focus", () => {
+      if (!$("urlInput").value.trim()) tryAutoPaste();
     });
 
     $("urlInput").addEventListener("input", updateButtonUI);
@@ -1919,22 +1272,18 @@
       pingServer(true);
     });
 
-    $("directYtToggle").addEventListener("click", () => {
-      state.directYtEnabled = !state.directYtEnabled;
-      localStorage.setItem("tl_direct_yt", String(state.directYtEnabled));
-      if (state.directYtEnabled) {
-        state.ytBridgeEnabled = false;
-        localStorage.setItem("tl_yt_bridge", "false");
-      }
+    $("bridgeToggle").addEventListener("click", () => {
+      state.vidssaveBridge = !state.vidssaveBridge;
+      localStorage.setItem("tl_vidssave_bridge", String(state.vidssaveBridge));
       applyModeUI();
-      showToast(state.directYtEnabled ? "Direct HD YouTube ON" : "Direct HD YouTube OFF");
+      showToast(state.vidssaveBridge ? "VidsSave Bridge ON" : "VidsSave Bridge OFF");
     });
 
-    $("bridgeToggle").addEventListener("click", () => {
-      state.ytBridgeEnabled = !state.ytBridgeEnabled;
-      localStorage.setItem("tl_yt_bridge", String(state.ytBridgeEnabled));
+    $("autoPasteToggle").addEventListener("click", () => {
+      state.autoPaste = !state.autoPaste;
+      localStorage.setItem("tl_auto_paste", String(state.autoPaste));
       applyModeUI();
-      showToast(state.ytBridgeEnabled ? "YouTube 1-Tap Bridge ON" : "YouTube 1-Tap Bridge OFF");
+      showToast(state.autoPaste ? "Auto-Paste ON" : "Auto-Paste OFF");
     });
 
     $("themeBtn").addEventListener("click", () => {
@@ -1951,13 +1300,16 @@
       });
     });
 
-    $("ytBridgeModal").addEventListener("click", (e) => {
-      if (e.target === $("ytBridgeModal")) closeYtBridge();
+    window.addEventListener("focus", tryAutoPaste);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) tryAutoPaste();
     });
 
     applyTheme();
     applyModeUI();
-    checkSharedUrl();
+    if (!checkSharedUrl()) {
+      tryAutoPaste();
+    }
     pingServer(false);
     state.pollTimer = setInterval(() => {
       if (!document.hidden) refreshDashboard();
