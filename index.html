@@ -765,7 +765,7 @@
       100% { transform: translateX(290%); }
     }
 
-    /* Completed Square Video Preview Card */
+    /* Completed Square Actual Thumbnail Preview Card */
     .done-row {
       display: flex;
       align-items: center;
@@ -778,8 +778,8 @@
 
     .sq-preview {
       position: relative;
-      width: 70px;
-      height: 70px;
+      width: 72px;
+      height: 72px;
       aspect-ratio: 1 / 1;
       border-radius: 12px;
       overflow: hidden;
@@ -809,13 +809,13 @@
     .sq-play-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.24);
       display: grid;
       place-items: center;
       transition: background 0.2s;
     }
 
-    .sq-preview:active .sq-play-overlay { background: rgba(0, 0, 0, 0.5); }
+    .sq-preview:active .sq-play-overlay { background: rgba(0, 0, 0, 0.48); }
 
     .sq-play-btn {
       width: 32px;
@@ -825,12 +825,13 @@
       color: #ffffff;
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
     }
 
     .sq-play-btn svg {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       fill: currentColor;
       margin-left: 2px;
     }
@@ -843,7 +844,7 @@
       font-weight: 800;
       padding: 2px 5px;
       border-radius: 6px;
-      background: rgba(20, 20, 20, 0.82);
+      background: rgba(15, 15, 15, 0.82);
       color: #ffffff;
       letter-spacing: 0.3px;
     }
@@ -873,7 +874,7 @@
     }
 
     .sq-card .sq-play-btn { width: 44px; height: 44px; }
-    .sq-card .sq-play-btn svg { width: 19px; height: 19px; }
+    .sq-card .sq-play-btn svg { width: 18px; height: 18px; }
 
     .sq-card-body {
       padding: 9px 10px;
@@ -1385,7 +1386,7 @@
       <div class="card">
         <div class="sec-head">
           <div class="sec-title">All Downloads</div>
-          <button class="text-btn" type="button" onclick="refreshDashboard()">Refresh</button>
+          <button class="text-btn" type="button" onclick="refreshDashboard(true)">Refresh</button>
         </div>
         <div id="allTaskList" class="task-list">
           <div class="empty-state">No download history yet.</div>
@@ -1468,7 +1469,7 @@
         <span>Library</span>
       </button>
       <button class="nav-item" data-view="settings" type="button">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Settings</span>
       </button>
     </div>
@@ -1545,6 +1546,47 @@
       }
     }
 
+    function loadThumbCache() {
+      try {
+        const obj = JSON.parse(localStorage.getItem("tl_thumbs_v1") || "{}");
+        return obj && typeof obj === "object" ? obj : {};
+      } catch {
+        return {};
+      }
+    }
+
+    const thumbCache = loadThumbCache();
+    const blobCache = new Map();
+    const pendingThumbExtracts = new Set();
+
+    function persistThumbCache() {
+      try {
+        const keys = Object.keys(thumbCache);
+        if (keys.length > 28) {
+          for (const oldKey of keys.slice(0, keys.length - 28)) {
+            delete thumbCache[oldKey];
+          }
+        }
+        localStorage.setItem("tl_thumbs_v1", JSON.stringify(thumbCache));
+      } catch {
+        // Quota exceeded: keep only latest 10 thumbnails
+        try {
+          const keys = Object.keys(thumbCache);
+          for (const oldKey of keys.slice(0, Math.max(0, keys.length - 10))) {
+            delete thumbCache[oldKey];
+          }
+          localStorage.setItem("tl_thumbs_v1", JSON.stringify(thumbCache));
+        } catch {}
+      }
+    }
+
+    function saveThumbData(idKey, dataUrl) {
+      if (!dataUrl || dataUrl.length < 400) return;
+      if (thumbCache[idKey] === dataUrl) return;
+      thumbCache[idKey] = dataUrl;
+      persistThumbCache();
+    }
+
     const state = {
       autoSave: localStorage.getItem("tl_auto_save") !== "false",
       ytSaveBridge: localStorage.getItem("tl_ytsave_bridge") !== "false",
@@ -1562,6 +1604,7 @@
       ytCancelled: false,
       ytProgressTimer: null,
       playerTaskId: null,
+      lastRenderSig: "",
       maxProgressMap: {},
       savingTasks: {},
       savedIds: loadSavedIds(),
@@ -1570,8 +1613,6 @@
 
     if (!QUALITY_LABELS[state.quality]) state.quality = "best";
 
-    const blobCache = new Map();
-    const frameDataCache = new Map();
     const $ = (id) => document.getElementById(id);
 
     function persistSavedIds() {
@@ -1909,7 +1950,69 @@
       if (found && found.url) openYtSave(found.url);
     }
 
-    // ---- Fetch & Cache Blob (Used by both Auto-Save to Gallery & Share to Social Media) ----
+    // ---- Extract Actual Video Frame from Blob -> Persisted Thumbnail ----
+    function extractThumbFromBlob(idKey, blob, isAudio) {
+      if (isAudio || thumbCache[idKey] || pendingThumbExtracts.has(idKey)) return;
+      pendingThumbExtracts.add(idKey);
+
+      const objUrl = URL.createObjectURL(blob);
+      const vid = document.createElement("video");
+      vid.src = objUrl;
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.preload = "auto";
+      vid.style.cssText = "position:fixed;left:-9999px;top:0;width:160px;height:160px;opacity:0.01;pointer-events:none;";
+      document.body.appendChild(vid);
+
+      const cleanup = () => {
+        pendingThumbExtracts.delete(idKey);
+        try { vid.pause(); } catch {}
+        vid.removeAttribute("src");
+        vid.remove();
+        URL.revokeObjectURL(objUrl);
+      };
+
+      const timer = setTimeout(cleanup, 7000);
+
+      vid.addEventListener("loadeddata", () => {
+        try {
+          vid.currentTime = Math.min(0.8, Math.max(0.15, (vid.duration || 1) * 0.15));
+        } catch {}
+      }, { once: true });
+
+      const grabFrame = () => {
+        if (!vid.videoWidth || !vid.videoHeight) return false;
+        try {
+          const canvas = document.createElement("canvas");
+          const w = Math.min(vid.videoWidth, 220);
+          const h = Math.round((w / vid.videoWidth) * vid.videoHeight);
+          canvas.width = w;
+          canvas.height = Math.max(h, 1);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.74);
+          if (dataUrl && dataUrl.length > 500) {
+            saveThumbData(idKey, dataUrl);
+            renderAllViews(true);
+            return true;
+          }
+        } catch {}
+        return false;
+      };
+
+      vid.addEventListener("seeked", () => {
+        clearTimeout(timer);
+        grabFrame();
+        cleanup();
+      }, { once: true });
+
+      vid.addEventListener("error", () => {
+        clearTimeout(timer);
+        cleanup();
+      }, { once: true });
+    }
+
+    // ---- Fetch & Cache Blob (Used by Auto-Save, Share & Actual Thumbnail Extraction) ----
     async function fetchMediaBlob(d, onProgress) {
       const idKey = String(d.id);
       if (blobCache.has(idKey)) {
@@ -1955,6 +2058,9 @@
         if (blobCache.size > 6) blobCache.clear();
         blobCache.set(idKey, entry);
       }
+      if (!isAudio && !thumbCache[idKey]) {
+        extractThumbFromBlob(idKey, blob, false);
+      }
       return entry;
     }
 
@@ -1974,7 +2080,7 @@
         title: d.title || filename
       };
       renderTopLiveBar();
-      renderAllViews();
+      renderAllViews(true);
 
       try {
         const { blob, filename: finalName } = await fetchMediaBlob(d, (pct, got, total) => {
@@ -2012,7 +2118,7 @@
         setTimeout(() => {
           delete state.savingTasks[idKey];
           renderTopLiveBar();
-          renderAllViews();
+          renderAllViews(true);
         }, 450);
       }
     }
@@ -2048,7 +2154,6 @@
         if (err && err.name === "AbortError") return;
       }
 
-      // Fallback if direct file share is unsupported
       const shareTargetUrl = d.url || `${apiBase()}/api/file/${d.id}`;
       try {
         if (navigator.share) {
@@ -2085,82 +2190,86 @@
       persistSavedIds();
     }
 
-    // ---- Reliable Video Frame Extraction for Video Preview ----
-    function captureVideoPreviewFrame(taskId, containerEl) {
+    // ---- Actual Thumbnail Loader & Fallback Pipeline ----
+    function handleThumbLoad(imgEl, taskId) {
       const idKey = String(taskId);
-      if (frameDataCache.has(idKey)) {
-        const cached = frameDataCache.get(idKey);
-        if (cached) {
-          const img = document.createElement("img");
-          img.src = cached;
-          img.alt = "Video Preview";
-          containerEl.insertBefore(img, containerEl.firstChild);
-          return;
+      if (thumbCache[idKey]) return;
+      try {
+        if (imgEl.naturalWidth > 20 && imgEl.naturalHeight > 20) {
+          const canvas = document.createElement("canvas");
+          const w = Math.min(imgEl.naturalWidth, 220);
+          const h = Math.round((w / imgEl.naturalWidth) * imgEl.naturalHeight);
+          canvas.width = w;
+          canvas.height = Math.max(h, 1);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(imgEl, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.74);
+          saveThumbData(idKey, dataUrl);
         }
-      }
+      } catch {}
+    }
+
+    function attachLiveVideoThumb(taskId, containerEl) {
+      const idKey = String(taskId);
+      const cachedBlob = blobCache.get(idKey);
+      const videoSrc = cachedBlob
+        ? URL.createObjectURL(cachedBlob.blob)
+        : `${apiBase()}/api/stream/${taskId}#t=0.5`;
 
       const vid = document.createElement("video");
-      vid.crossOrigin = "anonymous";
-      vid.src = `${apiBase()}/api/stream/${taskId}`;
+      vid.src = videoSrc;
       vid.muted = true;
       vid.playsInline = true;
-      vid.preload = "metadata";
+      vid.preload = "auto";
+      vid.style.cssText = "width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;";
 
-      let done = false;
-      const finishWithVideoElement = () => {
-        if (done) return;
-        done = true;
-        vid.currentTime = 0.2;
-        containerEl.insertBefore(vid, containerEl.firstChild);
-      };
-
-      vid.addEventListener("loadedmetadata", () => {
+      vid.addEventListener("loadeddata", () => {
         try {
-          vid.currentTime = Math.min(0.6, Math.max(0.1, (vid.duration || 1) * 0.15));
-        } catch {
-          finishWithVideoElement();
-        }
-      }, { once: true });
-
-      vid.addEventListener("seeked", () => {
-        if (done) return;
-        try {
-          const w = vid.videoWidth || 240;
-          const h = vid.videoHeight || 240;
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.min(w, 360);
-          canvas.height = Math.round((canvas.width / w) * h);
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
-          if (dataUrl && dataUrl.length > 1000) {
-            done = true;
-            frameDataCache.set(idKey, dataUrl);
-            const img = document.createElement("img");
-            img.src = dataUrl;
-            img.alt = "Video Preview";
-            containerEl.insertBefore(img, containerEl.firstChild);
-            vid.src = "";
-            return;
+          if (vid.currentTime < 0.1 && vid.duration > 0.4) {
+            vid.currentTime = Math.min(0.6, vid.duration * 0.15);
           }
         } catch {}
-        finishWithVideoElement();
+        try {
+          if (vid.videoWidth > 20 && vid.videoHeight > 20) {
+            const canvas = document.createElement("canvas");
+            const w = Math.min(vid.videoWidth, 220);
+            const h = Math.round((w / vid.videoWidth) * vid.videoHeight);
+            canvas.width = w;
+            canvas.height = Math.max(h, 1);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.74);
+            saveThumbData(idKey, dataUrl);
+          }
+        } catch {}
       }, { once: true });
 
       vid.addEventListener("error", () => {
-        if (done) return;
-        done = true;
+        vid.remove();
         const fb = document.createElement("div");
         fb.className = "sq-fallback-icon";
         fb.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>`;
         containerEl.insertBefore(fb, containerEl.firstChild);
       }, { once: true });
+
+      containerEl.insertBefore(vid, containerEl.firstChild);
     }
 
     function handleThumbError(imgEl, taskId, isAudio) {
       const parent = imgEl.parentElement;
       if (!parent) return;
+
+      // Step 2: If server /api/thumb failed, try direct social thumbnail URL first
+      const altThumb = imgEl.dataset.altThumb || "";
+      if (altThumb && imgEl.dataset.triedAlt !== "1") {
+        imgEl.dataset.triedAlt = "1";
+        imgEl.referrerPolicy = "no-referrer";
+        imgEl.src = altThumb;
+        return;
+      }
+
       imgEl.remove();
+
       if (isAudio) {
         const fb = document.createElement("div");
         fb.className = "sq-fallback-icon";
@@ -2168,7 +2277,9 @@
         parent.insertBefore(fb, parent.firstChild);
         return;
       }
-      captureVideoPreviewFrame(taskId, parent);
+
+      // Step 3: Attach visible <video> element directly inside square preview so actual frame renders behind Play button
+      attachLiveVideoThumb(taskId, parent);
     }
 
     // ---- In-App Video Preview Player ----
@@ -2285,7 +2396,7 @@
       clearTimeout(state.pollTimer);
       const delay = getActiveDownloads().length > 0 ? 800 : 3200;
       state.pollTimer = setTimeout(async () => {
-        if (!document.hidden) await refreshDashboard();
+        if (!document.hidden) await refreshDashboard(false);
         scheduleNextPoll();
       }, delay);
     }
@@ -2300,7 +2411,7 @@
         if (res.ok) {
           setBanner(false);
           if (verbose) showToast("Cloud Engine Online!");
-          await refreshDashboard();
+          await refreshDashboard(true);
           return true;
         }
       } catch {}
@@ -2335,7 +2446,7 @@
             state.seededInitial = true;
             persistSavedIds();
           }
-          await refreshDashboard();
+          await refreshDashboard(true);
           scheduleNextPoll();
         } else {
           state.isStarting = false;
@@ -2344,7 +2455,7 @@
           showToast(data.error || "Failed to start download");
         }
       } catch {
-        if (retryCount < 1) {
+        if (state.cloudMode && retryCount < 1) {
           setBanner(true, "Waking up Render cloud server (~30-50s)...", false);
           setTimeout(() => sendToBackendDownload(url, quality, retryCount + 1), 6000);
         } else {
@@ -2377,7 +2488,7 @@
       await sendToBackendDownload(url, state.quality);
     }
 
-    async function refreshDashboard() {
+    async function refreshDashboard(forceRender = false) {
       try {
         const res = await fetch(apiBase() + "/api/dashboard");
         if (!res.ok) return;
@@ -2387,11 +2498,21 @@
         state.storageBytes = Number(data.storage?.app_used) || 0;
         state.totalSpeed = Number(data.stats?.speed) || 0;
         checkAutoSaveCompleted(state.downloads);
-        renderAllViews();
+        renderAllViews(forceRender);
       } catch {}
     }
 
-    function renderAllViews() {
+    function computeRenderSignature(list) {
+      const rowsSig = list.map((d) => {
+        const k = String(d.id);
+        const hasThumb = thumbCache[k] ? 1 : 0;
+        const sav = state.savingTasks[k] ? state.savingTasks[k].pct : "";
+        return `${k}:${d.status}:${Math.round(Number(d.progress) || 0)}:${d.title}:${d.total_bytes}:${hasThumb}:${sav}`;
+      }).join("|");
+      return `${rowsSig}::${state.autoSave}`;
+    }
+
+    function renderAllViews(forceRender = false) {
       const list = state.downloads;
       const active = list.filter((d) => ["QUEUED", "FETCHING", "DOWNLOADING"].includes(d.status)).length;
       const completed = list.filter((d) => d.status === "COMPLETED").length;
@@ -2410,20 +2531,29 @@
       }
 
       renderTopLiveBar();
+      updateButtonUI();
+
+      // Prevent 3s idle poll from resetting active <video> thumbnails when nothing changed
+      const sig = computeRenderSignature(list);
+      if (!forceRender && sig === state.lastRenderSig) {
+        return;
+      }
+      state.lastRenderSig = sig;
+
       renderTasks(list);
       renderLibrary(list);
-      updateButtonUI();
     }
 
     function squarePreviewHTML(d) {
       const idKey = String(d.id);
       const isAudio = (d.category || "").toUpperCase() === "AUDIO" || (d.filename || "").toLowerCase().endsWith(".mp3");
-      const cachedFrame = frameDataCache.get(idKey);
+      const cachedFrame = thumbCache[idKey];
       const imgSrc = cachedFrame || `${apiBase()}/api/thumb/${d.id}`;
+      const altThumb = (!cachedFrame && d.thumbnail && d.thumbnail.startsWith("http")) ? escapeHtml(d.thumbnail) : "";
       const badge = isAudio ? "MP3" : "MP4";
       return `
-        <div class="sq-preview" onclick="openPlayer(${d.id})" title="Video Preview">
-          <img src="${imgSrc}" alt="Video Preview" loading="lazy" onerror="handleThumbError(this, ${d.id}, ${isAudio})" />
+        <div class="sq-preview" onclick="openPlayer(${d.id})" title="Play Preview">
+          <img src="${imgSrc}" data-alt-thumb="${altThumb}" alt="Video Thumbnail" onload="handleThumbLoad(this, ${d.id})" onerror="handleThumbError(this, ${d.id}, ${isAudio})" />
           <div class="sq-play-overlay">
             <div class="sq-play-btn">${ICONS.play}</div>
           </div>
@@ -2453,7 +2583,7 @@
         delete state.maxProgressMap[idKey];
       }
 
-      // Completed → Square Video Preview + Share + Save
+      // Completed → Actual Thumbnail + Play Button + Share + Save
       if (isDone) {
         const saving = state.savingTasks[idKey];
         const autoSaved = !saving && state.autoSave && state.savedIds.has(idKey);
@@ -2565,11 +2695,12 @@
       try {
         state.savedIds.delete(idKey);
         delete state.maxProgressMap[idKey];
+        delete thumbCache[idKey];
         blobCache.delete(idKey);
-        frameDataCache.delete(idKey);
         persistSavedIds();
+        persistThumbCache();
         await fetch(`${apiBase()}/api/delete/${id}?file=true`, { method: "DELETE" });
-        refreshDashboard();
+        refreshDashboard(true);
       } catch {
         showToast("Delete failed");
       }
@@ -2578,12 +2709,15 @@
     async function taskAction(action, id) {
       try {
         if (action === "retry" || action === "resume") {
-          state.savedIds.delete(String(id));
-          state.maxProgressMap[String(id)] = 0;
+          const idKey = String(id);
+          state.savedIds.delete(idKey);
+          state.maxProgressMap[idKey] = 0;
+          delete thumbCache[idKey];
           persistSavedIds();
+          persistThumbCache();
         }
         await fetch(`${apiBase()}/api/${action}/${id}`, { method: "POST" });
-        refreshDashboard();
+        refreshDashboard(true);
         scheduleNextPoll();
       } catch {
         showToast("Action failed");
@@ -2593,7 +2727,7 @@
     async function clearFailed() {
       try {
         await fetch(apiBase() + "/api/clear-failed", { method: "POST" });
-        refreshDashboard();
+        refreshDashboard(true);
       } catch {}
       showToast("Cleared failed tasks");
     }
