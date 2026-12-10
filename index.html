@@ -8,7 +8,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://app.ytsave.to" />
   <style>
-    /* Dark Mode — Exact Screenshot 1 Palette */
+    /* Dark Mode — Screenshot 1 Palette */
     :root {
       --bg: #191919;
       --topbar: #212121;
@@ -22,7 +22,7 @@
       --accent: #d90a1c;
       --accent-dark: #b50817;
       --accent-soft: rgba(217, 10, 28, 0.16);
-      --accent-border: rgba(217, 10, 28, 0.36);
+      --accent-border: rgba(217, 10, 28, 0.38);
       --accent-ink: #ffffff;
       --ok: #34c77b;
       --ok-soft: rgba(52, 199, 123, 0.14);
@@ -33,7 +33,7 @@
       --nav-h: 68px;
     }
 
-    /* Light Mode — Exact Screenshot 2 Palette */
+    /* Light Mode — Screenshot 2 Palette */
     [data-theme="light"] {
       --bg: #ffffff;
       --topbar: #fafafa;
@@ -127,7 +127,38 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+    }
+
+    /* #D60117 Transparent Refresh Button */
+    .refresh-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: rgba(214, 1, 23, 0.14);
+      border: 1px solid rgba(214, 1, 23, 0.45);
+      color: #D60117;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.2s;
+    }
+
+    .refresh-btn:active {
+      transform: scale(0.95);
+      background: rgba(214, 1, 23, 0.24);
+    }
+
+    .refresh-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.4;
     }
 
     .mode-pill {
@@ -221,8 +252,8 @@
       border-color: var(--danger-border);
     }
 
-    /* Saving to Gallery In-App Progress Banner */
-    .save-banner {
+    /* Top Single Unified Progress Bar ("Download in progress" / "Saving to gallery...") */
+    .top-live-bar {
       display: none;
       background: var(--surface);
       border: 1px solid var(--accent-border);
@@ -232,19 +263,19 @@
       box-shadow: var(--shadow);
     }
 
-    .save-banner.show { display: block; }
+    .top-live-bar.show { display: block; }
 
-    .save-banner-top {
+    .top-live-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
-    .save-banner-label {
+    .top-live-title {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -252,22 +283,26 @@
       min-width: 0;
     }
 
-    .save-banner-label span {
+    .top-live-title span {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .save-banner-pct {
+    .top-live-pct {
       color: var(--accent);
       font-weight: 800;
       font-size: 12.5px;
       flex-shrink: 0;
     }
 
-    .save-banner-sub {
+    .top-live-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-size: 11px;
       color: var(--muted);
+      font-weight: 600;
       margin-top: 6px;
     }
 
@@ -348,7 +383,7 @@
 
     .platform-hint.show { display: flex; }
 
-    /* Action Row: Compact Vertical Quality Dropdown + Crimson Download Button */
+    /* Action Row: Compact Vertical Quality Dropdown + Download Button */
     .action-bar {
       display: flex;
       align-items: center;
@@ -362,7 +397,7 @@
     }
 
     .q-trigger {
-      min-width: 112px;
+      min-width: 118px;
       height: 44px;
       padding: 0 12px;
       border-radius: 12px;
@@ -416,12 +451,12 @@
       position: absolute;
       top: calc(100% + 6px);
       left: 0;
-      width: 152px;
+      width: 164px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 5px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
       display: none;
       flex-direction: column;
       gap: 3px;
@@ -592,7 +627,7 @@
       font-size: 13px;
     }
 
-    /* Active & Failed Live Progress Card */
+    /* Active & Failed Card */
     .task-item {
       background: var(--tile-bg);
       border: 1px solid var(--border);
@@ -654,7 +689,7 @@
     .task-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -684,20 +719,6 @@
       fill: none;
       stroke-width: 2.1;
     }
-
-    /* Live Download Bar */
-    .live-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 9px;
-      margin-bottom: 5px;
-    }
-
-    .live-meta .spd { color: var(--accent); }
 
     .prog-track {
       height: 7px;
@@ -744,24 +765,21 @@
       100% { transform: translateX(290%); }
     }
 
-    /* Completed Square Play Preview */
+    /* Completed Square Video Preview Card */
     .done-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
       background: var(--tile-bg);
       border: 1px solid var(--border);
       border-radius: 15px;
       padding: 10px;
     }
 
-    .done-row-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
     .sq-preview {
       position: relative;
-      width: 68px;
-      height: 68px;
+      width: 70px;
+      height: 70px;
       aspect-ratio: 1 / 1;
       border-radius: 12px;
       overflow: hidden;
@@ -779,16 +797,25 @@
       display: block;
     }
 
+    .sq-fallback-icon {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--surface-2), var(--surface));
+      color: var(--muted);
+    }
+
     .sq-play-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.3);
+      background: rgba(0, 0, 0, 0.28);
       display: grid;
       place-items: center;
       transition: background 0.2s;
     }
 
-    .sq-preview:active .sq-play-overlay { background: rgba(0, 0, 0, 0.52); }
+    .sq-preview:active .sq-play-overlay { background: rgba(0, 0, 0, 0.5); }
 
     .sq-play-btn {
       width: 32px;
@@ -816,16 +843,12 @@
       font-weight: 800;
       padding: 2px 5px;
       border-radius: 6px;
-      background: rgba(20, 20, 20, 0.8);
+      background: rgba(20, 20, 20, 0.82);
       color: #ffffff;
       letter-spacing: 0.3px;
     }
 
-    .inline-save-bar {
-      margin-top: 9px;
-    }
-
-    /* 2-Column Square Preview Grid (Library) */
+    /* 2-Column Square Video Preview Grid (Library) */
     .sq-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -871,23 +894,24 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
     }
 
     .sq-card-size {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .sq-card-btns {
       display: flex;
-      gap: 5px;
+      gap: 4px;
     }
 
     .sq-card-btns .mini-btn {
-      width: 28px;
-      height: 28px;
+      width: 27px;
+      height: 27px;
       border-radius: 8px;
     }
 
@@ -895,7 +919,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(5px);
       display: none;
       align-items: center;
@@ -942,11 +966,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      min-height: 180px;
     }
 
     .player-box video {
       width: 100%;
-      max-height: 62vh;
+      max-height: 60vh;
       display: block;
     }
 
@@ -960,8 +985,24 @@
       gap: 8px;
     }
 
-    .player-save-btn {
+    .player-btn-secondary {
       flex: 1;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .player-save-btn {
+      flex: 1.3;
       padding: 11px 14px;
       border-radius: 12px;
       border: none;
@@ -1228,10 +1269,10 @@
         <span>TurboLoad</span>
       </div>
       <div class="top-actions">
-        <div id="modePill" class="mode-pill on" role="button" tabindex="0" title="Switch Cloud / Local">
-          <div class="switch-track"><div class="switch-thumb"></div></div>
-          <span id="modeLabel" class="mode-label">ON</span>
-        </div>
+        <button id="refreshAppBtn" class="refresh-btn" type="button" title="Fresh Reload">
+          <svg viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Refresh</span>
+        </button>
         <button id="themeBtn" class="icon-btn" title="Toggle Theme">
           <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -1245,19 +1286,22 @@
       <button class="text-btn" onclick="pingServer(true)">Retry</button>
     </div>
 
-    <!-- Custom TurboLoad UI: "Saving to gallery..." Progress Banner -->
-    <div id="saveBanner" class="save-banner">
-      <div class="save-banner-top">
-        <div class="save-banner-label">
+    <!-- Top Single Live Bar: Shows "Download in progress" first, then "Saving to gallery..." -->
+    <div id="topLiveBar" class="top-live-bar">
+      <div class="top-live-head">
+        <div class="top-live-title">
           <svg class="spin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
-          <span id="saveBannerTitle">Saving to gallery...</span>
+          <span id="topLiveHeading">Download in progress</span>
         </div>
-        <span id="saveBannerPct" class="save-banner-pct">0%</span>
+        <span id="topLivePct" class="top-live-pct">0%</span>
       </div>
       <div class="prog-track">
-        <div id="saveBannerBar" class="prog-fill live" style="width:0%"></div>
+        <div id="topLiveFill" class="prog-fill live" style="width:6%"></div>
       </div>
-      <div id="saveBannerSub" class="save-banner-sub">Preparing file...</div>
+      <div class="top-live-sub">
+        <span id="topLiveName">Preparing high-quality stream...</span>
+        <span id="topLiveSpeed"></span>
+      </div>
     </div>
 
     <section id="view-home" class="view active">
@@ -1275,13 +1319,13 @@
             <button id="qualityTrigger" class="q-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
               <span class="q-trigger-left">
                 <span class="q-dot"></span>
-                <span id="qualityCurrentLabel">Best</span>
+                <span id="qualityCurrentLabel">Best (HD)</span>
               </span>
               <svg class="q-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <div id="qualityMenu" class="q-menu" role="listbox">
               <button class="q-opt active" data-q="best" type="button">
-                <span>Best</span><span class="q-opt-tag">Auto HD</span>
+                <span>Best (HD)</span><span class="q-opt-tag">Highest</span>
               </button>
               <button class="q-opt" data-q="1080" type="button">
                 <span>1080p</span><span class="q-opt-tag">Full HD</span>
@@ -1356,7 +1400,7 @@
           <span id="storageLabel" style="font-size:12px;color:var(--muted);">0 files</span>
         </div>
         <div id="libraryList">
-          <div class="empty-state">Completed files will appear here as square previews.</div>
+          <div class="empty-state">Completed videos will appear here with video preview & share.</div>
         </div>
       </div>
     </section>
@@ -1370,7 +1414,7 @@
         <div class="setting-row">
           <div>
             <div class="setting-label">Auto-Save to Gallery</div>
-            <div class="setting-desc">Automatically saves completed HD files with TurboLoad UI</div>
+            <div class="setting-desc">Automatically saves completed HD files to phone Gallery</div>
           </div>
           <div id="autoSaveToggle" class="mode-pill on" role="button" tabindex="0">
             <div class="switch-track"><div class="switch-thumb"></div></div>
@@ -1381,7 +1425,7 @@
         <div class="setting-row">
           <div>
             <div class="setting-label">YouTube Bridge (YTSave)</div>
-            <div class="setting-desc">Copies link, shows paste prompt & opens app.ytsave.to</div>
+            <div class="setting-desc">Copies YouTube link, shows paste prompt & opens app.ytsave.to</div>
           </div>
           <div id="bridgeToggle" class="mode-pill on" role="button" tabindex="0">
             <div class="switch-track"><div class="switch-thumb"></div></div>
@@ -1403,10 +1447,7 @@
         <label class="field-label" for="cloudUrlInput">Cloud Backend URL (Render)</label>
         <input id="cloudUrlInput" class="text-field" type="url" />
 
-        <label class="field-label" for="localUrlInput">Local Backend URL (Optional Termux)</label>
-        <input id="localUrlInput" class="text-field" type="url" />
-
-        <button class="sec-btn" type="button" onclick="saveSettings()">Save Endpoints</button>
+        <button class="sec-btn" type="button" onclick="saveSettings()">Save Endpoint</button>
         <button class="sec-btn" type="button" onclick="updateEngine()">Update Cloud yt-dlp Engine</button>
       </div>
     </section>
@@ -1433,21 +1474,25 @@
     </div>
   </nav>
 
-  <!-- In-App Media Player Modal -->
+  <!-- In-App Video Preview & Share Modal -->
   <div id="playerModal" class="modal-backdrop">
     <div class="player-sheet">
       <div class="player-head">
-        <div id="playerTitle" class="player-title">Preview</div>
+        <div id="playerTitle" class="player-title">Video Preview</div>
         <button class="mini-btn" type="button" onclick="closePlayer()">✕</button>
       </div>
       <div id="playerBox" class="player-box"></div>
       <div class="player-foot">
+        <button id="playerShareBtn" class="player-btn-secondary" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>Share</span>
+        </button>
         <button id="playerSaveBtn" class="player-save-btn" type="button">Save to Gallery</button>
       </div>
     </div>
   </div>
 
-  <!-- TurboLoad "Long press to paste" Popup (Stays until YTSave is ready) -->
+  <!-- TurboLoad "Long press to paste" Popup -->
   <div id="ytSaveModal" class="modal-backdrop">
     <div class="yt-popup">
       <div class="yt-pop-icon">
@@ -1471,20 +1516,19 @@
 
   <script>
     const DEFAULT_CLOUD_URL = "https://turboload-backend.onrender.com";
-    const DEFAULT_LOCAL_URL = "http://127.0.0.1:5000";
     const YTSAVE_URL = "https://app.ytsave.to/";
 
     const ICONS = {
       download: `<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      share: `<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`,
       spinner: `<svg class="spin" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>`,
-      bolt: `<svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linejoin="round" stroke-linecap="round"/></svg>`,
       play: `<svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>`,
       moon: `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
       sun: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`
     };
 
     const QUALITY_LABELS = {
-      best: "Best",
+      best: "Best (HD)",
       "1080": "1080p",
       "720": "720p",
       "480": "480p",
@@ -1502,12 +1546,10 @@
     }
 
     const state = {
-      cloudMode: localStorage.getItem("tl_cloud_mode") !== "false",
       autoSave: localStorage.getItem("tl_auto_save") !== "false",
       ytSaveBridge: localStorage.getItem("tl_ytsave_bridge") !== "false",
       autoPaste: localStorage.getItem("tl_auto_paste") !== "false",
       cloudUrl: (localStorage.getItem("tl_cloud_url") || DEFAULT_CLOUD_URL).replace(/\/+$/, ""),
-      localUrl: (localStorage.getItem("tl_local_url") || DEFAULT_LOCAL_URL).replace(/\/+$/, ""),
       theme: localStorage.getItem("tl_theme") || "dark",
       quality: localStorage.getItem("tl_quality") || "best",
       downloads: [],
@@ -1521,13 +1563,15 @@
       ytProgressTimer: null,
       playerTaskId: null,
       maxProgressMap: {},
-      savingTasks: {}, // { [id]: { pct, got, total, title } }
+      savingTasks: {},
       savedIds: loadSavedIds(),
       seededInitial: localStorage.getItem("tl_saved_seeded") === "true"
     };
 
     if (!QUALITY_LABELS[state.quality]) state.quality = "best";
 
+    const blobCache = new Map();
+    const frameDataCache = new Map();
     const $ = (id) => document.getElementById(id);
 
     function persistSavedIds() {
@@ -1537,7 +1581,7 @@
     }
 
     function apiBase() {
-      return state.cloudMode ? state.cloudUrl : state.localUrl;
+      return state.cloudUrl;
     }
 
     function showToast(msg) {
@@ -1613,8 +1657,8 @@
       return u.includes("youtube.com") || u.includes("youtu.be");
     }
 
-    function getActiveCount() {
-      return state.downloads.filter((d) => ["QUEUED", "FETCHING", "DOWNLOADING"].includes(d.status)).length;
+    function getActiveDownloads() {
+      return state.downloads.filter((d) => ["QUEUED", "FETCHING", "DOWNLOADING"].includes(d.status));
     }
 
     function switchView(viewName) {
@@ -1635,9 +1679,25 @@
       $("themeBtn").innerHTML = state.theme === "dark" ? ICONS.sun : ICONS.moon;
     }
 
-    // ---- Vertical Compact Quality Dropdown ----
+    // ---- Hard Refresh Button (#D60117) ----
+    async function hardRefreshApp() {
+      showToast("Refreshing page...");
+      try {
+        await fetch(apiBase() + "/api/clear-failed", { method: "POST" });
+      } catch {}
+      try {
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+      } catch {}
+      const cleanUrl = window.location.origin + window.location.pathname + "?fresh=" + Date.now();
+      window.location.replace(cleanUrl);
+    }
+
+    // ---- Vertical Compact Quality Selector ----
     function applyQualityUI() {
-      $("qualityCurrentLabel").textContent = QUALITY_LABELS[state.quality] || "Best";
+      $("qualityCurrentLabel").textContent = QUALITY_LABELS[state.quality] || "Best (HD)";
       document.querySelectorAll(".q-opt").forEach((opt) => {
         opt.classList.toggle("active", opt.dataset.q === state.quality);
       });
@@ -1671,7 +1731,7 @@
       const inputWrap = $("inputWrap");
       const rawVal = $("urlInput").value.trim();
       const validUrl = extractFirstUrl(rawVal);
-      const useYtBridge = state.cloudMode && state.ytSaveBridge && isYouTubeUrl(validUrl);
+      const useYtBridge = state.ytSaveBridge && isYouTubeUrl(validUrl);
 
       clearEl.classList.toggle("show", rawVal.length > 0);
       inputWrap.classList.toggle("has-link", !!validUrl);
@@ -1680,13 +1740,13 @@
         const plat = detectPlatformName(validUrl);
         hintEl.textContent = useYtBridge
           ? "YouTube link ready — tap Download"
-          : `${plat} link ready — tap Download`;
+          : `${plat} (${QUALITY_LABELS[state.quality]}) ready — tap Download`;
         hintEl.classList.add("show");
       } else {
         hintEl.classList.remove("show");
       }
 
-      const isBusy = state.isStarting || (getActiveCount() > 0 && !validUrl);
+      const isBusy = state.isStarting || (getActiveDownloads().length > 0 && !validUrl);
 
       if (isBusy) {
         btn.classList.add("downloading");
@@ -1701,9 +1761,6 @@
     }
 
     function applyModeUI() {
-      $("modePill").classList.toggle("on", state.cloudMode);
-      $("modeLabel").textContent = state.cloudMode ? "ON" : "OFF";
-
       $("autoSaveToggle").classList.toggle("on", state.autoSave);
       $("autoSaveLabel").textContent = state.autoSave ? "ON" : "OFF";
 
@@ -1714,7 +1771,6 @@
       $("autoPasteLabel").textContent = state.autoPaste ? "ON" : "OFF";
 
       $("cloudUrlInput").value = state.cloudUrl;
-      $("localUrlInput").value = state.localUrl;
       applyQualityUI();
       updateButtonUI();
     }
@@ -1737,7 +1793,68 @@
       }
     }
 
-    // ---- "Long press to paste" Popup — Stays Open While Warming Up YTSave ----
+    // ---- Top Single Unified Live Bar ("Download in progress" -> "Saving to gallery...") ----
+    function renderTopLiveBar() {
+      const bar = $("topLiveBar");
+      const heading = $("topLiveHeading");
+      const pctEl = $("topLivePct");
+      const fillEl = $("topLiveFill");
+      const nameEl = $("topLiveName");
+      const spdEl = $("topLiveSpeed");
+
+      const activeList = getActiveDownloads();
+      const savingIds = Object.keys(state.savingTasks);
+
+      if (activeList.length > 0 || state.isStarting) {
+        bar.classList.add("show");
+        heading.textContent = "Download in progress";
+
+        if (activeList.length > 0) {
+          const cur = activeList[0];
+          const idKey = String(cur.id);
+          const rawPct = Number(cur.progress) || 0;
+          const prev = state.maxProgressMap[idKey] || 0;
+          const pct = cur.status === "DOWNLOADING" ? Math.max(prev, rawPct) : prev;
+          state.maxProgressMap[idKey] = pct;
+
+          if (cur.status === "DOWNLOADING" && pct > 0) {
+            fillEl.classList.remove("indeterminate");
+            fillEl.style.width = `${Math.max(pct, 4)}%`;
+            pctEl.textContent = `${Math.round(pct)}%`;
+          } else {
+            fillEl.classList.add("indeterminate");
+            pctEl.textContent = "Live";
+          }
+
+          nameEl.textContent = cur.title || `${cur.platform || "Social"} Video`;
+          const spd = formatSpeed(cur.speed);
+          const eta = formatEta(cur.eta);
+          spdEl.textContent = spd ? `${spd}${eta ? " • " + eta : ""}` : (cur.quality ? QUALITY_LABELS[cur.quality] || cur.quality : "");
+        } else {
+          fillEl.classList.add("indeterminate");
+          pctEl.textContent = "…";
+          nameEl.textContent = "Starting high-quality download...";
+          spdEl.textContent = "";
+        }
+        return;
+      }
+
+      if (savingIds.length > 0) {
+        const curSave = state.savingTasks[savingIds[0]];
+        bar.classList.add("show");
+        heading.textContent = "Saving to gallery...";
+        fillEl.classList.remove("indeterminate");
+        fillEl.style.width = `${Math.max(curSave.pct, 5)}%`;
+        pctEl.textContent = `${curSave.pct}%`;
+        nameEl.textContent = curSave.title;
+        spdEl.textContent = curSave.total > 0 ? `${formatBytes(curSave.got)} / ${formatBytes(curSave.total)}` : formatBytes(curSave.got);
+        return;
+      }
+
+      bar.classList.remove("show");
+    }
+
+    // ---- "Long press to paste" Popup -> app.ytsave.to ----
     function clearYtSaveTimers() {
       if (state.ytProgressTimer) {
         clearInterval(state.ytProgressTimer);
@@ -1755,7 +1872,6 @@
       clearYtSaveTimers();
       $("ytBarFill").style.width = "100%";
       $("ytStatusText").textContent = "Opening link box...";
-      // Keep popup visible until the browser actually switches to YTSave
       window.location.href = YTSAVE_URL;
     }
 
@@ -1777,7 +1893,6 @@
         }
       }, 220);
 
-      // Warm up YTSave DNS/TLS while giving user time to read "Long press to paste"
       const minDisplay = new Promise((r) => setTimeout(r, 2400));
       const warmPing = Promise.race([
         fetch(YTSAVE_URL, { mode: "no-cors", cache: "no-store" }).catch(() => {}),
@@ -1794,24 +1909,56 @@
       if (found && found.url) openYtSave(found.url);
     }
 
-    // ---- Custom TurboLoad UI "Saving to gallery..." (Streams to Blob -> Instant Save) ----
-    function renderSaveBanner() {
-      const activeIds = Object.keys(state.savingTasks);
-      const banner = $("saveBanner");
-      if (!activeIds.length) {
-        banner.classList.remove("show");
-        return;
+    // ---- Fetch & Cache Blob (Used by both Auto-Save to Gallery & Share to Social Media) ----
+    async function fetchMediaBlob(d, onProgress) {
+      const idKey = String(d.id);
+      if (blobCache.has(idKey)) {
+        return blobCache.get(idKey);
       }
-      const cur = state.savingTasks[activeIds[0]];
-      banner.classList.add("show");
-      $("saveBannerTitle").textContent = `Saving to gallery...`;
-      $("saveBannerPct").textContent = `${cur.pct}%`;
-      $("saveBannerBar").style.width = `${Math.max(cur.pct, 4)}%`;
-      $("saveBannerSub").textContent = cur.total > 0
-        ? `${cur.title} • ${formatBytes(cur.got)} / ${formatBytes(cur.total)}`
-        : `${cur.title} • ${formatBytes(cur.got)}`;
+
+      const fileUrl = `${apiBase()}/api/file/${d.id}`;
+      const isAudio = (d.category || "").toUpperCase() === "AUDIO" || (d.filename || "").toLowerCase().endsWith(".mp3");
+      const filename = d.filename || (isAudio ? "audio.mp3" : "video.mp4");
+
+      const res = await fetch(fileUrl);
+      if (!res.ok) throw new Error("File expired on server");
+
+      const total = Number(res.headers.get("content-length")) || Number(d.total_bytes) || 0;
+      const mime = res.headers.get("content-type") || (isAudio ? "audio/mpeg" : "video/mp4");
+      let blob;
+
+      if (res.body && res.body.getReader) {
+        const reader = res.body.getReader();
+        const chunks = [];
+        let got = 0;
+        let lastUi = 0;
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          got += value.byteLength;
+          const now = Date.now();
+          if (onProgress && now - lastUi > 110) {
+            lastUi = now;
+            const pct = total > 0 ? Math.min(99, Math.round((got / total) * 100)) : 50;
+            onProgress(pct, got, total);
+          }
+        }
+        blob = new Blob(chunks, { type: mime });
+      } else {
+        blob = await res.blob();
+      }
+
+      const entry = { blob, filename, mime };
+      if (blob.size <= 160 * 1024 * 1024) {
+        if (blobCache.size > 6) blobCache.clear();
+        blobCache.set(idKey, entry);
+      }
+      return entry;
     }
 
+    // ---- Save to Gallery with Custom TurboLoad UI ----
     async function saveToGalleryWithUI(d) {
       if (!d || !d.id) return;
       const idKey = String(d.id);
@@ -1819,68 +1966,29 @@
 
       const fileUrl = `${apiBase()}/api/file/${d.id}`;
       const filename = d.filename || ((d.category || "").toUpperCase() === "AUDIO" ? "audio.mp3" : "video.mp4");
-      const maxBlobSize = 240 * 1024 * 1024; // Fallback for very large >240MB files
-
-      if (Number(d.total_bytes) > maxBlobSize) {
-        showToast("Saving to gallery...");
-        const a = document.createElement("a");
-        a.href = fileUrl;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => a.remove(), 1000);
-        return;
-      }
 
       state.savingTasks[idKey] = {
-        pct: 1,
+        pct: 4,
         got: 0,
         total: Number(d.total_bytes) || 0,
         title: d.title || filename
       };
-      renderSaveBanner();
+      renderTopLiveBar();
       renderAllViews();
 
       try {
-        const res = await fetch(fileUrl);
-        if (!res.ok) throw new Error("Fetch failed");
+        const { blob, filename: finalName } = await fetchMediaBlob(d, (pct, got, total) => {
+          state.savingTasks[idKey] = { pct, got, total, title: d.title || finalName };
+          renderTopLiveBar();
+        });
 
-        const total = Number(res.headers.get("content-length")) || Number(d.total_bytes) || 0;
-        const mime = res.headers.get("content-type") || (filename.endsWith(".mp3") ? "audio/mpeg" : "video/mp4");
-        let blob;
-
-        if (res.body && res.body.getReader) {
-          const reader = res.body.getReader();
-          const chunks = [];
-          let got = 0;
-          let lastUi = 0;
-
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            chunks.push(value);
-            got += value.byteLength;
-            const now = Date.now();
-            if (now - lastUi > 120) {
-              lastUi = now;
-              const pct = total > 0 ? Math.min(99, Math.round((got / total) * 100)) : Math.min(95, state.savingTasks[idKey].pct + 4);
-              state.savingTasks[idKey] = { pct, got, total, title: d.title || filename };
-              renderSaveBanner();
-              renderTasks(state.downloads);
-            }
-          }
-          blob = new Blob(chunks, { type: mime });
-        } else {
-          blob = await res.blob();
-        }
-
-        state.savingTasks[idKey] = { pct: 100, got: blob.size, total: blob.size, title: d.title || filename };
-        renderSaveBanner();
+        state.savingTasks[idKey] = { pct: 100, got: blob.size, total: blob.size, title: d.title || finalName };
+        renderTopLiveBar();
 
         const blobUrl = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = blobUrl;
-        a.download = filename;
+        a.download = finalName;
         a.style.display = "none";
         document.body.appendChild(a);
         a.click();
@@ -1893,7 +2001,6 @@
         persistSavedIds();
         showToast("Saved to gallery ✓");
       } catch {
-        // Fallback if stream fetch fails
         const a = document.createElement("a");
         a.href = fileUrl;
         a.download = filename;
@@ -1904,7 +2011,7 @@
       } finally {
         setTimeout(() => {
           delete state.savingTasks[idKey];
-          renderSaveBanner();
+          renderTopLiveBar();
           renderAllViews();
         }, 450);
       }
@@ -1913,6 +2020,47 @@
     function saveTaskById(taskId) {
       const d = state.downloads.find((x) => String(x.id) === String(taskId));
       if (d) saveToGalleryWithUI(d);
+    }
+
+    // ---- Share Video Directly to All Social Media Apps ----
+    async function shareTaskById(taskId) {
+      const d = state.downloads.find((x) => String(x.id) === String(taskId));
+      if (!d) return;
+
+      const idKey = String(d.id);
+      const title = d.title || "TurboLoad Video";
+
+      try {
+        if (!blobCache.has(idKey)) {
+          showToast("Preparing video to share...");
+        }
+        const { blob, filename, mime } = await fetchMediaBlob(d);
+        const file = new File([blob], filename, { type: mime || "video/mp4" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title
+          });
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+
+      // Fallback if direct file share is unsupported
+      const shareTargetUrl = d.url || `${apiBase()}/api/file/${d.id}`;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title, url: shareTargetUrl });
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+
+      await copyText(shareTargetUrl);
+      showToast("Link copied — paste in any social app");
     }
 
     function checkAutoSaveCompleted(list) {
@@ -1937,18 +2085,114 @@
       persistSavedIds();
     }
 
-    // ---- In-App Media Player ----
+    // ---- Reliable Video Frame Extraction for Video Preview ----
+    function captureVideoPreviewFrame(taskId, containerEl) {
+      const idKey = String(taskId);
+      if (frameDataCache.has(idKey)) {
+        const cached = frameDataCache.get(idKey);
+        if (cached) {
+          const img = document.createElement("img");
+          img.src = cached;
+          img.alt = "Video Preview";
+          containerEl.insertBefore(img, containerEl.firstChild);
+          return;
+        }
+      }
+
+      const vid = document.createElement("video");
+      vid.crossOrigin = "anonymous";
+      vid.src = `${apiBase()}/api/stream/${taskId}`;
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.preload = "metadata";
+
+      let done = false;
+      const finishWithVideoElement = () => {
+        if (done) return;
+        done = true;
+        vid.currentTime = 0.2;
+        containerEl.insertBefore(vid, containerEl.firstChild);
+      };
+
+      vid.addEventListener("loadedmetadata", () => {
+        try {
+          vid.currentTime = Math.min(0.6, Math.max(0.1, (vid.duration || 1) * 0.15));
+        } catch {
+          finishWithVideoElement();
+        }
+      }, { once: true });
+
+      vid.addEventListener("seeked", () => {
+        if (done) return;
+        try {
+          const w = vid.videoWidth || 240;
+          const h = vid.videoHeight || 240;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.min(w, 360);
+          canvas.height = Math.round((canvas.width / w) * h);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+          if (dataUrl && dataUrl.length > 1000) {
+            done = true;
+            frameDataCache.set(idKey, dataUrl);
+            const img = document.createElement("img");
+            img.src = dataUrl;
+            img.alt = "Video Preview";
+            containerEl.insertBefore(img, containerEl.firstChild);
+            vid.src = "";
+            return;
+          }
+        } catch {}
+        finishWithVideoElement();
+      }, { once: true });
+
+      vid.addEventListener("error", () => {
+        if (done) return;
+        done = true;
+        const fb = document.createElement("div");
+        fb.className = "sq-fallback-icon";
+        fb.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>`;
+        containerEl.insertBefore(fb, containerEl.firstChild);
+      }, { once: true });
+    }
+
+    function handleThumbError(imgEl, taskId, isAudio) {
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      imgEl.remove();
+      if (isAudio) {
+        const fb = document.createElement("div");
+        fb.className = "sq-fallback-icon";
+        fb.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`;
+        parent.insertBefore(fb, parent.firstChild);
+        return;
+      }
+      captureVideoPreviewFrame(taskId, parent);
+    }
+
+    // ---- In-App Video Preview Player ----
     function openPlayer(taskId) {
       const d = state.downloads.find((x) => String(x.id) === String(taskId));
       if (!d) return;
       state.playerTaskId = d.id;
-      const streamUrl = `${apiBase()}/api/stream/${d.id}`;
+      const idKey = String(d.id);
+      const cachedEntry = blobCache.get(idKey);
+      const mediaSrc = cachedEntry ? URL.createObjectURL(cachedEntry.blob) : `${apiBase()}/api/stream/${d.id}`;
       const isAudio = (d.category || "").toUpperCase() === "AUDIO" || (d.filename || "").toLowerCase().endsWith(".mp3");
 
-      $("playerTitle").textContent = d.title || d.filename || "Media Preview";
-      $("playerBox").innerHTML = isAudio
-        ? `<audio controls autoplay src="${streamUrl}"></audio>`
-        : `<video controls autoplay playsinline src="${streamUrl}"></video>`;
+      $("playerTitle").textContent = d.title || d.filename || "Video Preview";
+      const box = $("playerBox");
+      box.innerHTML = isAudio
+        ? `<audio controls autoplay src="${mediaSrc}"></audio>`
+        : `<video controls autoplay playsinline preload="auto" src="${mediaSrc}"></video>`;
+
+      const mediaEl = box.querySelector("video, audio");
+      if (mediaEl) {
+        mediaEl.addEventListener("error", () => {
+          box.innerHTML = `<div style="padding:28px 16px;text-align:center;color:#a6a6a6;font-size:13px;">Preview expired on cloud server. Tap Retry or download again.</div>`;
+        }, { once: true });
+      }
 
       $("playerModal").classList.add("open");
     }
@@ -1959,21 +2203,7 @@
       state.playerTaskId = null;
     }
 
-    function handleThumbError(imgEl, taskId, isAudio) {
-      const parent = imgEl.parentElement;
-      if (!parent) return;
-      imgEl.remove();
-      if (!isAudio) {
-        const vid = document.createElement("video");
-        vid.src = `${apiBase()}/api/stream/${taskId}#t=0.5`;
-        vid.muted = true;
-        vid.playsInline = true;
-        vid.preload = "metadata";
-        parent.insertBefore(vid, parent.firstChild);
-      }
-    }
-
-    // ---- Share & Auto-Paste Handler (Waits for Download Tap) ----
+    // ---- Share & Auto-Paste Handler ----
     function fillInputOnly(rawText, fromShare = false) {
       const url = extractFirstUrl(rawText);
       if (!url) return false;
@@ -2053,7 +2283,7 @@
 
     function scheduleNextPoll() {
       clearTimeout(state.pollTimer);
-      const delay = getActiveCount() > 0 ? 800 : 3200;
+      const delay = getActiveDownloads().length > 0 ? 800 : 3200;
       state.pollTimer = setTimeout(async () => {
         if (!document.hidden) await refreshDashboard();
         scheduleNextPoll();
@@ -2061,7 +2291,7 @@
     }
 
     async function pingServer(verbose = false) {
-      if (verbose) setBanner(true, state.cloudMode ? "Waking up Render cloud server..." : "Connecting to local server...", false);
+      if (verbose) setBanner(true, "Waking up cloud engine...", false);
       try {
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), 20000);
@@ -2069,20 +2299,21 @@
         clearTimeout(tid);
         if (res.ok) {
           setBanner(false);
-          if (verbose) showToast(state.cloudMode ? "Cloud Engine Online!" : "Local Engine Online!");
+          if (verbose) showToast("Cloud Engine Online!");
           await refreshDashboard();
           return true;
         }
       } catch {}
-      setBanner(true, state.cloudMode ? "Cloud server waking up — tap Retry if needed" : "Local Termux server offline", true);
+      setBanner(true, "Cloud server waking up — tap Refresh or Retry if needed", true);
       return false;
     }
 
     async function sendToBackendDownload(url, quality, retryCount = 0) {
       state.isStarting = true;
       updateButtonUI();
+      renderTopLiveBar();
       try {
-        showToast(retryCount === 0 ? "Downloading started..." : "Waking up cloud server — retrying...");
+        showToast(retryCount === 0 ? "Download in progress..." : "Waking up cloud server — retrying...");
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), 30000);
         const res = await fetch(apiBase() + "/api/download", {
@@ -2104,22 +2335,23 @@
             state.seededInitial = true;
             persistSavedIds();
           }
-          showToast(`Downloading ${data.platform || "video"} (${QUALITY_LABELS[quality] || quality})...`);
           await refreshDashboard();
           scheduleNextPoll();
         } else {
           state.isStarting = false;
           updateButtonUI();
+          renderTopLiveBar();
           showToast(data.error || "Failed to start download");
         }
       } catch {
-        if (state.cloudMode && retryCount < 1) {
+        if (retryCount < 1) {
           setBanner(true, "Waking up Render cloud server (~30-50s)...", false);
           setTimeout(() => sendToBackendDownload(url, quality, retryCount + 1), 6000);
         } else {
           state.isStarting = false;
           updateButtonUI();
-          setBanner(true, "Engine waking up — wait 15s and tap Download again", true);
+          renderTopLiveBar();
+          setBanner(true, "Engine waking up — tap Refresh or Download again", true);
           showToast("Server waking up — tap Download again");
         }
       }
@@ -2130,11 +2362,11 @@
       if (state.isStarting) return;
       const url = extractFirstUrl($("urlInput").value.trim());
       if (!url) {
-        showToast(getActiveCount() > 0 ? "Download already in progress" : "Share or paste a valid video URL first");
+        showToast(getActiveDownloads().length > 0 ? "Download in progress" : "Share or paste a valid video URL first");
         return;
       }
 
-      if (state.cloudMode && state.ytSaveBridge && isYouTubeUrl(url)) {
+      if (state.ytSaveBridge && isYouTubeUrl(url)) {
         $("urlInput").value = "";
         state.receivedViaShare = false;
         updateButtonUI();
@@ -2177,18 +2409,21 @@
         pill.classList.remove("show");
       }
 
+      renderTopLiveBar();
       renderTasks(list);
       renderLibrary(list);
       updateButtonUI();
     }
 
     function squarePreviewHTML(d) {
+      const idKey = String(d.id);
       const isAudio = (d.category || "").toUpperCase() === "AUDIO" || (d.filename || "").toLowerCase().endsWith(".mp3");
-      const thumbUrl = `${apiBase()}/api/thumb/${d.id}`;
+      const cachedFrame = frameDataCache.get(idKey);
+      const imgSrc = cachedFrame || `${apiBase()}/api/thumb/${d.id}`;
       const badge = isAudio ? "MP3" : "MP4";
       return `
-        <div class="sq-preview" onclick="openPlayer(${d.id})" title="Play Preview">
-          <img src="${thumbUrl}" alt="" loading="lazy" onerror="handleThumbError(this, ${d.id}, ${isAudio})" />
+        <div class="sq-preview" onclick="openPlayer(${d.id})" title="Video Preview">
+          <img src="${imgSrc}" alt="Video Preview" loading="lazy" onerror="handleThumbError(this, ${d.id}, ${isAudio})" />
           <div class="sq-play-overlay">
             <div class="sq-play-btn">${ICONS.play}</div>
           </div>
@@ -2206,7 +2441,6 @@
       const isLive = ["QUEUED", "FETCHING", "DOWNLOADING"].includes(status);
       const isYt = (d.platform || "").toLowerCase() === "youtube" || isYouTubeUrl(d.url);
 
-      // Keep progress smoothly moving forward without backward jumps when streams switch
       let pct = rawPct;
       if (status === "DOWNLOADING") {
         const prev = state.maxProgressMap[idKey] || 0;
@@ -2219,35 +2453,27 @@
         delete state.maxProgressMap[idKey];
       }
 
-      // Completed → Square Play Preview Card (with inline "Saving to gallery..." bar if active)
+      // Completed → Square Video Preview + Share + Save
       if (isDone) {
         const saving = state.savingTasks[idKey];
         const autoSaved = !saving && state.autoSave && state.savedIds.has(idKey);
         const subClass = saving ? "saving" : (autoSaved ? "saved" : "");
         const subLabel = saving
           ? `Saving to gallery... ${saving.pct}%`
-          : `${escapeHtml(d.platform || "Web")} • ${formatBytes(d.total_bytes)}${autoSaved ? " • Saved to gallery ✓" : " • Tap to Play"}`;
+          : `${escapeHtml(d.platform || "Web")} • ${formatBytes(d.total_bytes)}${autoSaved ? " • Saved ✓" : ""}`;
 
         return `
           <div class="done-row">
-            <div class="done-row-top">
-              ${squarePreviewHTML(d)}
-              <div class="task-info" onclick="openPlayer(${d.id})" style="cursor:pointer;">
-                <div class="task-title">${escapeHtml(d.title || d.platform || "Media")}</div>
-                <div class="task-sub ${subClass}">${subLabel}</div>
-              </div>
-              <div class="task-actions">
-                <button class="mini-btn accent" type="button" title="Save to Gallery" onclick="saveTaskById(${d.id})">${saving ? ICONS.spinner : ICONS.download}</button>
-                <button class="mini-btn" type="button" title="Delete" onclick="deleteTask(${d.id})">✕</button>
-              </div>
+            ${squarePreviewHTML(d)}
+            <div class="task-info" onclick="openPlayer(${d.id})" style="cursor:pointer;">
+              <div class="task-title">${escapeHtml(d.title || d.platform || "Media")}</div>
+              <div class="task-sub ${subClass}">${subLabel}</div>
             </div>
-            ${saving ? `
-              <div class="inline-save-bar">
-                <div class="prog-track">
-                  <div class="prog-fill live" style="width:${Math.max(saving.pct, 4)}%"></div>
-                </div>
-              </div>
-            ` : ""}
+            <div class="task-actions">
+              <button class="mini-btn" type="button" title="Share to Social Media" onclick="shareTaskById(${d.id})">${ICONS.share}</button>
+              <button class="mini-btn accent" type="button" title="Save to Gallery" onclick="saveTaskById(${d.id})">${saving ? ICONS.spinner : ICONS.download}</button>
+              <button class="mini-btn" type="button" title="Delete" onclick="deleteTask(${d.id})">✕</button>
+            </div>
           </div>
         `;
       }
@@ -2258,11 +2484,11 @@
       else if (status === "FETCHING" || status === "QUEUED") badgeText = "…";
 
       let subText = `${d.platform || "Web"} • ${status}`;
-      if (isFailed) subText = d.error || "Download failed";
+      if (isFailed) subText = d.error || "Download failed — tap Refresh";
       else if (status === "DOWNLOADING") {
-        subText = `${formatBytes(d.downloaded_bytes)}${d.total_bytes ? " / " + formatBytes(d.total_bytes) : ""}`;
+        subText = `Download in progress • ${formatBytes(d.downloaded_bytes)}${d.total_bytes ? " / " + formatBytes(d.total_bytes) : ""}`;
       } else if (status === "FETCHING") {
-        subText = `${d.platform || "Web"} • Preparing stream...`;
+        subText = `Download in progress • Preparing ${QUALITY_LABELS[d.quality] || "HD"}...`;
       }
 
       let actions = "";
@@ -2278,10 +2504,6 @@
       }
       actions += `<button class="mini-btn" type="button" title="Delete" onclick="deleteTask(${d.id})">✕</button>`;
 
-      const spdTxt = formatSpeed(d.speed);
-      const etaTxt = formatEta(d.eta);
-      const isIndet = isLive && (status !== "DOWNLOADING" || pct <= 0);
-
       return `
         <div class="task-item ${isLive ? "is-live" : ""}">
           <div class="task-top">
@@ -2291,15 +2513,6 @@
               <div class="task-sub ${isFailed ? "err" : ""}">${escapeHtml(subText)}</div>
             </div>
             <div class="task-actions">${actions}</div>
-          </div>
-          ${isLive ? `
-            <div class="live-meta">
-              <span class="spd">${spdTxt ? spdTxt : "Connecting..."}</span>
-              <span>${pct > 0 ? pct.toFixed(1) + "%" : "Starting..."}${etaTxt ? " • " + etaTxt + " left" : ""}</span>
-            </div>
-          ` : `<div style="height:8px"></div>`}
-          <div class="prog-track">
-            <div class="prog-fill ${isFailed ? "failed" : ""} ${isLive ? "live" : ""} ${isIndet ? "indeterminate" : ""}" style="width:${Math.max(pct, 3)}%"></div>
           </div>
         </div>
       `;
@@ -2322,7 +2535,7 @@
       $("storageLabel").textContent = `${completed.length} files • ${formatBytes(state.storageBytes)}`;
       const libEl = $("libraryList");
       if (!completed.length) {
-        libEl.innerHTML = `<div class="empty-state">Completed files will appear here as square previews.</div>`;
+        libEl.innerHTML = `<div class="empty-state">Completed videos will appear here with video preview & share.</div>`;
         return;
       }
 
@@ -2334,9 +2547,10 @@
             <div class="sq-card-body">
               <div class="sq-card-title" onclick="openPlayer(${d.id})">${escapeHtml(d.title || "Media")}</div>
               <div class="sq-card-foot">
-                <span class="sq-card-size">${saving ? `Saving ${saving.pct}%` : formatBytes(d.total_bytes)}</span>
+                <span class="sq-card-size">${saving ? `${saving.pct}%` : formatBytes(d.total_bytes)}</span>
                 <div class="sq-card-btns">
-                  <button class="mini-btn accent" type="button" title="Save to Gallery" onclick="saveTaskById(${d.id})">${saving ? ICONS.spinner : ICONS.download}</button>
+                  <button class="mini-btn" type="button" title="Share" onclick="shareTaskById(${d.id})">${ICONS.share}</button>
+                  <button class="mini-btn accent" type="button" title="Save" onclick="saveTaskById(${d.id})">${saving ? ICONS.spinner : ICONS.download}</button>
                   <button class="mini-btn" type="button" title="Delete" onclick="deleteTask(${d.id})">✕</button>
                 </div>
               </div>
@@ -2347,9 +2561,12 @@
     }
 
     async function deleteTask(id) {
+      const idKey = String(id);
       try {
-        state.savedIds.delete(String(id));
-        delete state.maxProgressMap[String(id)];
+        state.savedIds.delete(idKey);
+        delete state.maxProgressMap[idKey];
+        blobCache.delete(idKey);
+        frameDataCache.delete(idKey);
         persistSavedIds();
         await fetch(`${apiBase()}/api/delete/${id}?file=true`, { method: "DELETE" });
         refreshDashboard();
@@ -2383,16 +2600,11 @@
 
     function saveSettings() {
       const cUrl = $("cloudUrlInput").value.trim().replace(/\/+$/, "");
-      const lUrl = $("localUrlInput").value.trim().replace(/\/+$/, "");
       if (cUrl) {
         state.cloudUrl = cUrl;
         localStorage.setItem("tl_cloud_url", cUrl);
       }
-      if (lUrl) {
-        state.localUrl = lUrl;
-        localStorage.setItem("tl_local_url", lUrl);
-      }
-      showToast("Settings saved!");
+      showToast("Endpoint saved!");
       pingServer(true);
     }
 
@@ -2408,6 +2620,8 @@
     }
 
     // ---- Event Listeners ----
+    $("refreshAppBtn").addEventListener("click", hardRefreshApp);
+
     $("qualityTrigger").addEventListener("click", (e) => {
       e.stopPropagation();
       toggleQualityMenu();
@@ -2422,6 +2636,14 @@
 
     document.addEventListener("click", (e) => {
       if (!$("qualityDropdown").contains(e.target)) closeQualityMenu();
+    });
+
+    $("playerShareBtn").addEventListener("click", () => {
+      if (state.playerTaskId) {
+        const id = state.playerTaskId;
+        closePlayer();
+        shareTaskById(id);
+      }
     });
 
     $("playerSaveBtn").addEventListener("click", () => {
@@ -2478,13 +2700,6 @@
 
     $("downloadBtn").addEventListener("click", handleDownloadClick);
     $("clearFailedBtn").addEventListener("click", clearFailed);
-
-    $("modePill").addEventListener("click", () => {
-      state.cloudMode = !state.cloudMode;
-      localStorage.setItem("tl_cloud_mode", String(state.cloudMode));
-      applyModeUI();
-      pingServer(true);
-    });
 
     $("autoSaveToggle").addEventListener("click", () => {
       state.autoSave = !state.autoSave;
