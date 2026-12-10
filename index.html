@@ -714,7 +714,7 @@
       border-radius: 8px;
     }
 
-    /* Modals (Player + VidsSave Paste Instruction Popup) */
+    /* Modals (Player + 3s Long-Press-to-Paste Popup) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -795,16 +795,16 @@
       text-decoration: none;
     }
 
-    /* VidsSave Paste Instruction Popup */
-    .vs-popup {
+    /* TurboLoad YouTube 3-Second Paste Popup */
+    .yt-popup {
       width: 100%;
-      max-width: 360px;
+      max-width: 350px;
       background: var(--surface);
-      border: 1px solid rgba(20, 216, 180, 0.42);
+      border: 1px solid rgba(20, 216, 180, 0.45);
       border-radius: 22px;
-      padding: 20px 18px 16px;
+      padding: 22px 18px 18px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
       animation: popIn 0.18s ease-out;
     }
 
@@ -813,50 +813,84 @@
       to { transform: scale(1); opacity: 1; }
     }
 
-    .vs-icon {
-      width: 48px;
-      height: 48px;
+    .yt-pop-icon {
+      width: 50px;
+      height: 50px;
       border-radius: 16px;
       background: var(--accent-soft);
-      border: 1px solid rgba(20, 216, 180, 0.4);
+      border: 1px solid rgba(20, 216, 180, 0.42);
       color: var(--accent);
       display: grid;
       place-items: center;
       margin: 0 auto 12px;
-      font-size: 22px;
     }
 
-    .vs-title {
-      font-size: 17px;
+    .yt-pop-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.3;
+    }
+
+    .yt-pop-badge {
+      display: inline-block;
+      font-size: 11px;
       font-weight: 800;
       color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .vs-msg {
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--text);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
       margin-bottom: 10px;
     }
 
-    .vs-msg strong {
+    .yt-pop-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: -0.2px;
+    }
+
+    .yt-pop-msg {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .yt-pop-msg strong {
       color: var(--accent);
     }
 
-    .vs-timer {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 15px;
+    .yt-bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin-bottom: 8px;
     }
 
-    .vs-actions {
+    .yt-bar-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .yt-pop-timer {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .yt-pop-actions {
       display: flex;
       gap: 8px;
     }
 
-    .vs-btn-cancel {
+    .yt-btn-cancel {
       flex: 1;
       padding: 10px 12px;
       border-radius: 12px;
@@ -868,8 +902,8 @@
       cursor: pointer;
     }
 
-    .vs-btn-open {
-      flex: 1.6;
+    .yt-btn-open {
+      flex: 1.5;
       padding: 10px 12px;
       border-radius: 12px;
       border: none;
@@ -1125,8 +1159,8 @@
 
         <div class="setting-row">
           <div>
-            <div class="setting-label">YouTube VidsSave Bridge</div>
-            <div class="setting-desc">Copies YouTube link & opens VidsSave when you tap Download</div>
+            <div class="setting-label">YouTube Bridge (YTSave)</div>
+            <div class="setting-desc">Copies link, shows 3s paste prompt & opens app.ytsave.to</div>
           </div>
           <div id="bridgeToggle" class="mode-pill on" role="button" tabindex="0">
             <div class="switch-track"><div class="switch-thumb"></div></div>
@@ -1192,16 +1226,22 @@
     </div>
   </div>
 
-  <!-- VidsSave Long-Press Paste Popup -->
-  <div id="vidsSaveModal" class="modal-backdrop">
-    <div class="vs-popup">
-      <div class="vs-icon">⚡</div>
-      <div class="vs-title">Link Copied!</div>
-      <div class="vs-msg">When VidsSave opens, <strong>long-press</strong> the input box and tap <strong>Paste</strong>.</div>
-      <div id="vsCountdownText" class="vs-timer">Opening VidsSave in 2s...</div>
-      <div class="vs-actions">
-        <button class="vs-btn-cancel" type="button" onclick="closeVidsSaveModal()">Cancel</button>
-        <button class="vs-btn-open" type="button" onclick="launchVidsSaveNow(true)">Open VidsSave ↗</button>
+  <!-- TurboLoad 3-Second "Long press to paste" Popup -->
+  <div id="ytSaveModal" class="modal-backdrop">
+    <div class="yt-popup">
+      <div class="yt-pop-icon">
+        <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      </div>
+      <div class="yt-pop-badge">Link Copied ✓</div>
+      <div class="yt-pop-title">Long press to paste</div>
+      <div class="yt-pop-msg">When the input box opens, <strong>long press</strong> inside it and tap <strong>Paste</strong>.</div>
+      <div class="yt-bar-track">
+        <div id="ytBarFill" class="yt-bar-fill"></div>
+      </div>
+      <div id="ytCountdownText" class="yt-pop-timer">Opening download box in 3s...</div>
+      <div class="yt-pop-actions">
+        <button class="yt-btn-cancel" type="button" onclick="closeYtSaveModal()">Cancel</button>
+        <button class="yt-btn-open" type="button" onclick="launchYtSaveNow()">Continue ↗</button>
       </div>
     </div>
   </div>
@@ -1211,7 +1251,7 @@
   <script>
     const DEFAULT_CLOUD_URL = "https://turboload-backend.onrender.com";
     const DEFAULT_LOCAL_URL = "http://127.0.0.1:5000";
-    const VIDSSAVE_URL = "https://vidssave.com/yt-downloader-3bx";
+    const YTSAVE_URL = "https://app.ytsave.to/";
 
     const ICONS = {
       download: `<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -1232,7 +1272,7 @@
     const state = {
       cloudMode: localStorage.getItem("tl_cloud_mode") !== "false",
       autoSave: localStorage.getItem("tl_auto_save") !== "false",
-      vidssaveBridge: localStorage.getItem("tl_vidssave_bridge") !== "false",
+      ytSaveBridge: localStorage.getItem("tl_ytsave_bridge") !== "false",
       autoPaste: localStorage.getItem("tl_auto_paste") !== "false",
       cloudUrl: (localStorage.getItem("tl_cloud_url") || DEFAULT_CLOUD_URL).replace(/\/+$/, ""),
       localUrl: (localStorage.getItem("tl_local_url") || DEFAULT_LOCAL_URL).replace(/\/+$/, ""),
@@ -1245,7 +1285,8 @@
       lastAutoUrl: "",
       receivedViaShare: false,
       pollTimer: null,
-      vsInterval: null,
+      ytInterval: null,
+      ytTimeout: null,
       savedIds: loadSavedIds(),
       seededInitial: localStorage.getItem("tl_saved_seeded") === "true"
     };
@@ -1362,15 +1403,15 @@
       const inputWrap = $("inputWrap");
       const rawVal = $("urlInput").value.trim();
       const validUrl = extractFirstUrl(rawVal);
-      const useVidsSave = state.cloudMode && state.vidssaveBridge && isYouTubeUrl(validUrl);
+      const useYtBridge = state.cloudMode && state.ytSaveBridge && isYouTubeUrl(validUrl);
 
       clearEl.classList.toggle("show", rawVal.length > 0);
       inputWrap.classList.toggle("has-link", !!validUrl);
 
       if (validUrl) {
         const plat = detectPlatformName(validUrl);
-        hintEl.textContent = useVidsSave
-          ? "⚡ YouTube (VidsSave Bridge) ready — tap Download"
+        hintEl.textContent = useYtBridge
+          ? "⚡ YouTube HD ready — tap Download"
           : `✓ ${plat} link ready — tap Download to save to Gallery`;
         hintEl.classList.add("show");
       } else {
@@ -1384,7 +1425,7 @@
         btn.classList.remove("ready-pulse");
         iconEl.innerHTML = ICONS.spinner;
         textEl.textContent = "Downloading...";
-      } else if (useVidsSave) {
+      } else if (useYtBridge) {
         btn.classList.remove("downloading");
         iconEl.innerHTML = ICONS.bolt;
         textEl.textContent = "Download";
@@ -1402,8 +1443,8 @@
       $("autoSaveToggle").classList.toggle("on", state.autoSave);
       $("autoSaveLabel").textContent = state.autoSave ? "ON" : "OFF";
 
-      $("bridgeToggle").classList.toggle("on", state.vidssaveBridge);
-      $("bridgeToggleLabel").textContent = state.vidssaveBridge ? "ON" : "OFF";
+      $("bridgeToggle").classList.toggle("on", state.ytSaveBridge);
+      $("bridgeToggleLabel").textContent = state.ytSaveBridge ? "ON" : "OFF";
 
       $("autoPasteToggle").classList.toggle("on", state.autoPaste);
       $("autoPasteLabel").textContent = state.autoPaste ? "ON" : "OFF";
@@ -1431,50 +1472,65 @@
       }
     }
 
-    // ---- VidsSave Long-Press Paste Popup ----
-    function clearVidsSaveTimers() {
-      if (state.vsInterval) {
-        clearInterval(state.vsInterval);
-        state.vsInterval = null;
+    // ---- 3-Second "Long press to paste" Popup → app.ytsave.to ----
+    function clearYtSaveTimers() {
+      if (state.ytInterval) {
+        clearInterval(state.ytInterval);
+        state.ytInterval = null;
+      }
+      if (state.ytTimeout) {
+        clearTimeout(state.ytTimeout);
+        state.ytTimeout = null;
       }
     }
 
-    function closeVidsSaveModal() {
-      clearVidsSaveTimers();
-      $("vidsSaveModal").classList.remove("open");
+    function closeYtSaveModal() {
+      clearYtSaveTimers();
+      $("ytSaveModal").classList.remove("open");
     }
 
-    function launchVidsSaveNow(fromClick = true) {
-      closeVidsSaveModal();
-      if (fromClick) {
-        const win = window.open(VIDSSAVE_URL, "_blank", "noopener,noreferrer");
-        if (!win) window.location.href = VIDSSAVE_URL;
-      } else {
-        window.location.href = VIDSSAVE_URL;
-      }
+    function launchYtSaveNow() {
+      closeYtSaveModal();
+      window.location.href = YTSAVE_URL;
     }
 
-    async function openVidsSave(url) {
+    async function openYtSave(url) {
       await copyText(url);
-      clearVidsSaveTimers();
+      clearYtSaveTimers();
 
-      let sec = 2;
-      $("vsCountdownText").textContent = `Opening VidsSave in ${sec}s...`;
-      $("vidsSaveModal").classList.add("open");
+      const bar = $("ytBarFill");
+      bar.style.transition = "none";
+      bar.style.width = "100%";
 
-      state.vsInterval = setInterval(() => {
+      let sec = 3;
+      $("ytCountdownText").textContent = `Opening download box in ${sec}s...`;
+      $("ytSaveModal").classList.add("open");
+
+      // Animate progress bar smoothly over 3 seconds
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          bar.style.transition = "width 3s linear";
+          bar.style.width = "0%";
+        });
+      });
+
+      state.ytInterval = setInterval(() => {
         sec -= 1;
         if (sec > 0) {
-          $("vsCountdownText").textContent = `Opening VidsSave in ${sec}s...`;
+          $("ytCountdownText").textContent = `Opening download box in ${sec}s...`;
         } else {
-          launchVidsSaveNow(false);
+          $("ytCountdownText").textContent = "Opening now...";
         }
       }, 1000);
+
+      state.ytTimeout = setTimeout(() => {
+        launchYtSaveNow();
+      }, 3000);
     }
 
-    function openVidsSaveById(taskId) {
+    function openYtSaveById(taskId) {
       const found = state.downloads.find((d) => String(d.id) === String(taskId));
-      if (found && found.url) openVidsSave(found.url);
+      if (found && found.url) openYtSave(found.url);
     }
 
     // ---- Auto-Save Completed Files to Phone Gallery / Downloads ----
@@ -1713,11 +1769,11 @@
         return;
       }
 
-      if (state.cloudMode && state.vidssaveBridge && isYouTubeUrl(url)) {
+      if (state.cloudMode && state.ytSaveBridge && isYouTubeUrl(url)) {
         $("urlInput").value = "";
         state.receivedViaShare = false;
         updateButtonUI();
-        await openVidsSave(url);
+        await openYtSave(url);
         return;
       }
 
@@ -1819,7 +1875,7 @@
       let actions = "";
       if (isFailed) {
         if (isYt) {
-          actions += `<button class="mini-btn accent" type="button" title="Open in VidsSave" onclick="openVidsSaveById(${d.id})">⚡</button>`;
+          actions += `<button class="mini-btn accent" type="button" title="Open YouTube Bridge" onclick="openYtSaveById(${d.id})">⚡</button>`;
         }
         actions += `<button class="mini-btn accent" type="button" title="Retry" onclick="taskAction('retry', ${d.id})">↻</button>`;
       } else if (status === "PAUSED") {
@@ -2027,10 +2083,10 @@
     });
 
     $("bridgeToggle").addEventListener("click", () => {
-      state.vidssaveBridge = !state.vidssaveBridge;
-      localStorage.setItem("tl_vidssave_bridge", String(state.vidssaveBridge));
+      state.ytSaveBridge = !state.ytSaveBridge;
+      localStorage.setItem("tl_ytsave_bridge", String(state.ytSaveBridge));
       applyModeUI();
-      showToast(state.vidssaveBridge ? "VidsSave Bridge ON" : "VidsSave Bridge OFF");
+      showToast(state.ytSaveBridge ? "YouTube Bridge ON" : "YouTube Bridge OFF");
     });
 
     $("autoPasteToggle").addEventListener("click", () => {
@@ -2053,8 +2109,8 @@
       if (e.target === $("playerModal")) closePlayer();
     });
 
-    $("vidsSaveModal").addEventListener("click", (e) => {
-      if (e.target === $("vidsSaveModal")) closeVidsSaveModal();
+    $("ytSaveModal").addEventListener("click", (e) => {
+      if (e.target === $("ytSaveModal")) closeYtSaveModal();
     });
 
     window.addEventListener("popstate", checkSharedUrl);
@@ -2064,7 +2120,7 @@
     });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
-        closeVidsSaveModal();
+        closeYtSaveModal();
       } else if (!checkSharedUrl()) {
         tryAutoPaste();
       }
