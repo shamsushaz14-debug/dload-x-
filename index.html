@@ -3,65 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#191919" />
+  <meta name="theme-color" content="#0d0d0f" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>TurboLoad</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://app.ytsave.to" />
   <style>
-    /* Dark Mode — Native Android Material Palette */
+    /* Dark Mode — Screenshot Exact Palette */
     :root {
-      --bg: #191919;
-      --topbar: #212121;
-      --surface: #242424;
-      --surface-2: #2f2f2f;
-      --input-bg: #363636;
-      --tile-bg: #2a2a2a;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.13);
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --accent: #d90a1c;
+      --bg: #0d0d0f;
+      --topbar: #0d0d0f;
+      --surface: #18181b;
+      --surface-2: #222226;
+      --input-bg: #1c1c20;
+      --tile-bg: #1e1e22;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-soft: rgba(255, 255, 255, 0.07);
+      --text: #ffffff;
+      --text-soft: #d4d4d8;
+      --muted: #8e8e98;
+      --accent: #e50914;
       --accent-red: #D60117;
-      --accent-dark: #b50817;
-      --accent-soft: rgba(214, 1, 23, 0.15);
-      --accent-border: rgba(214, 1, 23, 0.38);
+      --accent-bright: #ff1e2d;
+      --accent-dark: #b80614;
+      --accent-soft: rgba(214, 1, 23, 0.16);
+      --accent-border: rgba(214, 1, 23, 0.55);
       --accent-ink: #ffffff;
       --ok: #34c77b;
-      --ok-soft: rgba(52, 199, 123, 0.14);
-      --danger: #ef5350;
-      --danger-soft: rgba(239, 83, 80, 0.16);
-      --danger-border: rgba(239, 83, 80, 0.36);
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
-      --sheet-shadow: 0 -10px 36px rgba(0, 0, 0, 0.55);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --danger-border: rgba(239, 68, 68, 0.4);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+      --sheet-shadow: 0 -10px 38px rgba(0, 0, 0, 0.7);
       --nav-h: 72px;
     }
 
-    /* Light Mode — Native Android Material Palette */
+    /* Light Mode Option (Toggleable in Settings) */
     [data-theme="light"] {
-      --bg: #ffffff;
-      --topbar: #fafafa;
-      --surface: #f4f5f6;
-      --surface-2: #e9ebee;
+      --bg: #f4f5f7;
+      --topbar: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #eceef2;
       --input-bg: #ffffff;
-      --tile-bg: #ffffff;
-      --border: rgba(0, 0, 0, 0.08);
-      --border-strong: rgba(0, 0, 0, 0.13);
-      --text: #18181b;
-      --muted: #666b73;
+      --tile-bg: #f8f9fb;
+      --border: rgba(0, 0, 0, 0.09);
+      --border-soft: rgba(0, 0, 0, 0.06);
+      --text: #141418;
+      --text-soft: #3f3f46;
+      --muted: #6b7280;
       --accent: #d90a1c;
       --accent-red: #D60117;
-      --accent-dark: #b50817;
+      --accent-bright: #ef1426;
+      --accent-dark: #b20716;
       --accent-soft: rgba(214, 1, 23, 0.1);
-      --accent-border: rgba(214, 1, 23, 0.28);
+      --accent-border: rgba(214, 1, 23, 0.35);
       --accent-ink: #ffffff;
       --ok: #1f9d5c;
-      --ok-soft: rgba(31, 157, 92, 0.12);
       --danger: #d90a1c;
       --danger-soft: rgba(217, 10, 28, 0.1);
-      --danger-border: rgba(217, 10, 28, 0.28);
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      --danger-border: rgba(217, 10, 28, 0.3);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
       --sheet-shadow: 0 -8px 28px rgba(0, 0, 0, 0.14);
     }
 
@@ -81,31 +83,28 @@
     body {
       font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       min-height: 100vh;
-      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 22px);
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 24px);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       user-select: none;
     }
 
-    input, textarea {
-      user-select: text;
-    }
+    input, textarea { user-select: text; }
 
-    /* Android Top App Bar */
+    /* Top Header */
     .topbar-wrap {
       background: var(--topbar);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
       position: sticky;
       top: 0;
       z-index: 35;
       padding-top: env(safe-area-inset-top, 0px);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
     }
 
     .topbar {
       max-width: 520px;
       margin: 0 auto;
-      height: 58px;
+      height: 64px;
       padding: 0 16px;
       display: flex;
       align-items: center;
@@ -115,52 +114,55 @@
     .app {
       max-width: 520px;
       margin: 0 auto;
-      padding: 14px 14px 24px;
+      padding: 12px 14px 20px;
+      min-height: calc(100vh - 64px - var(--nav-h));
+      touch-action: pan-y;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(214, 1, 23, 0.24), rgba(214, 1, 23, 0.1));
-      border: 1px solid var(--accent-border);
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(214, 1, 23, 0.28), rgba(110, 5, 14, 0.38));
+      border: 1px solid rgba(214, 1, 23, 0.45);
+      box-shadow: 0 4px 14px rgba(214, 1, 23, 0.22);
       display: grid;
       place-items: center;
-      color: var(--accent-red);
+      color: #ff2b3a;
     }
 
     .brand svg {
-      width: 19px;
-      height: 19px;
+      width: 21px;
+      height: 21px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2.6;
+      stroke-width: 2.5;
     }
 
     .brand-text {
       display: flex;
       flex-direction: column;
-      line-height: 1.05;
+      line-height: 1.08;
     }
 
     .brand-name {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.3px;
       color: var(--text);
     }
 
     .brand-sub {
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 600;
       color: var(--muted);
-      letter-spacing: 0.4px;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
       margin-top: 2px;
     }
@@ -168,24 +170,25 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
-    /* #D60117 Transparent Refresh Button */
+    /* #D60117 Transparent Pill Refresh Button */
     .refresh-btn {
       height: 38px;
-      padding: 0 13px;
+      padding: 0 14px;
       border-radius: 999px;
       background: rgba(214, 1, 23, 0.14);
-      border: 1px solid rgba(214, 1, 23, 0.48);
-      color: #D60117;
-      font-size: 12.5px;
-      font-weight: 800;
+      border: 1px solid rgba(214, 1, 23, 0.58);
+      color: #e62e3d;
+      font-size: 13px;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       cursor: pointer;
+      box-shadow: 0 0 12px rgba(214, 1, 23, 0.14);
       transition: transform 0.12s, background 0.2s;
     }
 
@@ -199,7 +202,7 @@
       height: 15px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2.5;
+      stroke-width: 2.4;
     }
 
     .icon-btn {
@@ -215,81 +218,28 @@
       transition: transform 0.12s, background 0.2s;
     }
 
-    .icon-btn:active {
-      transform: scale(0.92);
-      background: var(--surface-2);
-    }
+    .icon-btn:active { transform: scale(0.92); background: var(--surface-2); }
 
     .icon-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2.1;
+      stroke-width: 1.9;
     }
 
-    .mode-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 10px 5px 6px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .mode-pill.on {
-      border-color: var(--accent-border);
-      background: var(--accent-soft);
-    }
-
-    .switch-track {
-      width: 34px;
-      height: 20px;
-      border-radius: 999px;
-      background: var(--input-bg);
-      position: relative;
-      transition: background 0.2s;
-    }
-
-    .mode-pill.on .switch-track { background: var(--accent); }
-
-    .switch-thumb {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #ffffff;
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      transition: transform 0.2s;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-    }
-
-    .mode-pill.on .switch-thumb { transform: translateX(14px); }
-
-    .mode-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--muted);
-      min-width: 24px;
-    }
-
-    .mode-pill.on .mode-label { color: var(--accent); }
-
+    /* Server Warning Banner */
     .server-banner {
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 14px;
+      padding: 10px 14px;
       margin-bottom: 12px;
-      border-radius: 16px;
+      border-radius: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text);
     }
@@ -301,41 +251,107 @@
       border-color: var(--danger-border);
     }
 
-    /* Native Android Surface Card */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 15px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
+    /* Hero Rocket Promo Banner */
+    .hero-banner {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 82% 52%, rgba(214, 1, 23, 0.42) 0%, rgba(45, 7, 11, 0.85) 38%, #0a0a0c 78%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 16px 16px 15px;
+      margin-bottom: 13px;
+      min-height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
 
+    .hero-beams {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 65%;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .hero-title span {
+      color: #ff1e2d;
+      text-shadow: 0 0 16px rgba(255, 30, 45, 0.45);
+    }
+
+    .hero-sub {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #d4d4d8;
+      margin-bottom: 11px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(15, 15, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e4e4e7;
+      white-space: nowrap;
+    }
+
+    .hero-rocket {
+      position: absolute;
+      right: 4px;
+      bottom: -4px;
+      width: 148px;
+      height: 122px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Link Paste Input Bar */
     .input-wrap {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 9px;
       background: var(--input-bg);
-      border: 1.5px solid var(--border);
-      border-radius: 15px;
-      padding: 6px 6px 6px 13px;
-      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 8px 8px 14px;
+      margin-bottom: 11px;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .input-wrap:focus-within,
     .input-wrap.has-link {
       border-color: var(--accent-border);
-      box-shadow: 0 0 0 3px rgba(214, 1, 23, 0.1);
+      box-shadow: 0 0 0 2px rgba(214, 1, 23, 0.15);
     }
 
     .input-link-icon {
-      width: 17px;
-      height: 17px;
-      stroke: var(--muted);
+      width: 22px;
+      height: 22px;
+      stroke: var(--text);
       fill: none;
-      stroke-width: 2;
+      stroke-width: 2.1;
       flex-shrink: 0;
+      opacity: 0.9;
     }
 
     .url-input {
@@ -344,18 +360,18 @@
       border: none;
       outline: none;
       color: var(--text);
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 500;
       min-width: 0;
-      height: 32px;
+      height: 36px;
     }
 
     .url-input::placeholder { color: var(--muted); }
 
     .clear-input-btn {
       display: none;
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: none;
       background: var(--surface-2);
@@ -369,15 +385,15 @@
     .clear-input-btn.show { display: grid; place-items: center; }
 
     .paste-btn {
-      height: 32px;
-      padding: 0 12px;
+      height: 34px;
+      padding: 0 14px;
       border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
+      border: 1px solid var(--border);
+      background: var(--bg);
       color: var(--text);
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       cursor: pointer;
       flex-shrink: 0;
       transition: transform 0.1s;
@@ -390,155 +406,35 @@
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      color: var(--accent);
-      margin: -4px 0 11px 4px;
+      color: #ff3b47;
+      margin: -4px 0 10px 6px;
       font-weight: 700;
     }
 
     .platform-hint.show { display: flex; }
 
-    /* Larger Download Progress Bar Placed Directly Below Link Paste Box */
-    .top-live-bar {
-      display: none;
-      background: rgba(214, 1, 23, 0.08);
-      border: 1.5px solid rgba(214, 1, 23, 0.36);
-      border-radius: 16px;
-      padding: 14px 14px 13px;
-      margin: 0 0 13px;
-    }
-
-    .top-live-bar.show { display: block; }
-
-    .top-live-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 11px;
-    }
-
-    .top-live-title {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--text);
-      min-width: 0;
-    }
-
-    /* Enlarged downloadStatusText */
-    #downloadStatusText {
-      font-size: 19.5px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      line-height: 1.15;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .top-live-pct {
-      color: #D60117;
-      font-weight: 900;
-      font-size: 17px;
-      flex-shrink: 0;
-    }
-
-    .top-live-sub {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12.5px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-top: 9px;
-    }
-
-    .top-live-sub span:first-child {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .top-live-sub span:last-child {
-      flex-shrink: 0;
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    /* Larger & Thicker #D60117 Transparent Download Progress Bar */
-    .prog-track {
-      height: 18px;
-      border-radius: 999px;
-      background: rgba(214, 1, 23, 0.14);
-      border: 1.5px solid rgba(214, 1, 23, 0.34);
-      overflow: hidden;
-      position: relative;
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
-    }
-
-    .prog-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(214, 1, 23, 0.52), rgba(214, 1, 23, 0.8));
-      transition: width 0.28s linear;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .prog-fill.live::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
-      animation: shimmer 1.15s infinite;
-    }
-
-    .prog-fill.indeterminate {
-      width: 40% !important;
-      animation: slideBar 1.15s ease-in-out infinite;
-    }
-
-    .prog-fill.failed {
-      background: rgba(214, 1, 23, 0.8);
-      width: 100% !important;
-    }
-
-    @keyframes shimmer {
-      from { transform: translateX(-100%); }
-      to { transform: translateX(100%); }
-    }
-
-    @keyframes slideBar {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(265%); }
-    }
-
-    /* Action Row: Compact Vertical Quality Dropdown + Primary Material Button */
+    /* Action Row: Quality/Resolution Box + Glowing Red Download Button */
     .action-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
       gap: 10px;
+      margin-bottom: 13px;
     }
 
     .q-dropdown {
       position: relative;
-      flex-shrink: 0;
+      min-width: 0;
     }
 
     .q-trigger {
-      min-width: 122px;
-      height: 46px;
-      padding: 0 13px;
-      border-radius: 14px;
-      border: 1px solid var(--border-strong);
+      width: 100%;
+      height: 54px;
+      padding: 0 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
       background: var(--input-bg);
       color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
@@ -546,55 +442,82 @@
       transition: border-color 0.2s, background 0.2s, transform 0.1s;
     }
 
-    .q-trigger:active { transform: scale(0.97); }
+    .q-trigger:active { transform: scale(0.98); }
 
     .q-dropdown.open .q-trigger {
       border-color: var(--accent-border);
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--surface-2);
     }
 
     .q-trigger-left {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 10px;
+      min-width: 0;
     }
 
-    .q-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
+    .q-gem {
+      width: 21px;
+      height: 21px;
+      stroke: var(--text);
+      fill: none;
+      stroke-width: 1.9;
+      flex-shrink: 0;
+    }
+
+    .q-labels {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      line-height: 1.2;
+    }
+
+    .q-sublabel {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .q-mainlabel {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     .q-chevron {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
+      width: 16px;
+      height: 16px;
+      stroke: var(--text-soft);
       fill: none;
       stroke-width: 2.3;
+      flex-shrink: 0;
       transition: transform 0.18s;
     }
 
-    .q-dropdown.open .q-chevron {
-      transform: rotate(180deg);
-    }
+    .q-dropdown.open .q-chevron { transform: rotate(180deg); }
 
-    /* Compact Vertical Quality Menu Dropping Downward */
+    /* Compact Vertical Quality Dropdown */
     .q-menu {
       position: absolute;
       top: calc(100% + 7px);
       left: 0;
-      width: 170px;
+      width: 100%;
+      min-width: 190px;
       background: var(--surface);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 6px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
       display: none;
       flex-direction: column;
       gap: 3px;
-      z-index: 70;
+      z-index: 75;
       animation: dropDown 0.14s ease-out;
     }
 
@@ -629,29 +552,29 @@
 
     .q-opt.active {
       background: var(--accent-soft);
-      color: var(--accent);
+      color: #ff3b47;
     }
 
-    .q-opt.active .q-opt-tag { color: var(--accent); }
+    .q-opt.active .q-opt-tag { color: #ff3b47; }
 
     .dl-btn {
-      flex: 1;
-      height: 46px;
-      padding: 0 20px;
-      border-radius: 14px;
-      border: 1px solid transparent;
-      background: linear-gradient(180deg, #e31224, #c80818);
-      color: var(--accent-ink);
-      font-size: 15px;
+      width: 100%;
+      height: 54px;
+      padding: 0 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 95, 105, 0.35);
+      background: linear-gradient(180deg, #f21227 0%, #c80014 100%);
+      color: #ffffff;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: 0.2px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       cursor: pointer;
-      box-shadow: 0 5px 16px rgba(217, 10, 28, 0.32);
-      transition: transform 0.12s, background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 22px rgba(229, 9, 20, 0.42);
+      transition: transform 0.12s, background 0.2s, box-shadow 0.2s;
     }
 
     .dl-btn:active {
@@ -664,20 +587,20 @@
     }
 
     @keyframes readyPulse {
-      0%, 100% { box-shadow: 0 5px 16px rgba(217, 10, 28, 0.32); }
-      50% { box-shadow: 0 0 0 8px rgba(217, 10, 28, 0.22); }
+      0%, 100% { box-shadow: 0 6px 22px rgba(229, 9, 20, 0.42); }
+      50% { box-shadow: 0 0 0 8px rgba(229, 9, 20, 0.28); }
     }
 
     .dl-btn.downloading {
       background: var(--accent-soft);
-      color: var(--accent);
+      color: #ff3b47;
       border-color: var(--accent-border);
       box-shadow: none;
     }
 
     .dl-btn svg {
-      width: 17px;
-      height: 17px;
+      width: 20px;
+      height: 20px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2.4;
@@ -687,49 +610,68 @@
     .spin { animation: spin 0.85s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Compact Material Stats Row */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-      margin-bottom: 14px;
-    }
-
-    .stat-box {
+    /* Section Card (Ongoing Downloads / Recent Activity / All Downloads) */
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 12px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+      padding: 14px;
+      margin-bottom: 13px;
     }
 
-    .stat-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .stat-val { font-size: 22px; font-weight: 800; color: var(--text); line-height: 1.1; }
-    .stat-val.active { color: var(--accent); }
-    .stat-val.failed { color: var(--danger); }
-
-    .sec-head {
+    .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding-bottom: 11px;
       margin-bottom: 12px;
-      padding: 0 2px;
+      border-bottom: 1px solid var(--border-soft);
     }
 
-    .sec-title {
+    .card-head-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-size: 16px;
       font-weight: 800;
-      letter-spacing: -0.2px;
+      color: var(--text);
+    }
+
+    .head-icon-red {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      color: #e5202e;
+      flex-shrink: 0;
+    }
+
+    .head-icon-red svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+    }
+
+    .view-all-btn {
+      background: none;
+      border: none;
+      color: #e62e3d;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .view-all-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--text);
+      fill: none;
+      stroke-width: 2.5;
     }
 
     .count-chip {
@@ -742,187 +684,341 @@
       border-radius: 999px;
     }
 
-    .live-speed-pill {
-      display: none;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .live-speed-pill.show { display: inline-block; }
-
-    .text-btn {
-      background: none;
-      border: none;
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 4px 6px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .text-btn:active { background: var(--accent-soft); }
-
-    .task-list {
+    /* Ongoing Download Row (Exact Screenshot Layout) */
+    .ongoing-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 28px 14px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    /* Active & Failed Card */
-    .task-item {
-      background: var(--tile-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .task-item.is-live { border-color: var(--accent-border); }
-
-    .task-top {
+    .ongoing-item {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
     }
 
-    .task-badge {
-      width: 44px;
-      height: 44px;
+    .og-thumb {
+      position: relative;
+      width: 78px;
+      height: 78px;
       border-radius: 13px;
-      border: 1.8px solid var(--accent);
-      background: var(--accent-soft);
+      overflow: hidden;
+      background: linear-gradient(135deg, #25252b, #141418);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
       display: grid;
       place-items: center;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent);
-      flex-shrink: 0;
+      color: var(--muted);
     }
 
-    .task-badge.failed {
-      border-color: var(--danger);
-      background: var(--danger-soft);
-      color: var(--danger);
+    .og-thumb img,
+    .og-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .task-info { flex: 1; min-width: 0; }
-
-    .task-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-bottom: 4px;
-      color: var(--text);
-    }
-
-    .task-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: nowrap;
-      overflow: hidden;
-    }
-
-    .plat-tag {
-      font-size: 10px;
+    .og-res-badge {
+      position: absolute;
+      left: 5px;
+      bottom: 5px;
+      background: #e50914;
+      color: #ffffff;
+      font-size: 9.5px;
       font-weight: 800;
       padding: 2px 6px;
-      border-radius: 6px;
-      background: var(--surface-2);
-      color: var(--muted);
-      flex-shrink: 0;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
     }
 
-    .task-sub {
-      font-size: 11.5px;
-      color: var(--muted);
+    .og-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .og-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      font-weight: 500;
     }
 
-    .task-sub.err { color: var(--danger); }
-    .task-sub.saved { color: var(--ok); }
-    .task-sub.saving { color: var(--accent); font-weight: 700; }
+    .og-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-    .task-actions {
+    .og-sub .vid-ic {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      background: rgba(214, 1, 23, 0.22);
+      color: #ff2b3a;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .og-prog-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 2px;
+    }
+
+    .prog-track {
+      flex: 1;
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      position: relative;
+    }
+
+    [data-theme="light"] .prog-track {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #c70615, #f2172a);
+      transition: width 0.28s linear;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prog-fill.live::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      animation: shimmer 1.2s infinite;
+    }
+
+    .prog-fill.indeterminate {
+      width: 40% !important;
+      animation: slideBar 1.15s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(100%); }
+    }
+
+    @keyframes slideBar {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
+    }
+
+    .og-pct {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      min-width: 34px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .og-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-soft);
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    .og-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .og-meta-sep {
+      color: var(--muted);
+      opacity: 0.5;
+    }
+
+    .og-controls {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
 
-    .mini-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
+    .circle-btn {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--text);
       display: grid;
       place-items: center;
       cursor: pointer;
-      text-decoration: none;
       transition: transform 0.1s, background 0.15s;
     }
 
-    .mini-btn:active { transform: scale(0.92); background: var(--surface-2); }
+    .circle-btn:active { transform: scale(0.9); }
 
-    .mini-btn.accent {
-      color: var(--accent);
-      border-color: var(--accent-border);
-      background: var(--accent-soft);
+    .circle-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.3;
     }
 
-    .mini-btn svg {
+    .ongoing-idle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 2px 2px;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    /* 3 Stats Boxes */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .stat-val.red { color: #e5202e; }
+
+    /* Recent Activity Row */
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .activity-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .status-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e50914;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(229, 9, 20, 0.35);
+    }
+
+    .status-circle.failed {
+      background: rgba(239, 68, 68, 0.18);
+      color: #ef4444;
+      border: 1.5px solid #ef4444;
+      box-shadow: none;
+    }
+
+    .status-circle svg {
       width: 15px;
       height: 15px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2.2;
+      stroke-width: 2.8;
     }
 
-    /* Completed Square Actual Thumbnail Preview Card */
-    .done-row {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      background: var(--tile-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px;
-      transition: border-color 0.2s;
+    .act-info {
+      flex: 1;
+      min-width: 0;
     }
 
-    .done-row:active { border-color: var(--border-strong); }
+    .act-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
 
+    .act-sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .act-time {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Square Actual Thumbnail with Clean White Play Icon (No Red Circle) */
     .sq-preview {
       position: relative;
-      width: 72px;
-      height: 72px;
+      width: 58px;
+      height: 58px;
       aspect-ratio: 1 / 1;
-      border-radius: 13px;
+      border-radius: 12px;
       overflow: hidden;
       background: var(--surface-2);
       border: 1px solid var(--border);
       flex-shrink: 0;
       cursor: pointer;
+    }
+
+    .sq-preview.lg {
+      width: 70px;
+      height: 70px;
     }
 
     .sq-preview img,
@@ -945,45 +1041,131 @@
     .sq-play-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.22);
+      background: rgba(0, 0, 0, 0.2);
       display: grid;
       place-items: center;
-      transition: background 0.2s;
     }
 
-    .sq-preview:active .sq-play-overlay { background: rgba(0, 0, 0, 0.44); }
-
-    /* Clean Play Icon Only — No Red Circle */
     .sq-play-btn {
       background: transparent;
       border: none;
-      box-shadow: none;
       color: #ffffff;
       display: grid;
       place-items: center;
     }
 
     .sq-play-btn svg {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       fill: currentColor;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.78));
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
     }
 
     .sq-badge {
       position: absolute;
-      bottom: 4px;
-      right: 4px;
-      font-size: 9px;
+      bottom: 3px;
+      right: 3px;
+      font-size: 8.5px;
       font-weight: 800;
-      padding: 2px 5px;
-      border-radius: 6px;
-      background: rgba(15, 15, 15, 0.84);
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(10, 10, 12, 0.82);
       color: #ffffff;
-      letter-spacing: 0.3px;
     }
 
-    /* 2-Column Square Video Preview Grid (Library) */
+    /* Full Downloads Tab Cards */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .done-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--tile-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 10px;
+    }
+
+    .task-info { flex: 1; min-width: 0; }
+
+    .task-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+
+    .task-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .plat-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .task-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .task-sub.saved { color: var(--ok); }
+    .task-sub.err { color: var(--danger); }
+
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      width: 33px;
+      height: 33px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .mini-btn:active { transform: scale(0.92); }
+
+    .mini-btn.accent {
+      color: #ff3b47;
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .mini-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+    }
+
+    /* 2-Column Square Grid (Library) */
     .sq-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -992,8 +1174,8 @@
 
     .sq-card {
       background: var(--tile-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -1004,13 +1186,10 @@
       height: auto;
       border-radius: 0;
       border: none;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
     }
 
-    .sq-card .sq-play-btn svg {
-      width: 34px;
-      height: 34px;
-    }
+    .sq-card .sq-play-btn svg { width: 32px; height: 32px; }
 
     .sq-card-body {
       padding: 10px;
@@ -1038,31 +1217,242 @@
       font-size: 10.5px;
       color: var(--muted);
       font-weight: 600;
-      white-space: nowrap;
     }
 
-    .sq-card-btns {
+    .sq-card-btns { display: flex; gap: 4px; }
+    .sq-card-btns .mini-btn { width: 28px; height: 28px; border-radius: 8px; }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Settings Controls */
+    .setting-row {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .setting-row:last-child { border-bottom: none; }
+    .setting-label { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .setting-desc { font-size: 12px; color: var(--muted); }
+
+    .mode-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px 5px 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .mode-pill.on {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .switch-track {
+      width: 34px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--bg);
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .mode-pill.on .switch-track { background: var(--accent); }
+
+    .switch-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s;
+    }
+
+    .mode-pill.on .switch-thumb { transform: translateX(14px); }
+
+    .mode-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .mode-pill.on .mode-label { color: #ff3b47; }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 0 6px;
+    }
+
+    .text-field {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .sec-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 13px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: #ff3b47;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    /* Swipeable Views Stage */
+    .views-stage {
+      position: relative;
+      overflow-x: clip;
+    }
+
+    .view {
+      display: none;
+      will-change: transform, opacity;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .view.slide-from-right {
+      animation: slideFromRight 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .view.slide-from-left {
+      animation: slideFromLeft 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideFromRight {
+      from { opacity: 0.45; transform: translateX(36px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideFromLeft {
+      from { opacity: 0.45; transform: translateX(-36px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Floating Rounded Bottom Navigation Bar with Sliding Red Indicator */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      justify-content: center;
+      padding: 0 12px;
+      z-index: 45;
+      pointer-events: none;
+    }
+
+    .bottom-nav-inner {
+      position: relative;
+      width: 100%;
+      max-width: 496px;
+      height: 64px;
+      background: rgba(24, 24, 28, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 0 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      pointer-events: auto;
+      overflow: hidden;
+    }
+
+    [data-theme="light"] .bottom-nav-inner {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-indicator {
+      position: absolute;
+      left: 6px;
+      bottom: 0;
+      width: calc((100% - 12px) / 4);
+      height: 3.5px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-indicator::after {
+      content: "";
+      width: 68%;
+      height: 100%;
+      border-radius: 999px 999px 0 0;
+      background: #e50914;
+      box-shadow: 0 0 12px rgba(229, 9, 20, 0.85);
+    }
+
+    .nav-item {
+      position: relative;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.18s;
     }
 
-    .sq-card-btns .mini-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+    .nav-item svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
     }
 
-    /* Android Native Bottom-Sheet Modals */
+    .nav-item.active {
+      color: #e62e3d;
+      font-weight: 700;
+    }
+
+    /* Bottom-Sheet Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.76);
       backdrop-filter: blur(5px);
       display: none;
       align-items: flex-end;
       justify-content: center;
       z-index: 110;
-      padding: 0;
     }
 
     .modal-backdrop.open { display: flex; }
@@ -1071,17 +1461,18 @@
       width: 40px;
       height: 4px;
       border-radius: 999px;
-      background: var(--border-strong);
+      background: rgba(255, 255, 255, 0.2);
       margin: 0 auto 12px;
     }
 
-    .player-sheet {
+    .player-sheet,
+    .yt-popup {
       width: 100%;
       max-width: 520px;
       background: var(--surface);
-      border-top: 1px solid var(--border-strong);
+      border-top: 1px solid var(--border);
       border-radius: 26px 26px 0 0;
-      padding: 10px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      padding: 12px 18px calc(22px + env(safe-area-inset-bottom, 0px));
       box-shadow: var(--sheet-shadow);
       animation: sheetUp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
@@ -1112,7 +1503,7 @@
       width: 100%;
       border-radius: 16px;
       overflow: hidden;
-      background: #0b0b0b;
+      background: #08080a;
       margin-bottom: 14px;
       display: flex;
       align-items: center;
@@ -1120,30 +1511,18 @@
       min-height: 190px;
     }
 
-    .player-box video {
-      width: 100%;
-      max-height: 58vh;
-      display: block;
-    }
+    .player-box video { width: 100%; max-height: 58vh; display: block; }
+    .player-box audio { width: 100%; margin: 26px 14px; }
 
-    .player-box audio {
-      width: 100%;
-      margin: 26px 14px;
-    }
-
-    .player-foot {
-      display: flex;
-      gap: 10px;
-    }
+    .player-foot { display: flex; gap: 10px; }
 
     .player-btn-secondary {
       flex: 1;
       height: 46px;
-      padding: 0 12px;
       border-radius: 14px;
       border: 1px solid var(--accent-border);
       background: var(--accent-soft);
-      color: var(--accent);
+      color: #ff3b47;
       font-size: 14px;
       font-weight: 800;
       display: inline-flex;
@@ -1156,28 +1535,20 @@
     .player-save-btn {
       flex: 1.3;
       height: 46px;
-      padding: 0 14px;
       border-radius: 14px;
       border: none;
-      background: var(--accent);
-      color: var(--accent-ink);
+      background: linear-gradient(180deg, #f21227, #c80014);
+      color: #ffffff;
       font-size: 14px;
       font-weight: 800;
-      text-align: center;
       cursor: pointer;
     }
 
-    /* Clean Auto-Redirect "Long press to paste" Bottom Sheet (No Copied Badge / No Buttons) */
+    /* Clean "Long press to paste" Sheet */
     .yt-popup {
-      width: 100%;
-      max-width: 520px;
-      background: var(--surface);
-      border-top: 1px solid var(--accent-border);
-      border-radius: 26px 26px 0 0;
-      padding: 12px 22px calc(26px + env(safe-area-inset-bottom, 0px));
+      border-top-color: var(--accent-border);
       text-align: center;
-      box-shadow: var(--sheet-shadow);
-      animation: sheetUp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      padding: 12px 22px calc(26px + env(safe-area-inset-bottom, 0px));
     }
 
     .yt-pop-icon {
@@ -1186,41 +1557,21 @@
       border-radius: 16px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      color: var(--accent);
+      color: #ff2b3a;
       display: grid;
       place-items: center;
       margin: 4px auto 14px;
     }
 
-    .yt-pop-icon svg {
-      width: 24px;
-      height: 24px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.3;
-    }
-
-    .yt-pop-title {
-      font-size: 21px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 7px;
-      letter-spacing: -0.2px;
-    }
-
-    .yt-pop-msg {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .yt-pop-msg strong { color: var(--accent); }
+    .yt-pop-icon svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.3; }
+    .yt-pop-title { font-size: 21px; font-weight: 800; color: var(--text); margin-bottom: 7px; }
+    .yt-pop-msg { font-size: 13.5px; line-height: 1.5; color: var(--muted); margin-bottom: 18px; }
+    .yt-pop-msg strong { color: #ff3b47; }
 
     .yt-bar-track {
       height: 10px;
       border-radius: 999px;
-      background: rgba(214, 1, 23, 0.14);
+      background: rgba(214, 1, 23, 0.16);
       overflow: hidden;
       margin-bottom: 10px;
     }
@@ -1229,144 +1580,21 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: rgba(214, 1, 23, 0.75);
+      background: linear-gradient(90deg, #c80014, #ff1e2d);
       transition: width 0.35s ease;
     }
 
-    .yt-pop-timer {
-      font-size: 12.5px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .view { display: none; }
-    .view.active { display: block; animation: viewFade 0.14s ease-out; }
-
-    @keyframes viewFade {
-      from { opacity: 0.6; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .setting-row:last-child { border-bottom: none; }
-
-    .setting-label { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
-    .setting-desc { font-size: 12px; color: var(--muted); }
-
-    .field-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin: 12px 0 6px;
-    }
-
-    .text-field {
-      width: 100%;
-      padding: 12px 13px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
-      font-size: 13px;
-      outline: none;
-    }
-
-    .sec-btn {
-      width: 100%;
-      height: 44px;
-      border-radius: 13px;
-      border: 1px solid var(--accent-border);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 13.5px;
-      font-weight: 800;
-      margin-top: 10px;
-      cursor: pointer;
-    }
-
-    /* Native Android Material 3 Bottom Navigation Bar */
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-      background: var(--topbar);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: center;
-      z-index: 40;
-      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.16);
-    }
-
-    .bottom-nav-inner {
-      width: 100%;
-      max-width: 520px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 7px 6px 6px;
-    }
-
-    .nav-item {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .nav-pill {
-      width: 56px;
-      height: 30px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      transition: background 0.2s, transform 0.12s;
-    }
-
-    .nav-item:active .nav-pill { transform: scale(0.92); }
-
-    .nav-item.active {
-      color: var(--accent);
-    }
-
-    .nav-item.active .nav-pill {
-      background: var(--accent-soft);
-    }
-
-    .nav-item svg {
-      width: 20px;
-      height: 20px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.1;
-    }
+    .yt-pop-timer { font-size: 12.5px; color: var(--muted); font-weight: 700; }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 14px);
+      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 18px);
       transform: translateX(-50%) translateY(20px);
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--accent-border);
-      padding: 11px 18px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
@@ -1378,13 +1606,10 @@
       max-width: 90vw;
       overflow: hidden;
       text-overflow: ellipsis;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -1396,7 +1621,7 @@
         </span>
         <div class="brand-text">
           <span class="brand-name">TurboLoad</span>
-          <span class="brand-sub">HD Media Saver</span>
+          <span class="brand-sub">HD MEDIA SAVER</span>
         </div>
       </div>
       <div class="top-actions">
@@ -1404,54 +1629,101 @@
           <svg viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Refresh</span>
         </button>
-        <button id="themeBtn" class="icon-btn" title="Toggle Theme">
-          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <button id="topSettingsBtn" class="icon-btn" type="button" title="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </header>
   </div>
 
-  <div class="app">
+  <div id="appMain" class="app">
     <div id="serverBanner" class="server-banner">
       <span id="serverBannerText">Waking up cloud engine...</span>
-      <button class="text-btn" onclick="pingServer(true)">Retry</button>
+      <button class="view-all-btn" type="button" onclick="pingServer(true)">Retry</button>
     </div>
 
-    <section id="view-home" class="view active">
-      <div class="card">
+    <div id="viewsStage" class="views-stage">
+      <!-- HOME VIEW -->
+      <section id="view-home" class="view active">
+        <!-- Hero Promo Banner -->
+        <div class="hero-banner">
+          <svg class="hero-beams" viewBox="0 0 400 130" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="beam1" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ff1a2b" stop-opacity="0"/>
+                <stop offset="50%" stop-color="#ff1a2b" stop-opacity="0.42"/>
+                <stop offset="100%" stop-color="#ff1a2b" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M160 130 L275 0 L292 0 L177 130 Z" fill="url(#beam1)"/>
+            <path d="M220 130 L345 0 L358 0 L233 130 Z" fill="url(#beam1)"/>
+            <path d="M275 130 L400 18 L400 32 L289 130 Z" fill="url(#beam1)"/>
+          </svg>
+
+          <div class="hero-content">
+            <div class="hero-title">Download <span>Faster</span></div>
+            <div class="hero-sub">Save Content Anytime</div>
+            <div class="hero-pill">
+              <span style="color:#facc15;">⚡</span>
+              <span>Super Fast • Stable • Secure</span>
+            </div>
+          </div>
+
+          <!-- Stylized Launching Rocket SVG -->
+          <svg class="hero-rocket" viewBox="0 0 160 130" fill="none">
+            <defs>
+              <linearGradient id="rkBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="55%" stop-color="#d4d4d8"/>
+                <stop offset="100%" stop-color="#71717a"/>
+              </linearGradient>
+              <linearGradient id="rkRed" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff2b3a"/>
+                <stop offset="100%" stop-color="#9e0411"/>
+              </linearGradient>
+              <linearGradient id="rkFlame" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff7cc"/>
+                <stop offset="45%" stop-color="#ff9900"/>
+                <stop offset="100%" stop-color="#e50914" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M77 83 C62 96 42 114 24 124 C42 106 58 88 70 76 Z" fill="url(#rkFlame)"/>
+            <path d="M79 86 C68 98 54 114 40 124 C56 112 72 98 84 88 Z" fill="#ff3b1f" opacity="0.7"/>
+            <circle cx="104" cy="118" r="18" fill="#1b1b20" opacity="0.92"/>
+            <circle cx="128" cy="112" r="22" fill="#232329" opacity="0.92"/>
+            <circle cx="148" cy="105" r="18" fill="#17171c" opacity="0.95"/>
+            <circle cx="80" cy="122" r="14" fill="#1e1e24" opacity="0.88"/>
+            <g transform="translate(86,58) rotate(42)">
+              <path d="M-14 14 L-26 30 L-12 28 Z" fill="url(#rkRed)"/>
+              <path d="M14 14 L26 30 L12 28 Z" fill="url(#rkRed)"/>
+              <path d="M-7 26 L7 26 L10 34 L-10 34 Z" fill="#3f3f46"/>
+              <path d="M0 -42 C14 -24 16 2 12 26 L-12 26 C-16 2 -14 -24 0 -42 Z" fill="url(#rkBody)"/>
+              <path d="M0 -42 C7 -33 11 -23 12 -14 L-12 -14 C-11 -23 -7 -33 0 -42 Z" fill="url(#rkRed)"/>
+              <circle cx="0" cy="-2" r="7.5" fill="#18181b" stroke="#ff2b3a" stroke-width="2.2"/>
+              <circle cx="-2" cy="-4" r="2" fill="#ffffff" opacity="0.75"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Link Paste Bar -->
         <div id="inputWrap" class="input-wrap">
           <svg class="input-link-icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <input id="urlInput" class="url-input" type="url" placeholder="Share or paste video link" autocomplete="off" />
+          <input id="urlInput" class="url-input" type="url" placeholder="Share or paste video link here" autocomplete="off" />
           <button id="clearInputBtn" class="clear-input-btn" type="button" title="Clear">✕</button>
           <button id="pasteBtn" class="paste-btn" type="button">PASTE</button>
         </div>
         <div id="platformHint" class="platform-hint"></div>
 
-        <!-- Larger #D60117 Transparent Download Progress Bar Placed Directly Below Link Box -->
-        <div id="topLiveBar" class="top-live-bar">
-          <div class="top-live-head">
-            <div class="top-live-title">
-              <svg class="spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D60117" stroke-width="2.8"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
-              <span id="downloadStatusText">Download in progress</span>
-            </div>
-            <span id="topLivePct" class="top-live-pct">0%</span>
-          </div>
-          <div class="prog-track">
-            <div id="topLiveFill" class="prog-fill live" style="width:6%"></div>
-          </div>
-          <div class="top-live-sub">
-            <span id="topLiveName">Preparing high-quality stream...</span>
-            <span id="topLiveSpeed"></span>
-          </div>
-        </div>
-
+        <!-- Quality / Resolution + Download Button -->
         <div class="action-bar">
-          <!-- Compact Vertical Quality Dropdown -->
           <div id="qualityDropdown" class="q-dropdown">
             <button id="qualityTrigger" class="q-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
               <span class="q-trigger-left">
-                <span class="q-dot"></span>
-                <span id="qualityCurrentLabel">Best (HD)</span>
+                <svg class="q-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9l4-6z" stroke-linejoin="round"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z" stroke-linejoin="round"/></svg>
+                <span class="q-labels">
+                  <span class="q-sublabel">Quality / Resolution</span>
+                  <span id="qualityCurrentLabel" class="q-mainlabel">Best (HD)</span>
+                </span>
               </span>
               <svg class="q-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
@@ -1460,19 +1732,19 @@
                 <span>Best (HD)</span><span class="q-opt-tag">Highest</span>
               </button>
               <button class="q-opt" data-q="1080" type="button">
-                <span>1080p</span><span class="q-opt-tag">Full HD</span>
+                <span>1080p (Full HD)</span><span class="q-opt-tag">MP4</span>
               </button>
               <button class="q-opt" data-q="720" type="button">
-                <span>720p</span><span class="q-opt-tag">HD</span>
+                <span>720p (HD)</span><span class="q-opt-tag">MP4</span>
               </button>
               <button class="q-opt" data-q="480" type="button">
-                <span>480p</span><span class="q-opt-tag">SD</span>
+                <span>480p (SD)</span><span class="q-opt-tag">MP4</span>
               </button>
               <button class="q-opt" data-q="360" type="button">
-                <span>360p</span><span class="q-opt-tag">Saver</span>
+                <span>360p (Saver)</span><span class="q-opt-tag">MP4</span>
               </button>
               <button class="q-opt" data-q="audio" type="button">
-                <span>MP3</span><span class="q-opt-tag">Audio</span>
+                <span>MP3 (Audio)</span><span class="q-opt-tag">320k</span>
               </button>
             </div>
           </div>
@@ -1482,138 +1754,176 @@
             <span id="downloadBtnText">Download</span>
           </button>
         </div>
-      </div>
 
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-label">Active</div>
-          <div id="statActive" class="stat-val active">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Completed</div>
-          <div id="statCompleted" class="stat-val">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Failed</div>
-          <div id="statFailed" class="stat-val failed">0</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="sec-head">
-          <div class="sec-title">
-            <span>Downloads</span>
-            <span id="homeCountChip" class="count-chip">0</span>
-            <span id="liveSpeedPill" class="live-speed-pill">0 MB/s</span>
+        <!-- Ongoing Downloads Card -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="head-icon-red">
+                <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span id="downloadStatusText">Ongoing Downloads</span>
+            </div>
+            <button class="view-all-btn" type="button" onclick="switchView('downloads')">
+              <span>View All</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
           </div>
-          <button id="clearFailedBtn" class="text-btn" type="button">Clear Failed</button>
-        </div>
-        <div id="homeTaskList" class="task-list">
-          <div class="empty-state">Share any social media video to TurboLoad or paste a link above.</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-downloads" class="view">
-      <div class="card">
-        <div class="sec-head">
-          <div class="sec-title">
-            <span>All Downloads</span>
-            <span id="allCountChip" class="count-chip">0</span>
-          </div>
-          <button class="text-btn" type="button" onclick="refreshDashboard(true)">Sync</button>
-        </div>
-        <div id="allTaskList" class="task-list">
-          <div class="empty-state">No download history yet.</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-library" class="view">
-      <div class="card">
-        <div class="sec-head">
-          <div class="sec-title">Saved Library</div>
-          <span id="storageLabel" style="font-size:12px;color:var(--muted);font-weight:600;">0 files</span>
-        </div>
-        <div id="libraryList">
-          <div class="empty-state">Completed videos will appear here with video preview & share.</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-settings" class="view">
-      <div class="card">
-        <div class="sec-head">
-          <div class="sec-title">Engine Settings</div>
-        </div>
-
-        <div class="setting-row">
-          <div>
-            <div class="setting-label">Auto-Save to Gallery</div>
-            <div class="setting-desc">Automatically saves completed HD files to phone Gallery</div>
-          </div>
-          <div id="autoSaveToggle" class="mode-pill on" role="button" tabindex="0">
-            <div class="switch-track"><div class="switch-thumb"></div></div>
-            <span id="autoSaveLabel" class="mode-label">ON</span>
+          <div id="ongoingList" class="ongoing-list">
+            <div class="ongoing-idle">
+              <span>No ongoing downloads — share or paste a link above</span>
+            </div>
           </div>
         </div>
 
-        <div class="setting-row">
-          <div>
-            <div class="setting-label">YouTube Bridge (YTSave)</div>
-            <div class="setting-desc">Prepares YouTube link & opens app.ytsave.to</div>
+        <!-- Stats Row -->
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Active</div>
+            <div id="statActive" class="stat-val red">0</div>
           </div>
-          <div id="bridgeToggle" class="mode-pill on" role="button" tabindex="0">
-            <div class="switch-track"><div class="switch-thumb"></div></div>
-            <span id="bridgeToggleLabel" class="mode-label">ON</span>
+          <div class="stat-box">
+            <div class="stat-label">Completed</div>
+            <div id="statCompleted" class="stat-val">0</div>
           </div>
-        </div>
-
-        <div class="setting-row">
-          <div>
-            <div class="setting-label">Auto-Paste Clipboard</div>
-            <div class="setting-desc">Automatically fills copied links when opening app</div>
-          </div>
-          <div id="autoPasteToggle" class="mode-pill on" role="button" tabindex="0">
-            <div class="switch-track"><div class="switch-thumb"></div></div>
-            <span id="autoPasteLabel" class="mode-label">ON</span>
+          <div class="stat-box">
+            <div class="stat-label">Failed</div>
+            <div id="statFailed" class="stat-val red">0</div>
           </div>
         </div>
 
-        <label class="field-label" for="cloudUrlInput">Cloud Backend URL (Render)</label>
-        <input id="cloudUrlInput" class="text-field" type="url" />
+        <!-- Recent Activity Card -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span class="head-icon-red">
+                <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" stroke-linecap="round"/></svg>
+              </span>
+              <span>Recent Activity</span>
+            </div>
+            <button class="view-all-btn" type="button" onclick="switchView('downloads')">
+              <span>View All</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div id="recentActivityList" class="activity-list">
+            <div class="empty-state">No downloads yet. Share or paste a link above.</div>
+          </div>
+        </div>
+      </section>
 
-        <button class="sec-btn" type="button" onclick="saveSettings()">Save Endpoint</button>
-        <button class="sec-btn" type="button" onclick="updateEngine()">Update Cloud yt-dlp Engine</button>
-      </div>
-    </section>
+      <!-- ALL DOWNLOADS VIEW -->
+      <section id="view-downloads" class="view">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span>All Downloads</span>
+              <span id="allCountChip" class="count-chip">0</span>
+            </div>
+            <button class="view-all-btn" type="button" onclick="clearFailed()">Clear Failed</button>
+          </div>
+          <div id="allTaskList" class="task-list">
+            <div class="empty-state">No download history yet.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAVED LIBRARY VIEW -->
+      <section id="view-library" class="view">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span>Saved Library</span>
+            </div>
+            <span id="storageLabel" style="font-size:12px;color:var(--muted);font-weight:600;">0 files</span>
+          </div>
+          <div id="libraryList">
+            <div class="empty-state">Completed videos will appear here with preview & share.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section id="view-settings" class="view">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span>Settings</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Dark Mode</div>
+              <div class="setting-desc">Switch between Dark and Light interface</div>
+            </div>
+            <div id="themeToggle" class="mode-pill on" role="button" tabindex="0">
+              <div class="switch-track"><div class="switch-thumb"></div></div>
+              <span id="themeToggleLabel" class="mode-label">DARK</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Auto-Save to Gallery</div>
+              <div class="setting-desc">Automatically saves completed HD files to Gallery</div>
+            </div>
+            <div id="autoSaveToggle" class="mode-pill on" role="button" tabindex="0">
+              <div class="switch-track"><div class="switch-thumb"></div></div>
+              <span id="autoSaveLabel" class="mode-label">ON</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">YouTube Bridge (YTSave)</div>
+              <div class="setting-desc">Prepares YouTube link & opens app.ytsave.to</div>
+            </div>
+            <div id="bridgeToggle" class="mode-pill on" role="button" tabindex="0">
+              <div class="switch-track"><div class="switch-thumb"></div></div>
+              <span id="bridgeToggleLabel" class="mode-label">ON</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Auto-Paste Clipboard</div>
+              <div class="setting-desc">Automatically fills copied links when opening app</div>
+            </div>
+            <div id="autoPasteToggle" class="mode-pill on" role="button" tabindex="0">
+              <div class="switch-track"><div class="switch-thumb"></div></div>
+              <span id="autoPasteLabel" class="mode-label">ON</span>
+            </div>
+          </div>
+
+          <label class="field-label" for="cloudUrlInput">Cloud Backend URL (Render)</label>
+          <input id="cloudUrlInput" class="text-field" type="url" />
+
+          <button class="sec-btn" type="button" onclick="saveSettings()">Save Endpoint</button>
+          <button class="sec-btn" type="button" onclick="updateEngine()">Update Cloud yt-dlp Engine</button>
+        </div>
+      </section>
+    </div>
   </div>
 
-  <!-- Native Material 3 Android Bottom Navigation -->
+  <!-- Floating Rounded Bottom Navigation Bar -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
+      <div id="navIndicator" class="nav-indicator"></div>
       <button class="nav-item active" data-view="home" type="button">
-        <span class="nav-pill">
-          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>
-        </span>
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg>
         <span>Home</span>
       </button>
       <button class="nav-item" data-view="downloads" type="button">
-        <span class="nav-pill">
-          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>Downloads</span>
       </button>
       <button class="nav-item" data-view="library" type="button">
-        <span class="nav-pill">
-          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>
-        </span>
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>
         <span>Library</span>
       </button>
       <button class="nav-item" data-view="settings" type="button">
-        <span class="nav-pill">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </span>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Settings</span>
       </button>
     </div>
@@ -1659,6 +1969,7 @@
   <script>
     const DEFAULT_CLOUD_URL = "https://turboload-backend.onrender.com";
     const YTSAVE_URL = "https://app.ytsave.to/";
+    const TAB_ORDER = ["home", "downloads", "library", "settings"];
 
     const ICONS = {
       download: `<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -1666,12 +1977,23 @@
       redownload: `<svg viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
       spinner: `<svg class="spin" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>`,
       play: `<svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>`,
-      moon: `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      sun: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`
+      pause: `<svg viewBox="0 0 24 24"><line x1="9" y1="5" x2="9" y2="19" stroke-linecap="round"/><line x1="15" y1="5" x2="15" y2="19" stroke-linecap="round"/></svg>`,
+      resume: `<svg viewBox="0 0 24 24"><polygon points="7,5 19,12 7,19" fill="currentColor" stroke="none"/></svg>`,
+      close: `<svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18" stroke-linecap="round"/><line x1="18" y1="6" x2="6" y2="18" stroke-linecap="round"/></svg>`,
+      check: `<svg viewBox="0 0 24 24"><polyline points="5 13 9 17 19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>`
     };
 
     const QUALITY_LABELS = {
       best: "Best (HD)",
+      "1080": "1080p (Full HD)",
+      "720": "720p (HD)",
+      "480": "480p (SD)",
+      "360": "360p (Saver)",
+      audio: "MP3 (Audio)"
+    };
+
+    const QUALITY_SHORT = {
+      best: "HD",
       "1080": "1080p",
       "720": "720p",
       "480": "480p",
@@ -1683,27 +2005,21 @@
       try {
         const raw = JSON.parse(localStorage.getItem("tl_saved_ids") || "[]");
         return new Set(Array.isArray(raw) ? raw.map(String) : []);
-      } catch {
-        return new Set();
-      }
+      } catch { return new Set(); }
     }
 
     function loadThumbCache() {
       try {
         const obj = JSON.parse(localStorage.getItem("tl_thumbs_v1") || "{}");
         return obj && typeof obj === "object" ? obj : {};
-      } catch {
-        return {};
-      }
+      } catch { return {}; }
     }
 
     function loadLocalHistory() {
       try {
         const arr = JSON.parse(localStorage.getItem("tl_history_v1") || "[]");
         return Array.isArray(arr) ? arr : [];
-      } catch {
-        return [];
-      }
+      } catch { return []; }
     }
 
     const thumbCache = loadThumbCache();
@@ -1775,9 +2091,7 @@
 
       for (const h of localHistory) {
         const sid = h.serverId != null ? String(h.serverId) : "";
-        if ((sid && activeServerIds.has(sid)) || activeServerKeys.has(h.key)) {
-          continue;
-        }
+        if ((sid && activeServerIds.has(sid)) || activeServerKeys.has(h.key)) continue;
         merged.push({ ...h, archived: true });
       }
 
@@ -1795,17 +2109,13 @@
       try {
         const keys = Object.keys(thumbCache);
         if (keys.length > 40) {
-          for (const oldKey of keys.slice(0, keys.length - 40)) {
-            delete thumbCache[oldKey];
-          }
+          for (const oldKey of keys.slice(0, keys.length - 40)) delete thumbCache[oldKey];
         }
         localStorage.setItem("tl_thumbs_v1", JSON.stringify(thumbCache));
       } catch {
         try {
           const keys = Object.keys(thumbCache);
-          for (const oldKey of keys.slice(0, Math.max(0, keys.length - 12))) {
-            delete thumbCache[oldKey];
-          }
+          for (const oldKey of keys.slice(0, Math.max(0, keys.length - 12))) delete thumbCache[oldKey];
           localStorage.setItem("tl_thumbs_v1", JSON.stringify(thumbCache));
         } catch {}
       }
@@ -1821,6 +2131,7 @@
     }
 
     const state = {
+      currentView: "home",
       autoSave: localStorage.getItem("tl_auto_save") !== "false",
       ytSaveBridge: localStorage.getItem("tl_ytsave_bridge") !== "false",
       autoPaste: localStorage.getItem("tl_auto_paste") !== "false",
@@ -1829,7 +2140,6 @@
       quality: localStorage.getItem("tl_quality") || "best",
       downloads: mergeServerAndLocalDownloads([]),
       storageBytes: 0,
-      totalSpeed: 0,
       isStarting: false,
       lastAutoUrl: "",
       receivedViaShare: false,
@@ -1854,9 +2164,7 @@
       localStorage.setItem("tl_saved_seeded", "true");
     }
 
-    function apiBase() {
-      return state.cloudUrl;
-    }
+    function apiBase() { return state.cloudUrl; }
 
     function showToast(msg) {
       const t = $("toast");
@@ -1882,16 +2190,17 @@
 
     function formatSpeed(bps) {
       const s = Number(bps) || 0;
-      if (s <= 0) return "";
+      if (s <= 0) return "0 KB/s";
       return `${formatBytes(s)}/s`;
     }
 
-    function formatEta(sec) {
+    function formatEtaClock(sec) {
       const s = Math.max(0, Math.round(Number(sec) || 0));
-      if (!s) return "";
-      const m = Math.floor(s / 60);
+      if (!s) return "Calculating...";
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
       const r = s % 60;
-      return m > 0 ? `${m}m ${String(r).padStart(2, "0")}s` : `${r}s`;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")} left`;
     }
 
     function formatTimeAgo(ts) {
@@ -1899,22 +2208,18 @@
       if (!t) return "";
       const diff = Math.max(0, Math.floor(Date.now() / 1000 - t));
       if (diff < 60) return "Just now";
-      if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
-      if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-      return `${Math.floor(diff / 86400)}d ago`;
+      if (diff < 3600) return `${Math.floor(diff / 60)} min ago`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)} hr ago`;
+      return `${Math.floor(diff / 86400)} d ago`;
     }
 
     function extractFirstUrl(text) {
       const str = String(text || "").trim();
       if (!str) return "";
       const httpMatch = str.match(/https?:\/\/[^\s"'<>]+/i);
-      if (httpMatch) {
-        return httpMatch[0].replace(/[),.;!?'"\]}]+$/, "");
-      }
+      if (httpMatch) return httpMatch[0].replace(/[),.;!?'"\]}]+$/, "");
       const bareMatch = str.match(/(?:www\.)?(?:youtube\.com|youtu\.be|instagram\.com|instagr\.am|facebook\.com|fb\.watch|x\.com|twitter\.com|threads\.net|threads\.com|pinterest\.com|pin\.it|reddit\.com|redd\.it|tiktok\.com|vm\.tiktok\.com|snapchat\.com|linkedin\.com|sharechat\.com|t\.me|vimeo\.com|dailymotion\.com)\/[^\s"'<>]+/i);
-      if (bareMatch) {
-        return "https://" + bareMatch[0].replace(/[),.;!?'"\]}]+$/, "");
-      }
+      if (bareMatch) return "https://" + bareMatch[0].replace(/[),.;!?'"\]}]+$/, "");
       return "";
     }
 
@@ -1942,37 +2247,171 @@
     }
 
     function getActiveDownloads() {
-      return state.downloads.filter((d) => ["QUEUED", "FETCHING", "DOWNLOADING"].includes(d.status));
+      return state.downloads.filter((d) => ["QUEUED", "FETCHING", "DOWNLOADING", "PAUSED"].includes(d.status));
     }
 
     function findTaskById(taskId) {
       return state.downloads.find((x) => String(x.id) === String(taskId));
     }
 
-    function switchView(viewName) {
+    // ---- Directional Tab Switching & Sliding Bottom Indicator ----
+    function switchView(viewName, forcedDir = 0) {
+      const nextIdx = TAB_ORDER.indexOf(viewName);
+      if (nextIdx === -1) return;
+      const prevIdx = TAB_ORDER.indexOf(state.currentView);
       closeQualityMenu();
+
+      const dir = forcedDir !== 0 ? forcedDir : (nextIdx > prevIdx ? 1 : (nextIdx < prevIdx ? -1 : 0));
+      state.currentView = viewName;
+
       document.querySelectorAll(".nav-item").forEach((b) => {
         b.classList.toggle("active", b.dataset.view === viewName);
       });
+
+      const indicator = $("navIndicator");
+      if (indicator) {
+        indicator.style.transform = `translateX(${nextIdx * 100}%)`;
+      }
+
       document.querySelectorAll(".view").forEach((v) => {
-        v.classList.toggle("active", v.id === "view-" + viewName);
+        v.classList.remove("active", "slide-from-right", "slide-from-left");
+        v.style.transform = "";
+        v.style.transition = "";
       });
+
+      const targetView = $("view-" + viewName);
+      if (targetView) {
+        targetView.classList.add("active");
+        if (dir > 0) targetView.classList.add("slide-from-right");
+        else if (dir < 0) targetView.classList.add("slide-from-left");
+      }
+
+      if (prevIdx !== nextIdx) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    // ---- Left / Right Touch Swipe Navigation Across All 4 Tabs ----
+    function initTabSwipe() {
+      const area = $("appMain");
+      if (!area) return;
+
+      let startX = 0;
+      let startY = 0;
+      let startTime = 0;
+      let dx = 0;
+      let tracking = false;
+      let lockedAxis = "";
+
+      const isBlockedTarget = (el) => {
+        if (!el) return false;
+        if ($("playerModal").classList.contains("open") || $("ytSaveModal").classList.contains("open")) return true;
+        if ($("qualityDropdown").classList.contains("open")) return true;
+        return !!el.closest("input, textarea, select, video, audio, .q-menu");
+      };
+
+      const resetActiveViewTransform = (animate = true) => {
+        const activeEl = $("view-" + state.currentView);
+        if (!activeEl) return;
+        if (animate) {
+          activeEl.style.transition = "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)";
+        }
+        activeEl.style.transform = "";
+        if (animate) {
+          setTimeout(() => {
+            if (activeEl) activeEl.style.transition = "";
+          }, 210);
+        }
+      };
+
+      area.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1 || isBlockedTarget(e.target)) {
+          tracking = false;
+          return;
+        }
+        const t = e.touches[0];
+        startX = t.clientX;
+        startY = t.clientY;
+        startTime = Date.now();
+        dx = 0;
+        lockedAxis = "";
+        tracking = true;
+      }, { passive: true });
+
+      area.addEventListener("touchmove", (e) => {
+        if (!tracking || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const curDx = t.clientX - startX;
+        const curDy = t.clientY - startY;
+
+        if (!lockedAxis) {
+          if (Math.abs(curDx) < 12 && Math.abs(curDy) < 12) return;
+          if (Math.abs(curDx) > Math.abs(curDy) * 1.2) {
+            lockedAxis = "x";
+          } else {
+            lockedAxis = "y";
+            tracking = false;
+            return;
+          }
+        }
+
+        if (lockedAxis === "x") {
+          dx = curDx;
+          const idx = TAB_ORDER.indexOf(state.currentView);
+          const atEdge = (idx === 0 && dx > 0) || (idx === TAB_ORDER.length - 1 && dx < 0);
+          const factor = atEdge ? 0.1 : 0.32;
+          const offset = Math.max(-72, Math.min(72, dx * factor));
+          const activeEl = $("view-" + state.currentView);
+          if (activeEl) {
+            activeEl.style.transition = "none";
+            activeEl.style.transform = `translateX(${offset}px)`;
+          }
+        }
+      }, { passive: true });
+
+      area.addEventListener("touchend", () => {
+        if (!tracking) return;
+        tracking = false;
+        if (lockedAxis !== "x") return;
+
+        const dt = Date.now() - startTime;
+        const idx = TAB_ORDER.indexOf(state.currentView);
+        const passedThreshold = Math.abs(dx) > 54 || (Math.abs(dx) > 30 && dt < 260);
+
+        if (passedThreshold) {
+          if (dx < 0 && idx < TAB_ORDER.length - 1) {
+            switchView(TAB_ORDER[idx + 1], 1);
+            return;
+          }
+          if (dx > 0 && idx > 0) {
+            switchView(TAB_ORDER[idx - 1], -1);
+            return;
+          }
+        }
+
+        resetActiveViewTransform(true);
+      }, { passive: true });
+
+      area.addEventListener("touchcancel", () => {
+        if (!tracking) return;
+        tracking = false;
+        resetActiveViewTransform(true);
+      }, { passive: true });
     }
 
     function applyTheme() {
       document.documentElement.setAttribute("data-theme", state.theme);
       localStorage.setItem("tl_theme", state.theme);
       const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute("content", state.theme === "light" ? "#ffffff" : "#191919");
-      $("themeBtn").innerHTML = state.theme === "dark" ? ICONS.sun : ICONS.moon;
+      if (metaTheme) metaTheme.setAttribute("content", state.theme === "light" ? "#ffffff" : "#0d0d0f");
+      const isDark = state.theme === "dark";
+      $("themeToggle").classList.toggle("on", isDark);
+      $("themeToggleLabel").textContent = isDark ? "DARK" : "LIGHT";
     }
 
-    // ---- Hard Refresh Button (#D60117) ----
     async function hardRefreshApp() {
-      showToast("Refreshing page...");
-      try {
-        await fetch(apiBase() + "/api/clear-failed", { method: "POST" });
-      } catch {}
+      showToast("Refreshing...");
+      try { await fetch(apiBase() + "/api/clear-failed", { method: "POST" }); } catch {}
       try {
         if ("caches" in window) {
           const keys = await caches.keys();
@@ -1983,7 +2422,7 @@
       window.location.replace(cleanUrl);
     }
 
-    // ---- Vertical Compact Quality Selector ----
+    // ---- Quality Dropdown ----
     function applyQualityUI() {
       $("qualityCurrentLabel").textContent = QUALITY_LABELS[state.quality] || "Best (HD)";
       document.querySelectorAll(".q-opt").forEach((opt) => {
@@ -2034,7 +2473,8 @@
         hintEl.classList.remove("show");
       }
 
-      const isBusy = state.isStarting || (getActiveDownloads().length > 0 && !validUrl);
+      const runningCount = state.downloads.filter((d) => ["QUEUED", "FETCHING", "DOWNLOADING"].includes(d.status)).length;
+      const isBusy = state.isStarting || (runningCount > 0 && !validUrl);
 
       if (isBusy) {
         btn.classList.add("downloading");
@@ -2079,67 +2519,6 @@
         ta.remove();
         return ok;
       }
-    }
-
-    // ---- Larger Download Progress Bar Below Link Paste Box ----
-    function renderTopLiveBar() {
-      const bar = $("topLiveBar");
-      const statusText = $("downloadStatusText");
-      const pctEl = $("topLivePct");
-      const fillEl = $("topLiveFill");
-      const nameEl = $("topLiveName");
-      const spdEl = $("topLiveSpeed");
-
-      const activeList = getActiveDownloads();
-      const savingIds = Object.keys(state.savingTasks);
-
-      if (activeList.length > 0 || state.isStarting) {
-        bar.classList.add("show");
-        statusText.textContent = "Download in progress";
-
-        if (activeList.length > 0) {
-          const cur = activeList[0];
-          const idKey = String(cur.id);
-          const rawPct = Number(cur.progress) || 0;
-          const prev = state.maxProgressMap[idKey] || 0;
-          const pct = cur.status === "DOWNLOADING" ? Math.max(prev, rawPct) : prev;
-          state.maxProgressMap[idKey] = pct;
-
-          if (cur.status === "DOWNLOADING" && pct > 0) {
-            fillEl.classList.remove("indeterminate");
-            fillEl.style.width = `${Math.max(pct, 5)}%`;
-            pctEl.textContent = `${Math.round(pct)}%`;
-          } else {
-            fillEl.classList.add("indeterminate");
-            pctEl.textContent = "Live";
-          }
-
-          nameEl.textContent = cur.title || `${cur.platform || "Social"} Video`;
-          const spd = formatSpeed(cur.speed);
-          const eta = formatEta(cur.eta);
-          spdEl.textContent = spd ? `${spd}${eta ? " • " + eta : ""}` : (cur.quality ? QUALITY_LABELS[cur.quality] || cur.quality : "");
-        } else {
-          fillEl.classList.add("indeterminate");
-          pctEl.textContent = "…";
-          nameEl.textContent = "Starting high-quality download...";
-          spdEl.textContent = "";
-        }
-        return;
-      }
-
-      if (savingIds.length > 0) {
-        const curSave = state.savingTasks[savingIds[0]];
-        bar.classList.add("show");
-        statusText.textContent = "Saving to gallery...";
-        fillEl.classList.remove("indeterminate");
-        fillEl.style.width = `${Math.max(curSave.pct, 6)}%`;
-        pctEl.textContent = `${curSave.pct}%`;
-        nameEl.textContent = curSave.title;
-        spdEl.textContent = curSave.total > 0 ? `${formatBytes(curSave.got)} / ${formatBytes(curSave.total)}` : formatBytes(curSave.got);
-        return;
-      }
-
-      bar.classList.remove("show");
     }
 
     // ---- Clean "Long press to paste" Bottom Sheet -> app.ytsave.to ----
@@ -2197,7 +2576,7 @@
       if (found && found.url) openYtSave(found.url);
     }
 
-    // ---- Extract Actual Video Frame from Blob -> Persisted Thumbnail ----
+    // ---- Actual Video Frame Extraction from Blob ----
     function extractThumbFromBlob(idKey, blob, isAudio) {
       if (isAudio || thumbCache[idKey] || pendingThumbExtracts.has(idKey)) return;
       pendingThumbExtracts.add(idKey);
@@ -2222,53 +2601,37 @@
       const timer = setTimeout(cleanup, 7000);
 
       vid.addEventListener("loadeddata", () => {
-        try {
-          vid.currentTime = Math.min(0.8, Math.max(0.15, (vid.duration || 1) * 0.15));
-        } catch {}
+        try { vid.currentTime = Math.min(0.8, Math.max(0.15, (vid.duration || 1) * 0.15)); } catch {}
       }, { once: true });
-
-      const grabFrame = () => {
-        if (!vid.videoWidth || !vid.videoHeight) return false;
-        try {
-          const canvas = document.createElement("canvas");
-          const w = Math.min(vid.videoWidth, 220);
-          const h = Math.round((w / vid.videoWidth) * vid.videoHeight);
-          canvas.width = w;
-          canvas.height = Math.max(h, 1);
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.74);
-          if (dataUrl && dataUrl.length > 500) {
-            saveThumbData(idKey, dataUrl);
-            renderAllViews(true);
-            return true;
-          }
-        } catch {}
-        return false;
-      };
 
       vid.addEventListener("seeked", () => {
         clearTimeout(timer);
-        grabFrame();
+        if (vid.videoWidth && vid.videoHeight) {
+          try {
+            const canvas = document.createElement("canvas");
+            const w = Math.min(vid.videoWidth, 220);
+            const h = Math.round((w / vid.videoWidth) * vid.videoHeight);
+            canvas.width = w;
+            canvas.height = Math.max(h, 1);
+            canvas.getContext("2d").drawImage(vid, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.74);
+            if (dataUrl && dataUrl.length > 500) {
+              saveThumbData(idKey, dataUrl);
+              renderAllViews(true);
+            }
+          } catch {}
+        }
         cleanup();
       }, { once: true });
 
-      vid.addEventListener("error", () => {
-        clearTimeout(timer);
-        cleanup();
-      }, { once: true });
+      vid.addEventListener("error", () => { clearTimeout(timer); cleanup(); }, { once: true });
     }
 
     // ---- Fetch & Cache Blob ----
     async function fetchMediaBlob(d, onProgress) {
       const idKey = String(d.id);
-      if (blobCache.has(idKey)) {
-        return blobCache.get(idKey);
-      }
-
-      if (d.archived) {
-        throw new Error("ARCHIVED");
-      }
+      if (blobCache.has(idKey)) return blobCache.get(idKey);
+      if (d.archived) throw new Error("ARCHIVED");
 
       const fileUrl = `${apiBase()}/api/file/${d.id}`;
       const isAudio = (d.category || "").toUpperCase() === "AUDIO" || (d.filename || "").toLowerCase().endsWith(".mp3");
@@ -2309,32 +2672,23 @@
         if (blobCache.size > 6) blobCache.clear();
         blobCache.set(idKey, entry);
       }
-      if (!isAudio && !thumbCache[idKey]) {
-        extractThumbFromBlob(idKey, blob, false);
-      }
+      if (!isAudio && !thumbCache[idKey]) extractThumbFromBlob(idKey, blob, false);
       return entry;
     }
 
-    // ---- Re-download Archived Video ----
     async function redownloadTask(taskId) {
       const d = findTaskById(taskId);
-      if (!d || !d.url) {
-        showToast("Original link unavailable");
-        return;
-      }
-      if (state.ytSaveBridge && isYouTubeUrl(d.url)) {
-        await openYtSave(d.url);
-        return;
-      }
+      if (!d || !d.url) { showToast("Original link unavailable"); return; }
+      if (state.ytSaveBridge && isYouTubeUrl(d.url)) { await openYtSave(d.url); return; }
       switchView("home");
       await sendToBackendDownload(d.url, d.quality || state.quality);
     }
 
-    // ---- Save to Gallery with Custom TurboLoad UI ----
+    // ---- Save to Gallery with Custom UI inside Ongoing Downloads ----
     async function saveToGalleryWithUI(d) {
       if (!d || !d.id) return;
       if (d.archived) {
-        showToast("Already saved to Gallery — re-downloading...");
+        showToast("Already saved — re-downloading HD...");
         await redownloadTask(d.id);
         return;
       }
@@ -2345,22 +2699,24 @@
       const filename = d.filename || ((d.category || "").toUpperCase() === "AUDIO" ? "audio.mp3" : "video.mp4");
 
       state.savingTasks[idKey] = {
+        id: d.id,
         pct: 4,
         got: 0,
         total: Number(d.total_bytes) || 0,
-        title: d.title || filename
+        title: d.title || filename,
+        quality: d.quality || "best",
+        thumbnail: d.thumbnail || ""
       };
-      renderTopLiveBar();
-      renderAllViews(true);
+      renderOngoing();
 
       try {
         const { blob, filename: finalName } = await fetchMediaBlob(d, (pct, got, total) => {
-          state.savingTasks[idKey] = { pct, got, total, title: d.title || finalName };
-          renderTopLiveBar();
+          state.savingTasks[idKey] = { ...state.savingTasks[idKey], pct, got, total, title: d.title || finalName };
+          renderOngoing();
         });
 
-        state.savingTasks[idKey] = { pct: 100, got: blob.size, total: blob.size, title: d.title || finalName };
-        renderTopLiveBar();
+        state.savingTasks[idKey] = { ...state.savingTasks[idKey], pct: 100, got: blob.size, total: blob.size };
+        renderOngoing();
 
         const blobUrl = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -2369,10 +2725,7 @@
         a.style.display = "none";
         document.body.appendChild(a);
         a.click();
-        setTimeout(() => {
-          a.remove();
-          URL.revokeObjectURL(blobUrl);
-        }, 4000);
+        setTimeout(() => { a.remove(); URL.revokeObjectURL(blobUrl); }, 4000);
 
         state.savedIds.add(idKey);
         persistSavedIds();
@@ -2388,7 +2741,6 @@
       } finally {
         setTimeout(() => {
           delete state.savingTasks[idKey];
-          renderTopLiveBar();
           renderAllViews(true);
         }, 450);
       }
@@ -2399,7 +2751,7 @@
       if (d) saveToGalleryWithUI(d);
     }
 
-    // ---- Share Video Directly to All Social Media Apps ----
+    // ---- Share Directly to All Social Media Apps ----
     async function shareTaskById(taskId) {
       const d = findTaskById(taskId);
       if (!d) return;
@@ -2409,12 +2761,9 @@
 
       if (!d.archived || blobCache.has(idKey)) {
         try {
-          if (!blobCache.has(idKey)) {
-            showToast("Preparing video to share...");
-          }
+          if (!blobCache.has(idKey)) showToast("Preparing video to share...");
           const { blob, filename, mime } = await fetchMediaBlob(d);
           const file = new File([blob], filename, { type: mime || "video/mp4" });
-
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({ files: [file], title });
             return;
@@ -2427,10 +2776,7 @@
       const shareTargetUrl = d.url || (!d.archived ? `${apiBase()}/api/file/${d.id}` : "");
       if (shareTargetUrl) {
         try {
-          if (navigator.share) {
-            await navigator.share({ title, url: shareTargetUrl });
-            return;
-          }
+          if (navigator.share) { await navigator.share({ title, url: shareTargetUrl }); return; }
         } catch (err) {
           if (err && err.name === "AbortError") return;
         }
@@ -2441,14 +2787,12 @@
 
     function checkAutoSaveCompleted(list) {
       const completed = list.filter((d) => d.status === "COMPLETED" && !d.archived);
-
       if (!state.seededInitial) {
         for (const d of completed) state.savedIds.add(String(d.id));
         state.seededInitial = true;
         persistSavedIds();
         return;
       }
-
       if (!state.autoSave) return;
 
       const newlyDone = completed.filter((d) => !state.savedIds.has(String(d.id)) && !state.savingTasks[String(d.id)]);
@@ -2461,7 +2805,7 @@
       persistSavedIds();
     }
 
-    // ---- Actual Thumbnail Loader & Fallback Pipeline ----
+    // ---- 4-Stage Actual Thumbnail Pipeline ----
     function handleThumbLoad(imgEl, taskId) {
       const idKey = String(taskId);
       if (thumbCache[idKey]) return;
@@ -2472,10 +2816,8 @@
           const h = Math.round((w / imgEl.naturalWidth) * imgEl.naturalHeight);
           canvas.width = w;
           canvas.height = Math.max(h, 1);
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(imgEl, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.74);
-          saveThumbData(idKey, dataUrl);
+          canvas.getContext("2d").drawImage(imgEl, 0, 0, canvas.width, canvas.height);
+          saveThumbData(idKey, canvas.toDataURL("image/jpeg", 0.74));
         }
       } catch {}
     }
@@ -2488,15 +2830,12 @@
       if (d && d.archived && !cachedBlob) {
         const fb = document.createElement("div");
         fb.className = "sq-fallback-icon";
-        fb.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>`;
+        fb.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>`;
         containerEl.insertBefore(fb, containerEl.firstChild);
         return;
       }
 
-      const videoSrc = cachedBlob
-        ? URL.createObjectURL(cachedBlob.blob)
-        : `${apiBase()}/api/stream/${taskId}#t=0.5`;
-
+      const videoSrc = cachedBlob ? URL.createObjectURL(cachedBlob.blob) : `${apiBase()}/api/stream/${taskId}#t=0.5`;
       const vid = document.createElement("video");
       vid.src = videoSrc;
       vid.muted = true;
@@ -2505,11 +2844,7 @@
       vid.style.cssText = "width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;";
 
       vid.addEventListener("loadeddata", () => {
-        try {
-          if (vid.currentTime < 0.1 && vid.duration > 0.4) {
-            vid.currentTime = Math.min(0.6, vid.duration * 0.15);
-          }
-        } catch {}
+        try { if (vid.currentTime < 0.1 && vid.duration > 0.4) vid.currentTime = Math.min(0.6, vid.duration * 0.15); } catch {}
         try {
           if (vid.videoWidth > 20 && vid.videoHeight > 20) {
             const canvas = document.createElement("canvas");
@@ -2517,10 +2852,8 @@
             const h = Math.round((w / vid.videoWidth) * vid.videoHeight);
             canvas.width = w;
             canvas.height = Math.max(h, 1);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
-            const dataUrl = canvas.toDataURL("image/jpeg", 0.74);
-            saveThumbData(idKey, dataUrl);
+            canvas.getContext("2d").drawImage(vid, 0, 0, canvas.width, canvas.height);
+            saveThumbData(idKey, canvas.toDataURL("image/jpeg", 0.74));
           }
         } catch {}
       }, { once: true });
@@ -2529,7 +2862,7 @@
         vid.remove();
         const fb = document.createElement("div");
         fb.className = "sq-fallback-icon";
-        fb.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>`;
+        fb.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>`;
         containerEl.insertBefore(fb, containerEl.firstChild);
       }, { once: true });
 
@@ -2553,7 +2886,7 @@
       if (isAudio) {
         const fb = document.createElement("div");
         fb.className = "sq-fallback-icon";
-        fb.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`;
+        fb.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`;
         parent.insertBefore(fb, parent.firstChild);
         return;
       }
@@ -2645,14 +2978,11 @@
     function extractSharedUrlFromLocation() {
       const candidates = [];
       const params = new URLSearchParams(window.location.search);
-
       for (const key of ["url", "text", "title", "link", "shared"]) {
         const val = params.get(key);
         if (val) candidates.push(val);
       }
-      for (const val of params.values()) {
-        if (val) candidates.push(val);
-      }
+      for (const val of params.values()) if (val) candidates.push(val);
       if (window.location.search) {
         try { candidates.push(decodeURIComponent(window.location.search)); } catch {}
         candidates.push(window.location.search);
@@ -2661,7 +2991,6 @@
         candidates.push(window.location.hash);
         try { candidates.push(decodeURIComponent(window.location.hash)); } catch {}
       }
-
       for (const raw of candidates) {
         const found = extractFirstUrl(raw);
         if (found) return found;
@@ -2672,13 +3001,11 @@
     function checkSharedUrl() {
       const sharedUrl = extractSharedUrlFromLocation();
       if (!sharedUrl) return false;
-      try {
-        window.history.replaceState({}, document.title, window.location.pathname || "./");
-      } catch {}
+      try { window.history.replaceState({}, document.title, window.location.pathname || "./"); } catch {}
       return fillInputOnly(sharedUrl, true);
     }
 
-    // ---- Backend Communication & Fast Live Polling ----
+    // ---- Backend Communication & Fast Polling ----
     function setBanner(show, text = "", isErr = false) {
       const b = $("serverBanner");
       b.classList.toggle("show", show);
@@ -2688,7 +3015,8 @@
 
     function scheduleNextPoll() {
       clearTimeout(state.pollTimer);
-      const delay = getActiveDownloads().length > 0 ? 800 : 3200;
+      const running = state.downloads.some((d) => ["QUEUED", "FETCHING", "DOWNLOADING"].includes(d.status));
+      const delay = running ? 800 : 3200;
       state.pollTimer = setTimeout(async () => {
         if (!document.hidden) await refreshDashboard(false);
         scheduleNextPoll();
@@ -2717,7 +3045,7 @@
     async function sendToBackendDownload(url, quality, retryCount = 0) {
       state.isStarting = true;
       updateButtonUI();
-      renderTopLiveBar();
+      renderOngoing();
       try {
         showToast(retryCount === 0 ? "Download in progress..." : "Waking up cloud server — retrying...");
         const ctrl = new AbortController();
@@ -2746,7 +3074,7 @@
         } else {
           state.isStarting = false;
           updateButtonUI();
-          renderTopLiveBar();
+          renderOngoing();
           showToast(data.error || "Failed to start download");
         }
       } catch {
@@ -2756,7 +3084,7 @@
         } else {
           state.isStarting = false;
           updateButtonUI();
-          renderTopLiveBar();
+          renderOngoing();
           setBanner(true, "Engine waking up — tap Refresh or Download again", true);
           showToast("Server waking up — tap Download again");
         }
@@ -2791,10 +3119,140 @@
         setBanner(false);
         state.downloads = mergeServerAndLocalDownloads(data.downloads || []);
         state.storageBytes = Number(data.storage?.app_used) || 0;
-        state.totalSpeed = Number(data.stats?.speed) || 0;
         checkAutoSaveCompleted(state.downloads);
         renderAllViews(forceRender);
       } catch {}
+    }
+
+    // ---- Render Ongoing Downloads Card ----
+    function renderOngoing() {
+      const container = $("ongoingList");
+      const statusHeading = $("downloadStatusText");
+      const activeList = getActiveDownloads();
+      const savingList = Object.values(state.savingTasks);
+
+      if (activeList.length > 0) {
+        statusHeading.textContent = "Ongoing Downloads";
+      } else if (savingList.length > 0) {
+        statusHeading.textContent = "Saving to gallery...";
+      } else if (state.isStarting) {
+        statusHeading.textContent = "Download in progress";
+      } else {
+        statusHeading.textContent = "Ongoing Downloads";
+      }
+
+      const cards = [];
+
+      for (const d of activeList) {
+        const idKey = String(d.id);
+        const idArg = JSON.stringify(idKey);
+        const rawPct = Number(d.progress) || 0;
+        const prev = state.maxProgressMap[idKey] || 0;
+        const pct = d.status === "DOWNLOADING" ? Math.max(prev, rawPct) : prev;
+        state.maxProgressMap[idKey] = pct;
+
+        const pctRound = Math.round(pct);
+        const isPaused = d.status === "PAUSED";
+        const isIndet = !isPaused && (d.status !== "DOWNLOADING" || pct <= 0);
+        const qLabel = QUALITY_LABELS[d.quality] || "Best (HD)";
+        const qShort = QUALITY_SHORT[d.quality] || "HD";
+        const thumbSrc = thumbCache[idKey] || (d.thumbnail && d.thumbnail.startsWith("http") ? d.thumbnail : `${apiBase()}/api/thumb/${d.id}`);
+        const speedTxt = isPaused ? "Paused" : formatSpeed(d.speed);
+        const etaTxt = isPaused ? "Tap ▶ to resume" : formatEtaClock(d.eta);
+
+        cards.push(`
+          <div class="ongoing-item">
+            <div class="og-thumb">
+              <img src="${escapeHtml(thumbSrc)}" alt="" onerror="this.style.display='none'" />
+              <span class="og-res-badge">${escapeHtml(qShort)}</span>
+            </div>
+            <div class="og-body">
+              <div class="og-title">${escapeHtml(d.title || `${d.platform || "Social"} Video`)}</div>
+              <div class="og-sub">
+                <span class="vid-ic">▶</span>
+                <span>${d.quality === "audio" ? "Audio" : "Video"} • ${escapeHtml(qLabel)}</span>
+              </div>
+              <div class="og-prog-row">
+                <div class="prog-track">
+                  <div class="prog-fill ${!isPaused ? "live" : ""} ${isIndet ? "indeterminate" : ""}" style="width:${Math.max(pct, 5)}%"></div>
+                </div>
+                <span class="og-pct">${isIndet ? "…" : pctRound + "%"}</span>
+              </div>
+              <div class="og-meta">
+                <span class="og-meta-item">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ff2b3a" stroke-width="2.5"><path d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>${escapeHtml(speedTxt)}</span>
+                </span>
+                <span class="og-meta-sep">|</span>
+                <span class="og-meta-item">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14" stroke-linecap="round"/></svg>
+                  <span>${escapeHtml(etaTxt)}</span>
+                </span>
+              </div>
+            </div>
+            <div class="og-controls">
+              <button class="circle-btn" type="button" title="${isPaused ? "Resume" : "Pause"}" onclick='taskAction("${isPaused ? "resume" : "pause"}", ${idArg})'>${isPaused ? ICONS.resume : ICONS.pause}</button>
+              <button class="circle-btn" type="button" title="Cancel" onclick='taskAction("cancel", ${idArg})'>${ICONS.close}</button>
+            </div>
+          </div>
+        `);
+      }
+
+      for (const s of savingList) {
+        const idKey = String(s.id);
+        const qShort = QUALITY_SHORT[s.quality] || "HD";
+        const thumbSrc = thumbCache[idKey] || (s.thumbnail && s.thumbnail.startsWith("http") ? s.thumbnail : `${apiBase()}/api/thumb/${s.id}`);
+        cards.push(`
+          <div class="ongoing-item">
+            <div class="og-thumb">
+              <img src="${escapeHtml(thumbSrc)}" alt="" onerror="this.style.display='none'" />
+              <span class="og-res-badge">${escapeHtml(qShort)}</span>
+            </div>
+            <div class="og-body">
+              <div class="og-title">${escapeHtml(s.title)}</div>
+              <div class="og-sub">
+                <span class="vid-ic">✓</span>
+                <span style="color:#ff3b47;font-weight:700;">Saving to gallery...</span>
+              </div>
+              <div class="og-prog-row">
+                <div class="prog-track">
+                  <div class="prog-fill live" style="width:${Math.max(s.pct, 6)}%"></div>
+                </div>
+                <span class="og-pct">${s.pct}%</span>
+              </div>
+              <div class="og-meta">
+                <span>${formatBytes(s.got)}${s.total > 0 ? " / " + formatBytes(s.total) : ""}</span>
+              </div>
+            </div>
+          </div>
+        `);
+      }
+
+      if (!cards.length && state.isStarting) {
+        cards.push(`
+          <div class="ongoing-item">
+            <div class="og-thumb">
+              <svg class="spin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff2b3a" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
+              <span class="og-res-badge">${escapeHtml(QUALITY_SHORT[state.quality] || "HD")}</span>
+            </div>
+            <div class="og-body">
+              <div class="og-title">Connecting to engine...</div>
+              <div class="og-sub"><span>Preparing ${escapeHtml(QUALITY_LABELS[state.quality])} stream</span></div>
+              <div class="og-prog-row">
+                <div class="prog-track"><div class="prog-fill live indeterminate"></div></div>
+                <span class="og-pct">…</span>
+              </div>
+            </div>
+          </div>
+        `);
+      }
+
+      if (!cards.length) {
+        container.innerHTML = `<div class="ongoing-idle"><span>No ongoing downloads — share or paste a link above</span></div>`;
+        return;
+      }
+
+      container.innerHTML = cards.join("");
     }
 
     function computeRenderSignature(list) {
@@ -2804,7 +3262,7 @@
         const sav = state.savingTasks[k] ? state.savingTasks[k].pct : "";
         return `${k}:${d.status}:${d.archived ? 1 : 0}:${Math.round(Number(d.progress) || 0)}:${d.title}:${d.total_bytes}:${hasThumb}:${sav}`;
       }).join("|");
-      return `${rowsSig}::${state.autoSave}`;
+      return `${rowsSig}::${state.autoSave}::${state.isStarting}`;
     }
 
     function renderAllViews(forceRender = false) {
@@ -2816,163 +3274,153 @@
       $("statActive").textContent = active;
       $("statCompleted").textContent = completed;
       $("statFailed").textContent = failed;
-      $("homeCountChip").textContent = list.length;
       $("allCountChip").textContent = list.length;
 
-      const pill = $("liveSpeedPill");
-      if (active > 0 && state.totalSpeed > 0) {
-        pill.textContent = `${formatSpeed(state.totalSpeed)}`;
-        pill.classList.add("show");
-      } else {
-        pill.classList.remove("show");
-      }
-
-      renderTopLiveBar();
       updateButtonUI();
+      renderOngoing();
 
       const sig = computeRenderSignature(list);
-      if (!forceRender && sig === state.lastRenderSig) {
-        return;
-      }
+      if (!forceRender && sig === state.lastRenderSig) return;
       state.lastRenderSig = sig;
 
-      renderTasks(list);
+      renderRecentActivity(list);
+      renderAllDownloadsTab(list);
       renderLibrary(list);
     }
 
-    function squarePreviewHTML(d) {
+    function squarePreviewHTML(d, large = false) {
       const idKey = String(d.id);
-      const idArg = JSON.stringify(String(d.id));
+      const idArg = JSON.stringify(idKey);
       const isAudio = (d.category || "").toUpperCase() === "AUDIO" || (d.filename || "").toLowerCase().endsWith(".mp3");
       const cachedFrame = thumbCache[idKey] || (d.serverId ? thumbCache[String(d.serverId)] : "");
       const imgSrc = cachedFrame || (d.archived ? (d.thumbnail || "") : `${apiBase()}/api/thumb/${d.id}`);
       const altThumb = (!cachedFrame && d.thumbnail && d.thumbnail.startsWith("http")) ? escapeHtml(d.thumbnail) : "";
       const badge = isAudio ? "MP3" : "MP4";
       return `
-        <div class="sq-preview" onclick='openPlayer(${idArg})' title="Play Preview">
+        <div class="sq-preview ${large ? "lg" : ""}" onclick='openPlayer(${idArg})' title="Play Preview">
           ${imgSrc
-            ? `<img src="${escapeHtml(imgSrc)}" data-alt-thumb="${altThumb}" alt="Video Thumbnail" onload='handleThumbLoad(this, ${idArg})' onerror='handleThumbError(this, ${idArg}, ${isAudio})' />`
-            : `<div class="sq-fallback-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg></div>`
+            ? `<img src="${escapeHtml(imgSrc)}" data-alt-thumb="${altThumb}" alt="Thumbnail" onload='handleThumbLoad(this, ${idArg})' onerror='handleThumbError(this, ${idArg}, ${isAudio})' />`
+            : `<div class="sq-fallback-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg></div>`
           }
           <div class="sq-play-overlay">
             <div class="sq-play-btn">${ICONS.play}</div>
           </div>
-          <span class="sq-badge">${badge}</span>
+          ${large ? `<span class="sq-badge">${badge}</span>` : ""}
         </div>
       `;
     }
 
-    function taskCardHTML(d) {
-      const idKey = String(d.id);
-      const idArg = JSON.stringify(idKey);
-      const status = d.status || "QUEUED";
-      const rawPct = Number(d.progress) || 0;
-      const isFailed = status === "FAILED";
-      const isDone = status === "COMPLETED";
-      const isLive = ["QUEUED", "FETCHING", "DOWNLOADING"].includes(status);
-      const isYt = (d.platform || "").toLowerCase() === "youtube" || isYouTubeUrl(d.url);
-
-      let pct = rawPct;
-      if (status === "DOWNLOADING") {
-        const prev = state.maxProgressMap[idKey] || 0;
-        pct = Math.max(prev, rawPct);
-        state.maxProgressMap[idKey] = pct;
-      } else if (isDone) {
-        pct = 100;
-        state.maxProgressMap[idKey] = 100;
-      } else if (isFailed) {
-        delete state.maxProgressMap[idKey];
+    // ---- Render Recent Activity on Home ----
+    function renderRecentActivity(list) {
+      const el = $("recentActivityList");
+      const recent = list.filter((d) => d.status === "COMPLETED" || d.status === "FAILED");
+      if (!recent.length) {
+        el.innerHTML = `<div class="empty-state">No recent activity yet. Paste a link above to start.</div>`;
+        return;
       }
 
-      if (isDone) {
-        const saving = state.savingTasks[idKey];
-        const autoSaved = !saving && (d.archived || (state.autoSave && state.savedIds.has(idKey)));
-        const subClass = saving ? "saving" : (autoSaved ? "saved" : "");
+      el.innerHTML = recent.slice(0, 6).map((d) => {
+        const idKey = String(d.id);
+        const idArg = JSON.stringify(idKey);
+        const isFailed = d.status === "FAILED";
         const ago = formatTimeAgo(d.created_at);
         const sizeTxt = formatBytes(d.total_bytes);
-        const subLabel = saving
-          ? `Saving to gallery... ${saving.pct}%`
-          : `${sizeTxt}${ago ? " • " + ago : ""}${autoSaved ? " • Gallery ✓" : ""}`;
+
+        if (isFailed) {
+          return `
+            <div class="activity-row" onclick='taskAction("retry", ${idArg})'>
+              <div class="status-circle failed">!</div>
+              <div class="act-info">
+                <div class="act-title">Download Failed</div>
+                <div class="act-sub">${escapeHtml(d.error || d.title || "Tap to retry")}</div>
+              </div>
+              <span class="act-time">${escapeHtml(ago)}</span>
+              <button class="mini-btn accent" type="button" title="Retry" onclick='event.stopPropagation();taskAction("retry", ${idArg})'>↻</button>
+            </div>
+          `;
+        }
 
         return `
-          <div class="done-row">
-            ${squarePreviewHTML(d)}
-            <div class="task-info" onclick='openPlayer(${idArg})' style="cursor:pointer;">
-              <div class="task-title">${escapeHtml(d.title || d.platform || "Media")}</div>
-              <div class="task-meta-row">
-                <span class="plat-tag">${escapeHtml(d.platform || "Web")}</span>
-                <span class="task-sub ${subClass}">${escapeHtml(subLabel)}</span>
+          <div class="activity-row" onclick='openPlayer(${idArg})'>
+            <div class="status-circle">${ICONS.check}</div>
+            <div class="act-info">
+              <div class="act-title">Download Completed!</div>
+              <div class="act-sub">${escapeHtml(d.title || d.platform || "Video")} • ${escapeHtml(sizeTxt)}</div>
+            </div>
+            <span class="act-time">${escapeHtml(ago)}</span>
+            ${squarePreviewHTML(d, false)}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ---- Render Full Downloads Tab (All Videos, Newest on Top) ----
+    function renderAllDownloadsTab(list) {
+      const el = $("allTaskList");
+      if (!list.length) {
+        el.innerHTML = `<div class="empty-state">No download history yet.</div>`;
+        return;
+      }
+
+      el.innerHTML = list.map((d) => {
+        const idKey = String(d.id);
+        const idArg = JSON.stringify(idKey);
+        const isDone = d.status === "COMPLETED";
+        const isFailed = d.status === "FAILED";
+        const isYt = (d.platform || "").toLowerCase() === "youtube" || isYouTubeUrl(d.url);
+        const ago = formatTimeAgo(d.created_at);
+
+        if (isDone) {
+          const saving = state.savingTasks[idKey];
+          const autoSaved = !saving && (d.archived || (state.autoSave && state.savedIds.has(idKey)));
+          const subLabel = saving
+            ? `Saving to gallery... ${saving.pct}%`
+            : `${formatBytes(d.total_bytes)}${ago ? " • " + ago : ""}${autoSaved ? " • Gallery ✓" : ""}`;
+          return `
+            <div class="done-row">
+              ${squarePreviewHTML(d, true)}
+              <div class="task-info" onclick='openPlayer(${idArg})' style="cursor:pointer;">
+                <div class="task-title">${escapeHtml(d.title || d.platform || "Media")}</div>
+                <div class="task-meta-row">
+                  <span class="plat-tag">${escapeHtml(d.platform || "Web")}</span>
+                  <span class="task-sub ${autoSaved ? "saved" : ""}">${escapeHtml(subLabel)}</span>
+                </div>
+              </div>
+              <div class="task-actions">
+                <button class="mini-btn" type="button" title="Share" onclick='shareTaskById(${idArg})'>${ICONS.share}</button>
+                <button class="mini-btn accent" type="button" title="${d.archived ? "Re-download" : "Save"}" onclick='saveTaskById(${idArg})'>${saving ? ICONS.spinner : (d.archived ? ICONS.redownload : ICONS.download)}</button>
+                <button class="mini-btn" type="button" title="Delete" onclick='deleteTask(${idArg})'>✕</button>
               </div>
             </div>
+          `;
+        }
+
+        const pct = Math.round(Number(d.progress) || 0);
+        return `
+          <div class="done-row">
+            <div class="status-circle ${isFailed ? "failed" : ""}">${isFailed ? "!" : pct + "%"}</div>
+            <div class="task-info">
+              <div class="task-title">${escapeHtml(d.title || d.platform || "Media")}</div>
+              <div class="task-sub ${isFailed ? "err" : ""}">${escapeHtml(isFailed ? (d.error || "Download failed") : `${d.status} • ${pct}%`)}</div>
+            </div>
             <div class="task-actions">
-              <button class="mini-btn" type="button" title="Share to Social Media" onclick='shareTaskById(${idArg})'>${ICONS.share}</button>
-              <button class="mini-btn accent" type="button" title="${d.archived ? "Re-download" : "Save to Gallery"}" onclick='saveTaskById(${idArg})'>${saving ? ICONS.spinner : (d.archived ? ICONS.redownload : ICONS.download)}</button>
-              <button class="mini-btn" type="button" title="Delete" onclick='deleteTask(${idArg})'>✕</button>
+              ${isFailed && isYt ? `<button class="mini-btn accent" type="button" onclick='openYtSaveById(${idArg})'>⚡</button>` : ""}
+              ${isFailed ? `<button class="mini-btn accent" type="button" onclick='taskAction("retry", ${idArg})'>↻</button>` : `<button class="mini-btn" type="button" onclick='taskAction("cancel", ${idArg})'>■</button>`}
+              <button class="mini-btn" type="button" onclick='deleteTask(${idArg})'>✕</button>
             </div>
           </div>
         `;
-      }
-
-      const pctRound = Math.round(pct);
-      let badgeText = `${pctRound}%`;
-      if (isFailed) badgeText = "!";
-      else if (status === "FETCHING" || status === "QUEUED") badgeText = "…";
-
-      let subText = `${d.platform || "Web"} • ${status}`;
-      if (isFailed) subText = d.error || "Download failed — tap Refresh";
-      else if (status === "DOWNLOADING") {
-        subText = `Download in progress • ${formatBytes(d.downloaded_bytes)}${d.total_bytes ? " / " + formatBytes(d.total_bytes) : ""}`;
-      } else if (status === "FETCHING") {
-        subText = `Download in progress • Preparing ${QUALITY_LABELS[d.quality] || "HD"}...`;
-      }
-
-      let actions = "";
-      if (isFailed) {
-        if (isYt) {
-          actions += `<button class="mini-btn accent" type="button" title="Open YTSave" onclick='openYtSaveById(${idArg})'>⚡</button>`;
-        }
-        actions += `<button class="mini-btn accent" type="button" title="Retry" onclick='taskAction("retry", ${idArg})'>↻</button>`;
-      } else if (status === "PAUSED") {
-        actions += `<button class="mini-btn accent" type="button" title="Resume" onclick='taskAction("resume", ${idArg})'>▶</button>`;
-      } else {
-        actions += `<button class="mini-btn" type="button" title="Cancel" onclick='taskAction("cancel", ${idArg})'>■</button>`;
-      }
-      actions += `<button class="mini-btn" type="button" title="Delete" onclick='deleteTask(${idArg})'>✕</button>`;
-
-      return `
-        <div class="task-item ${isLive ? "is-live" : ""}">
-          <div class="task-top">
-            <div class="task-badge ${isFailed ? "failed" : ""}">${badgeText}</div>
-            <div class="task-info">
-              <div class="task-title">${escapeHtml(d.title || d.platform || "Media")}</div>
-              <div class="task-sub ${isFailed ? "err" : ""}">${escapeHtml(subText)}</div>
-            </div>
-            <div class="task-actions">${actions}</div>
-          </div>
-        </div>
-      `;
+      }).join("");
     }
 
-    function renderTasks(list) {
-      const homeEl = $("homeTaskList");
-      const allEl = $("allTaskList");
-      if (!list.length) {
-        homeEl.innerHTML = `<div class="empty-state">Share any social media video to TurboLoad or paste a link above.</div>`;
-        allEl.innerHTML = `<div class="empty-state">No download history yet.</div>`;
-        return;
-      }
-      const html = list.map(taskCardHTML).join("");
-      homeEl.innerHTML = html;
-      allEl.innerHTML = html;
-    }
-
+    // ---- Render Library Tab ----
     function renderLibrary(list) {
       const completed = list.filter((d) => d.status === "COMPLETED");
       const totalLocalBytes = completed.reduce((acc, d) => acc + (Number(d.total_bytes) || 0), 0);
       $("storageLabel").textContent = `${completed.length} files • ${formatBytes(state.storageBytes || totalLocalBytes)}`;
       const libEl = $("libraryList");
       if (!completed.length) {
-        libEl.innerHTML = `<div class="empty-state">Completed videos will appear here with video preview & share.</div>`;
+        libEl.innerHTML = `<div class="empty-state">Completed videos will appear here with preview & share.</div>`;
         return;
       }
 
@@ -2982,7 +3430,7 @@
         const saving = state.savingTasks[idKey];
         return `
           <div class="sq-card">
-            ${squarePreviewHTML(d)}
+            ${squarePreviewHTML(d, true)}
             <div class="sq-card-body">
               <div class="sq-card-title" onclick='openPlayer(${idArg})'>${escapeHtml(d.title || "Media")}</div>
               <div class="sq-card-foot">
@@ -3073,6 +3521,7 @@
 
     // ---- Event Listeners ----
     $("refreshAppBtn").addEventListener("click", hardRefreshApp);
+    $("topSettingsBtn").addEventListener("click", () => switchView("settings"));
 
     $("qualityTrigger").addEventListener("click", (e) => {
       e.stopPropagation();
@@ -3151,7 +3600,11 @@
     });
 
     $("downloadBtn").addEventListener("click", handleDownloadClick);
-    $("clearFailedBtn").addEventListener("click", clearFailed);
+
+    $("themeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+    });
 
     $("autoSaveToggle").addEventListener("click", () => {
       state.autoSave = !state.autoSave;
@@ -3172,11 +3625,6 @@
       localStorage.setItem("tl_auto_paste", String(state.autoPaste));
       applyModeUI();
       showToast(state.autoPaste ? "Auto-Paste ON" : "Auto-Paste OFF");
-    });
-
-    $("themeBtn").addEventListener("click", () => {
-      state.theme = state.theme === "dark" ? "light" : "dark";
-      applyTheme();
     });
 
     document.querySelectorAll(".nav-item").forEach((btn) => {
@@ -3215,6 +3663,7 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
+    initTabSwipe();
     applyTheme();
     applyModeUI();
     renderAllViews(true);
