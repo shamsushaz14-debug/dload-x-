@@ -610,7 +610,7 @@
     .spin { animation: spin 0.85s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Section Card (Ongoing Downloads / Recent Activity / All Downloads) */
+    /* Section Card */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -684,7 +684,7 @@
       border-radius: 999px;
     }
 
-    /* Ongoing Download Row (Exact Screenshot Layout) */
+    /* Ongoing Download Row */
     .ongoing-list {
       display: flex;
       flex-direction: column;
@@ -1002,23 +1002,23 @@
       flex-shrink: 0;
     }
 
-    /* Square Actual Thumbnail with Clean White Play Icon (No Red Circle) */
+    /* Square Actual Video Preview Thumbnail (Clean White Play Icon, No Red Circle) */
     .sq-preview {
       position: relative;
-      width: 58px;
-      height: 58px;
+      width: 60px;
+      height: 60px;
       aspect-ratio: 1 / 1;
       border-radius: 12px;
       overflow: hidden;
-      background: var(--surface-2);
+      background: linear-gradient(135deg, #24242a, #15151a);
       border: 1px solid var(--border);
       flex-shrink: 0;
       cursor: pointer;
     }
 
     .sq-preview.lg {
-      width: 70px;
-      height: 70px;
+      width: 72px;
+      height: 72px;
     }
 
     .sq-preview img,
@@ -1027,6 +1027,19 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .sq-thumb-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, #1d1d22 20%, #2a2a32 45%, #1d1d22 70%);
+      background-size: 200% 100%;
+      animation: thumbPulse 1.3s linear infinite;
+    }
+
+    @keyframes thumbPulse {
+      from { background-position: 200% 0; }
+      to { background-position: -200% 0; }
     }
 
     .sq-fallback-icon {
@@ -1041,9 +1054,10 @@
     .sq-play-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(0, 0, 0, 0.22);
       display: grid;
       place-items: center;
+      z-index: 2;
     }
 
     .sq-play-btn {
@@ -1058,13 +1072,14 @@
       width: 22px;
       height: 22px;
       fill: currentColor;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
     }
 
     .sq-badge {
       position: absolute;
       bottom: 3px;
       right: 3px;
+      z-index: 3;
       font-size: 8.5px;
       font-weight: 800;
       padding: 1px 5px;
@@ -1204,6 +1219,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      cursor: pointer;
     }
 
     .sq-card-foot {
@@ -1336,9 +1352,7 @@
       will-change: transform, opacity;
     }
 
-    .view.active {
-      display: block;
-    }
+    .view.active { display: block; }
 
     .view.slide-from-right {
       animation: slideFromRight 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1447,7 +1461,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.76);
+      background: rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(5px);
       display: none;
       align-items: flex-end;
@@ -1500,6 +1514,7 @@
     }
 
     .player-box {
+      position: relative;
       width: 100%;
       border-radius: 16px;
       overflow: hidden;
@@ -1508,11 +1523,33 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 190px;
+      min-height: 210px;
     }
 
-    .player-box video { width: 100%; max-height: 58vh; display: block; }
-    .player-box audio { width: 100%; margin: 26px 14px; }
+    .player-box video {
+      width: 100%;
+      max-height: 58vh;
+      display: block;
+      background: #000;
+    }
+
+    .player-box audio {
+      width: 100%;
+      margin: 26px 14px;
+    }
+
+    .player-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 36px 18px;
+      color: #d4d4d8;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
 
     .player-foot { display: flex; gap: 10px; }
 
@@ -1669,7 +1706,6 @@
             </div>
           </div>
 
-          <!-- Stylized Launching Rocket SVG -->
           <svg class="hero-rocket" viewBox="0 0 160 130" fill="none">
             <defs>
               <linearGradient id="rkBody" x1="0" y1="0" x2="1" y2="1">
@@ -2001,6 +2037,171 @@
       audio: "MP3"
     };
 
+    // =========================================================================
+    // Persistent IndexedDB Media & Actual Thumbnail Vault
+    // Keeps downloaded videos & real extracted frames playable offline/after
+    // Render restarts across Home, Downloads, and Library tabs.
+    // =========================================================================
+    const MediaDB = (() => {
+      const DB_NAME = "TurboLoadVault_v1";
+      const DB_VER = 1;
+      let dbPromise = null;
+
+      function open() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve) => {
+          if (!window.indexedDB) { resolve(null); return; }
+          try {
+            const req = indexedDB.open(DB_NAME, DB_VER);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains("videos")) {
+                db.createObjectStore("videos", { keyPath: "key" });
+              }
+              if (!db.objectStoreNames.contains("thumbs")) {
+                db.createObjectStore("thumbs", { keyPath: "key" });
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch {
+            resolve(null);
+          }
+        });
+        return dbPromise;
+      }
+
+      async function getFrom(storeName, keys) {
+        const db = await open();
+        if (!db) return null;
+        const list = (Array.isArray(keys) ? keys : [keys]).filter(Boolean);
+        for (const k of list) {
+          const rec = await new Promise((resolve) => {
+            try {
+              const tx = db.transaction(storeName, "readonly");
+              const req = tx.objectStore(storeName).get(String(k));
+              req.onsuccess = () => resolve(req.result || null);
+              req.onerror = () => resolve(null);
+            } catch {
+              resolve(null);
+            }
+          });
+          if (rec) return rec;
+        }
+        return null;
+      }
+
+      async function pruneVideos(db, maxItems = 24, maxBytes = 280 * 1024 * 1024) {
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction("videos", "readwrite");
+            const store = tx.objectStore("videos");
+            const req = store.getAll();
+            req.onsuccess = () => {
+              const items = (req.result || []).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+              let used = 0;
+              items.forEach((item, idx) => {
+                const sz = item.blob ? item.blob.size : 0;
+                if (idx >= maxItems || used + sz > maxBytes) {
+                  store.delete(item.key);
+                } else {
+                  used += sz;
+                }
+              });
+              resolve();
+            };
+            req.onerror = () => resolve();
+          } catch {
+            resolve();
+          }
+        });
+      }
+
+      async function saveVideo(key, blob, filename, mime) {
+        if (!key || !blob || blob.size > 180 * 1024 * 1024) return;
+        const db = await open();
+        if (!db) return;
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction("videos", "readwrite");
+            tx.objectStore("videos").put({
+              key: String(key),
+              blob,
+              filename: filename || "video.mp4",
+              mime: mime || blob.type || "video/mp4",
+              ts: Date.now()
+            });
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch {
+            resolve();
+          }
+        });
+        await pruneVideos(db);
+      }
+
+      async function saveThumb(key, dataUrl) {
+        if (!key || !dataUrl || dataUrl.length < 300) return;
+        const db = await open();
+        if (!db) return;
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction("thumbs", "readwrite");
+            tx.objectStore("thumbs").put({ key: String(key), dataUrl, ts: Date.now() });
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch {
+            resolve();
+          }
+        });
+      }
+
+      async function getAllThumbs() {
+        const db = await open();
+        if (!db) return [];
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction("thumbs", "readonly");
+            const req = tx.objectStore("thumbs").getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => resolve([]);
+          } catch {
+            resolve([]);
+          }
+        });
+      }
+
+      async function deleteKeys(keys) {
+        const db = await open();
+        if (!db) return;
+        const list = (Array.isArray(keys) ? keys : [keys]).filter(Boolean);
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(["videos", "thumbs"], "readwrite");
+            const vs = tx.objectStore("videos");
+            const ts = tx.objectStore("thumbs");
+            for (const k of list) {
+              vs.delete(String(k));
+              ts.delete(String(k));
+            }
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch {
+            resolve();
+          }
+        });
+      }
+
+      return {
+        getVideo: (keys) => getFrom("videos", keys),
+        getThumb: (keys) => getFrom("thumbs", keys),
+        saveVideo,
+        saveThumb,
+        getAllThumbs,
+        deleteKeys
+      };
+    })();
+
     function loadSavedIds() {
       try {
         const raw = JSON.parse(localStorage.getItem("tl_saved_ids") || "[]");
@@ -2025,7 +2226,8 @@
     const thumbCache = loadThumbCache();
     let localHistory = loadLocalHistory();
     const blobCache = new Map();
-    const pendingThumbExtracts = new Set();
+    const activePreviewJobs = new Set();
+    const failedPreviewAttempts = new Map();
 
     function persistLocalHistory() {
       try {
@@ -2037,6 +2239,83 @@
 
     function historyKeyFor(d) {
       return `${String(d.url || "").trim()}||${String(d.filename || d.title || "").trim()}`;
+    }
+
+    function allMediaKeysFor(d) {
+      if (!d) return [];
+      const keys = [];
+      const hKey = historyKeyFor(d);
+      if (hKey && hKey !== "||") keys.push(hKey);
+      if (d.id != null) keys.push(String(d.id));
+      if (d.serverId != null) keys.push(String(d.serverId));
+      const matched = localHistory.find((x) => x.key === hKey || String(x.id) === String(d.id) || (d.serverId != null && String(x.serverId) === String(d.serverId)));
+      if (matched) {
+        keys.push(String(matched.id));
+        if (matched.serverId != null) keys.push(String(matched.serverId));
+      }
+      return Array.from(new Set(keys));
+    }
+
+    function getCachedThumbFor(d) {
+      for (const k of allMediaKeysFor(d)) {
+        if (thumbCache[k]) return thumbCache[k];
+      }
+      return "";
+    }
+
+    function getCachedBlobFor(d) {
+      for (const k of allMediaKeysFor(d)) {
+        if (blobCache.has(k)) return blobCache.get(k);
+      }
+      return null;
+    }
+
+    function persistThumbCache() {
+      try {
+        const keys = Object.keys(thumbCache);
+        if (keys.length > 36) {
+          for (const oldKey of keys.slice(0, keys.length - 36)) delete thumbCache[oldKey];
+        }
+        localStorage.setItem("tl_thumbs_v1", JSON.stringify(thumbCache));
+      } catch {
+        try {
+          const keys = Object.keys(thumbCache);
+          for (const oldKey of keys.slice(0, Math.max(0, keys.length - 10))) delete thumbCache[oldKey];
+          localStorage.setItem("tl_thumbs_v1", JSON.stringify(thumbCache));
+        } catch {}
+      }
+    }
+
+    function applyThumbToDOM(d, dataUrl) {
+      if (!d || !dataUrl) return;
+      const keys = new Set(allMediaKeysFor(d));
+      document.querySelectorAll("[data-preview-key]").forEach((box) => {
+        const boxKey = box.getAttribute("data-preview-key");
+        if (!keys.has(boxKey)) return;
+        let img = box.querySelector("img.actual-thumb-img");
+        if (!img) {
+          const shimmer = box.querySelector(".sq-thumb-shimmer, .sq-fallback-icon, video");
+          if (shimmer) shimmer.remove();
+          img = document.createElement("img");
+          img.className = "actual-thumb-img";
+          img.alt = "Video Preview";
+          box.insertBefore(img, box.firstChild);
+        }
+        if (img.src !== dataUrl) img.src = dataUrl;
+      });
+    }
+
+    function saveThumbForTask(d, dataUrl) {
+      if (!d || !dataUrl || dataUrl.length < 300) return;
+      const keys = allMediaKeysFor(d);
+      const primaryKey = historyKeyFor(d) !== "||" ? historyKeyFor(d) : String(d.id);
+      for (const k of keys) {
+        thumbCache[k] = dataUrl;
+      }
+      persistThumbCache();
+      MediaDB.saveThumb(primaryKey, dataUrl);
+      if (d.id != null) MediaDB.saveThumb(String(d.id), dataUrl);
+      applyThumbToDOM(d, dataUrl);
     }
 
     function recordCompletedToLocalHistory(d) {
@@ -2068,8 +2347,10 @@
       } else {
         localHistory.unshift(snap);
       }
-      if (thumbCache[idStr] && !thumbCache[snap.id]) {
-        thumbCache[snap.id] = thumbCache[idStr];
+      const existingThumb = getCachedThumbFor(d) || thumbCache[snap.id];
+      if (existingThumb) {
+        thumbCache[snap.id] = existingThumb;
+        thumbCache[key] = existingThumb;
       }
       persistLocalHistory();
     }
@@ -2105,31 +2386,6 @@
       return merged;
     }
 
-    function persistThumbCache() {
-      try {
-        const keys = Object.keys(thumbCache);
-        if (keys.length > 40) {
-          for (const oldKey of keys.slice(0, keys.length - 40)) delete thumbCache[oldKey];
-        }
-        localStorage.setItem("tl_thumbs_v1", JSON.stringify(thumbCache));
-      } catch {
-        try {
-          const keys = Object.keys(thumbCache);
-          for (const oldKey of keys.slice(0, Math.max(0, keys.length - 12))) delete thumbCache[oldKey];
-          localStorage.setItem("tl_thumbs_v1", JSON.stringify(thumbCache));
-        } catch {}
-      }
-    }
-
-    function saveThumbData(idKey, dataUrl) {
-      if (!dataUrl || dataUrl.length < 400) return;
-      if (thumbCache[idKey] === dataUrl) return;
-      thumbCache[idKey] = dataUrl;
-      const h = localHistory.find((x) => String(x.serverId) === idKey || String(x.id) === idKey);
-      if (h) thumbCache[h.id] = dataUrl;
-      persistThumbCache();
-    }
-
     const state = {
       currentView: "home",
       autoSave: localStorage.getItem("tl_auto_save") !== "false",
@@ -2147,6 +2403,8 @@
       ytCancelled: false,
       ytProgressTimer: null,
       playerTaskId: null,
+      activePlayerUrl: null,
+      playerOpenToken: 0,
       lastRenderSig: "",
       maxProgressMap: {},
       savingTasks: {},
@@ -2246,6 +2504,11 @@
       return u.includes("youtube.com") || u.includes("youtu.be");
     }
 
+    function isAudioTask(d) {
+      if (!d) return false;
+      return (d.category || "").toUpperCase() === "AUDIO" || (d.filename || "").toLowerCase().endsWith(".mp3") || d.quality === "audio";
+    }
+
     function getActiveDownloads() {
       return state.downloads.filter((d) => ["QUEUED", "FETCHING", "DOWNLOADING", "PAUSED"].includes(d.status));
     }
@@ -2289,6 +2552,7 @@
       if (prevIdx !== nextIdx) {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
+      hydrateMissingPreviews(state.downloads);
     }
 
     // ---- Left / Right Touch Swipe Navigation Across All 4 Tabs ----
@@ -2313,14 +2577,10 @@
       const resetActiveViewTransform = (animate = true) => {
         const activeEl = $("view-" + state.currentView);
         if (!activeEl) return;
-        if (animate) {
-          activeEl.style.transition = "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)";
-        }
+        if (animate) activeEl.style.transition = "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)";
         activeEl.style.transform = "";
         if (animate) {
-          setTimeout(() => {
-            if (activeEl) activeEl.style.transition = "";
-          }, 210);
+          setTimeout(() => { if (activeEl) activeEl.style.transition = ""; }, 210);
         }
       };
 
@@ -2388,7 +2648,6 @@
             return;
           }
         }
-
         resetActiveViewTransform(true);
       }, { passive: true });
 
@@ -2576,65 +2835,265 @@
       if (found && found.url) openYtSave(found.url);
     }
 
-    // ---- Actual Video Frame Extraction from Blob ----
-    function extractThumbFromBlob(idKey, blob, isAudio) {
-      if (isAudio || thumbCache[idKey] || pendingThumbExtracts.has(idKey)) return;
-      pendingThumbExtracts.add(idKey);
-
-      const objUrl = URL.createObjectURL(blob);
-      const vid = document.createElement("video");
-      vid.src = objUrl;
-      vid.muted = true;
-      vid.playsInline = true;
-      vid.preload = "auto";
-      vid.style.cssText = "position:fixed;left:-9999px;top:0;width:160px;height:160px;opacity:0.01;pointer-events:none;";
-      document.body.appendChild(vid);
-
-      const cleanup = () => {
-        pendingThumbExtracts.delete(idKey);
-        try { vid.pause(); } catch {}
-        vid.removeAttribute("src");
-        vid.remove();
-        URL.revokeObjectURL(objUrl);
-      };
-
-      const timer = setTimeout(cleanup, 7000);
-
-      vid.addEventListener("loadeddata", () => {
-        try { vid.currentTime = Math.min(0.8, Math.max(0.15, (vid.duration || 1) * 0.15)); } catch {}
-      }, { once: true });
-
-      vid.addEventListener("seeked", () => {
-        clearTimeout(timer);
-        if (vid.videoWidth && vid.videoHeight) {
+    // =========================================================================
+    // Guaranteed Actual Video Frame & Thumbnail Extraction Engine
+    // =========================================================================
+    function resizeImageBlobToDataUrl(imgBlob) {
+      return new Promise((resolve) => {
+        if (!imgBlob || imgBlob.size < 200) { resolve(""); return; }
+        const objUrl = URL.createObjectURL(imgBlob);
+        const img = new Image();
+        const done = (val) => {
+          URL.revokeObjectURL(objUrl);
+          resolve(val || "");
+        };
+        img.onload = () => {
           try {
+            if (img.naturalWidth < 20 || img.naturalHeight < 20) { done(""); return; }
+            const w = Math.min(img.naturalWidth, 320);
+            const h = Math.max(1, Math.round((w / img.naturalWidth) * img.naturalHeight));
             const canvas = document.createElement("canvas");
-            const w = Math.min(vid.videoWidth, 220);
-            const h = Math.round((w / vid.videoWidth) * vid.videoHeight);
             canvas.width = w;
-            canvas.height = Math.max(h, 1);
-            canvas.getContext("2d").drawImage(vid, 0, 0, canvas.width, canvas.height);
-            const dataUrl = canvas.toDataURL("image/jpeg", 0.74);
-            if (dataUrl && dataUrl.length > 500) {
-              saveThumbData(idKey, dataUrl);
-              renderAllViews(true);
-            }
-          } catch {}
-        }
-        cleanup();
-      }, { once: true });
-
-      vid.addEventListener("error", () => { clearTimeout(timer); cleanup(); }, { once: true });
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+            done(dataUrl && dataUrl.length > 400 ? dataUrl : "");
+          } catch {
+            done("");
+          }
+        };
+        img.onerror = () => done("");
+        img.src = objUrl;
+      });
     }
 
-    // ---- Fetch & Cache Blob ----
+    function isMostlyBlackFrame(ctx, w, h) {
+      try {
+        const data = ctx.getImageData(0, 0, w, h).data;
+        let bright = 0;
+        const step = Math.max(4, Math.floor(data.length / 400) * 4);
+        let samples = 0;
+        for (let i = 0; i < data.length; i += step) {
+          const lum = (data[i] + data[i + 1] + data[i + 2]) / 3;
+          if (lum > 18) bright++;
+          samples++;
+        }
+        return samples > 0 && bright / samples < 0.08;
+      } catch {
+        return false;
+      }
+    }
+
+    function extractRealFrameFromVideoUrl(videoUrl, isCrossOrigin = false) {
+      return new Promise((resolve) => {
+        const vid = document.createElement("video");
+        if (isCrossOrigin) vid.crossOrigin = "anonymous";
+        vid.muted = true;
+        vid.playsInline = true;
+        vid.setAttribute("playsinline", "");
+        vid.setAttribute("webkit-playsinline", "");
+        vid.preload = "auto";
+        vid.style.cssText = "position:fixed;left:-9999px;top:0;width:240px;height:240px;opacity:0.01;pointer-events:none;";
+        document.body.appendChild(vid);
+
+        let finished = false;
+        let seekStep = 0;
+
+        const finish = (dataUrl) => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
+          try { vid.pause(); } catch {}
+          vid.removeAttribute("src");
+          try { vid.load(); } catch {}
+          vid.remove();
+          resolve(dataUrl || "");
+        };
+
+        const timer = setTimeout(() => finish(""), 10000);
+
+        const tryCapture = () => {
+          if (!vid.videoWidth || !vid.videoHeight) return "";
+          try {
+            const w = Math.min(vid.videoWidth, 320);
+            const h = Math.max(1, Math.round((w / vid.videoWidth) * vid.videoHeight));
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(vid, 0, 0, w, h);
+            // If first frame is pure black fade-in, try seeking deeper once
+            if (seekStep === 0 && isMostlyBlackFrame(ctx, w, h) && vid.duration > 1.5) {
+              seekStep = 1;
+              vid.currentTime = Math.min(vid.duration * 0.35, 3.0);
+              return null;
+            }
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+            return dataUrl && dataUrl.length > 500 ? dataUrl : "";
+          } catch {
+            return "";
+          }
+        };
+
+        vid.addEventListener("loadeddata", () => {
+          try {
+            const targetT = vid.duration && isFinite(vid.duration)
+              ? Math.min(0.9, Math.max(0.15, vid.duration * 0.14))
+              : 0.4;
+            vid.currentTime = targetT;
+          } catch {
+            const cap = tryCapture();
+            if (cap !== null) finish(cap);
+          }
+        }, { once: true });
+
+        vid.addEventListener("seeked", () => {
+          const cap = tryCapture();
+          if (cap !== null) finish(cap);
+        });
+
+        vid.addEventListener("error", () => finish(""), { once: true });
+
+        vid.src = videoUrl;
+        try { vid.load(); } catch {}
+      });
+    }
+
+    async function extractRealFrameFromBlob(blob) {
+      if (!blob) return "";
+      const objUrl = URL.createObjectURL(blob);
+      try {
+        return await extractRealFrameFromVideoUrl(objUrl, false);
+      } finally {
+        URL.revokeObjectURL(objUrl);
+      }
+    }
+
+    async function fetchServerThumbDataUrl(taskId) {
+      try {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 8000);
+        const res = await fetch(`${apiBase()}/api/thumb/${taskId}`, { signal: ctrl.signal });
+        clearTimeout(tid);
+        if (!res.ok) return "";
+        const blob = await res.blob();
+        if (!blob || blob.size < 200) return "";
+        return await resizeImageBlobToDataUrl(blob);
+      } catch {
+        return "";
+      }
+    }
+
+    // Ensures every completed video gets its ACTUAL video frame/thumbnail
+    async function ensureActualPreview(d) {
+      if (!d || d.status !== "COMPLETED") return;
+      if (getCachedThumbFor(d)) return;
+
+      const jobKey = String(d.id);
+      if (activePreviewJobs.has(jobKey)) return;
+      const lastFail = failedPreviewAttempts.get(jobKey) || 0;
+      if (Date.now() - lastFail < 25000) return;
+
+      activePreviewJobs.add(jobKey);
+      try {
+        const keys = allMediaKeysFor(d);
+
+        // Stage 1: Check persistent IndexedDB thumbnail vault
+        const dbThumb = await MediaDB.getThumb(keys);
+        if (dbThumb && dbThumb.dataUrl) {
+          saveThumbForTask(d, dbThumb.dataUrl);
+          return;
+        }
+
+        // Stage 2: Extract real frame directly from local video Blob (in-memory or IndexedDB)
+        if (!isAudioTask(d)) {
+          let localEntry = getCachedBlobFor(d);
+          if (!localEntry) {
+            const dbVid = await MediaDB.getVideo(keys);
+            if (dbVid && dbVid.blob) {
+              localEntry = { blob: dbVid.blob, filename: dbVid.filename, mime: dbVid.mime };
+              blobCache.set(String(d.id), localEntry);
+            }
+          }
+          if (localEntry && localEntry.blob) {
+            const frame = await extractRealFrameFromBlob(localEntry.blob);
+            if (frame) {
+              saveThumbForTask(d, frame);
+              return;
+            }
+          }
+        }
+
+        // Stage 3: Fetch server cached thumbnail via CORS-clean fetch() -> resize & persist
+        if (!d.archived) {
+          const srvThumb = await fetchServerThumbDataUrl(d.id);
+          if (srvThumb) {
+            saveThumbForTask(d, srvThumb);
+            return;
+          }
+        }
+
+        // Stage 4: Extract real frame directly from cloud video stream (CORS-enabled)
+        if (!d.archived && !isAudioTask(d)) {
+          const streamFrame = await extractRealFrameFromVideoUrl(`${apiBase()}/api/stream/${d.id}`, true);
+          if (streamFrame) {
+            saveThumbForTask(d, streamFrame);
+            return;
+          }
+
+          // Stage 5: Last resort for non-archived videos <= 60MB: download blob locally, cache in IndexedDB & extract guaranteed frame!
+          if (!d.total_bytes || Number(d.total_bytes) <= 60 * 1024 * 1024) {
+            try {
+              const entry = await fetchMediaBlob(d);
+              if (entry && entry.blob) {
+                const blobFrame = await extractRealFrameFromBlob(entry.blob);
+                if (blobFrame) {
+                  saveThumbForTask(d, blobFrame);
+                  return;
+                }
+              }
+            } catch {}
+          }
+        }
+
+        failedPreviewAttempts.set(jobKey, Date.now());
+      } finally {
+        activePreviewJobs.delete(jobKey);
+      }
+    }
+
+    let hydrateRunning = false;
+    async function hydrateMissingPreviews(list) {
+      if (hydrateRunning) return;
+      hydrateRunning = true;
+      try {
+        const targets = (list || []).filter((d) => d.status === "COMPLETED" && !getCachedThumbFor(d));
+        // Process up to 2 at a time so Android decoder stays smooth and fast
+        for (const d of targets.slice(0, 12)) {
+          await ensureActualPreview(d);
+        }
+      } finally {
+        hydrateRunning = false;
+      }
+    }
+
+    // ---- Fetch & Persist Video Blob (In-Memory + IndexedDB) ----
     async function fetchMediaBlob(d, onProgress) {
-      const idKey = String(d.id);
-      if (blobCache.has(idKey)) return blobCache.get(idKey);
+      const existing = getCachedBlobFor(d);
+      if (existing) return existing;
+
+      const keys = allMediaKeysFor(d);
+      const dbVid = await MediaDB.getVideo(keys);
+      if (dbVid && dbVid.blob) {
+        const entry = { blob: dbVid.blob, filename: dbVid.filename, mime: dbVid.mime };
+        blobCache.set(String(d.id), entry);
+        return entry;
+      }
+
       if (d.archived) throw new Error("ARCHIVED");
 
       const fileUrl = `${apiBase()}/api/file/${d.id}`;
-      const isAudio = (d.category || "").toUpperCase() === "AUDIO" || (d.filename || "").toLowerCase().endsWith(".mp3");
+      const isAudio = isAudioTask(d);
       const filename = d.filename || (isAudio ? "audio.mp3" : "video.mp4");
 
       const res = await fetch(fileUrl);
@@ -2670,9 +3129,17 @@
       const entry = { blob, filename, mime };
       if (blob.size <= 160 * 1024 * 1024) {
         if (blobCache.size > 6) blobCache.clear();
-        blobCache.set(idKey, entry);
+        blobCache.set(String(d.id), entry);
+        const primaryKey = historyKeyFor(d) !== "||" ? historyKeyFor(d) : String(d.id);
+        MediaDB.saveVideo(primaryKey, blob, filename, mime);
       }
-      if (!isAudio && !thumbCache[idKey]) extractThumbFromBlob(idKey, blob, false);
+
+      // Immediately guarantee actual video preview frame from this real blob!
+      if (!isAudio && !getCachedThumbFor(d)) {
+        extractRealFrameFromBlob(blob).then((frame) => {
+          if (frame) saveThumbForTask(d, frame);
+        });
+      }
       return entry;
     }
 
@@ -2687,16 +3154,19 @@
     // ---- Save to Gallery with Custom UI inside Ongoing Downloads ----
     async function saveToGalleryWithUI(d) {
       if (!d || !d.id) return;
-      if (d.archived) {
-        showToast("Already saved — re-downloading HD...");
-        await redownloadTask(d.id);
-        return;
-      }
       const idKey = String(d.id);
       if (state.savingTasks[idKey]) return;
 
+      // Check if we already have the file locally in IndexedDB even if archived on Render!
+      const localCheck = getCachedBlobFor(d) || await MediaDB.getVideo(allMediaKeysFor(d));
+      if (d.archived && !localCheck) {
+        showToast("Fetching HD video again...");
+        await redownloadTask(d.id);
+        return;
+      }
+
       const fileUrl = `${apiBase()}/api/file/${d.id}`;
-      const filename = d.filename || ((d.category || "").toUpperCase() === "AUDIO" ? "audio.mp3" : "video.mp4");
+      const filename = d.filename || (isAudioTask(d) ? "audio.mp3" : "video.mp4");
 
       state.savingTasks[idKey] = {
         id: d.id,
@@ -2705,13 +3175,20 @@
         total: Number(d.total_bytes) || 0,
         title: d.title || filename,
         quality: d.quality || "best",
-        thumbnail: d.thumbnail || ""
+        thumbnail: getCachedThumbFor(d) || d.thumbnail || ""
       };
       renderOngoing();
 
       try {
         const { blob, filename: finalName } = await fetchMediaBlob(d, (pct, got, total) => {
-          state.savingTasks[idKey] = { ...state.savingTasks[idKey], pct, got, total, title: d.title || finalName };
+          state.savingTasks[idKey] = {
+            ...state.savingTasks[idKey],
+            pct,
+            got,
+            total,
+            title: d.title || finalName,
+            thumbnail: getCachedThumbFor(d) || state.savingTasks[idKey].thumbnail
+          };
           renderOngoing();
         });
 
@@ -2731,13 +3208,17 @@
         persistSavedIds();
         showToast("Saved to gallery ✓");
       } catch {
-        const a = document.createElement("a");
-        a.href = fileUrl;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => a.remove(), 1000);
-        showToast("Saving to gallery...");
+        if (!d.archived) {
+          const a = document.createElement("a");
+          a.href = fileUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => a.remove(), 1000);
+          showToast("Saving to gallery...");
+        } else {
+          showToast("Please tap Re-download to fetch video");
+        }
       } finally {
         setTimeout(() => {
           delete state.savingTasks[idKey];
@@ -2756,21 +3237,18 @@
       const d = findTaskById(taskId);
       if (!d) return;
 
-      const idKey = String(d.id);
       const title = d.title || "TurboLoad Video";
 
-      if (!d.archived || blobCache.has(idKey)) {
-        try {
-          if (!blobCache.has(idKey)) showToast("Preparing video to share...");
-          const { blob, filename, mime } = await fetchMediaBlob(d);
-          const file = new File([blob], filename, { type: mime || "video/mp4" });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({ files: [file], title });
-            return;
-          }
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
+      try {
+        if (!getCachedBlobFor(d)) showToast("Preparing video to share...");
+        const { blob, filename, mime } = await fetchMediaBlob(d);
+        const file = new File([blob], filename, { type: mime || "video/mp4" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title });
+          return;
         }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
       }
 
       const shareTargetUrl = d.url || (!d.archived ? `${apiBase()}/api/file/${d.id}` : "");
@@ -2805,138 +3283,162 @@
       persistSavedIds();
     }
 
-    // ---- 4-Stage Actual Thumbnail Pipeline ----
-    function handleThumbLoad(imgEl, taskId) {
-      const idKey = String(taskId);
-      if (thumbCache[idKey]) return;
-      try {
-        if (imgEl.naturalWidth > 20 && imgEl.naturalHeight > 20) {
-          const canvas = document.createElement("canvas");
-          const w = Math.min(imgEl.naturalWidth, 220);
-          const h = Math.round((w / imgEl.naturalWidth) * imgEl.naturalHeight);
-          canvas.width = w;
-          canvas.height = Math.max(h, 1);
-          canvas.getContext("2d").drawImage(imgEl, 0, 0, canvas.width, canvas.height);
-          saveThumbData(idKey, canvas.toDataURL("image/jpeg", 0.74));
-        }
-      } catch {}
+    // =========================================================================
+    // Reliable Universal In-App Video Player (Works From Home, Downloads, Library)
+    // =========================================================================
+    function cleanupPlayerMedia() {
+      const box = $("playerBox");
+      const media = box ? box.querySelector("video, audio") : null;
+      if (media) {
+        try { media.pause(); } catch {}
+        media.removeAttribute("src");
+        try { media.load(); } catch {}
+      }
+      if (state.activePlayerUrl) {
+        URL.revokeObjectURL(state.activePlayerUrl);
+        state.activePlayerUrl = null;
+      }
     }
 
-    function attachLiveVideoThumb(taskId, containerEl) {
-      const d = findTaskById(taskId);
-      const idKey = String(taskId);
-      const cachedBlob = blobCache.get(idKey);
-
-      if (d && d.archived && !cachedBlob) {
-        const fb = document.createElement("div");
-        fb.className = "sq-fallback-icon";
-        fb.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>`;
-        containerEl.insertBefore(fb, containerEl.firstChild);
+    function mountPlayableMedia(d, srcUrl, isObjectUrl, token) {
+      if (token !== state.playerOpenToken) {
+        if (isObjectUrl) URL.revokeObjectURL(srcUrl);
         return;
       }
+      cleanupPlayerMedia();
+      if (isObjectUrl) state.activePlayerUrl = srcUrl;
 
-      const videoSrc = cachedBlob ? URL.createObjectURL(cachedBlob.blob) : `${apiBase()}/api/stream/${taskId}#t=0.5`;
-      const vid = document.createElement("video");
-      vid.src = videoSrc;
-      vid.muted = true;
-      vid.playsInline = true;
-      vid.preload = "auto";
-      vid.style.cssText = "width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;";
-
-      vid.addEventListener("loadeddata", () => {
-        try { if (vid.currentTime < 0.1 && vid.duration > 0.4) vid.currentTime = Math.min(0.6, vid.duration * 0.15); } catch {}
-        try {
-          if (vid.videoWidth > 20 && vid.videoHeight > 20) {
-            const canvas = document.createElement("canvas");
-            const w = Math.min(vid.videoWidth, 220);
-            const h = Math.round((w / vid.videoWidth) * vid.videoHeight);
-            canvas.width = w;
-            canvas.height = Math.max(h, 1);
-            canvas.getContext("2d").drawImage(vid, 0, 0, canvas.width, canvas.height);
-            saveThumbData(idKey, canvas.toDataURL("image/jpeg", 0.74));
-          }
-        } catch {}
-      }, { once: true });
-
-      vid.addEventListener("error", () => {
-        vid.remove();
-        const fb = document.createElement("div");
-        fb.className = "sq-fallback-icon";
-        fb.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>`;
-        containerEl.insertBefore(fb, containerEl.firstChild);
-      }, { once: true });
-
-      containerEl.insertBefore(vid, containerEl.firstChild);
-    }
-
-    function handleThumbError(imgEl, taskId, isAudio) {
-      const parent = imgEl.parentElement;
-      if (!parent) return;
-
-      const altThumb = imgEl.dataset.altThumb || "";
-      if (altThumb && imgEl.dataset.triedAlt !== "1") {
-        imgEl.dataset.triedAlt = "1";
-        imgEl.referrerPolicy = "no-referrer";
-        imgEl.src = altThumb;
-        return;
-      }
-
-      imgEl.remove();
+      const box = $("playerBox");
+      const isAudio = isAudioTask(d);
+      const poster = getCachedThumbFor(d);
 
       if (isAudio) {
-        const fb = document.createElement("div");
-        fb.className = "sq-fallback-icon";
-        fb.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`;
-        parent.insertBefore(fb, parent.firstChild);
-        return;
+        box.innerHTML = `<audio controls autoplay preload="auto"></audio>`;
+      } else {
+        box.innerHTML = `<video controls autoplay playsinline webkit-playsinline preload="auto" ${poster ? `poster="${escapeHtml(poster)}"` : ""}></video>`;
       }
-
-      attachLiveVideoThumb(taskId, parent);
-    }
-
-    // ---- In-App Video Preview Bottom Sheet ----
-    function openPlayer(taskId) {
-      const d = findTaskById(taskId);
-      if (!d) return;
-      state.playerTaskId = d.id;
-      const idKey = String(d.id);
-      const cachedEntry = blobCache.get(idKey);
-      const isAudio = (d.category || "").toUpperCase() === "AUDIO" || (d.filename || "").toLowerCase().endsWith(".mp3");
-
-      $("playerTitle").textContent = d.title || d.filename || "Video Preview";
-      $("playerSaveBtn").textContent = d.archived ? "Re-download HD" : "Save to Gallery";
-      const box = $("playerBox");
-
-      if (d.archived && !cachedEntry) {
-        const previewImg = thumbCache[idKey] || (d.thumbnail && d.thumbnail.startsWith("http") ? d.thumbnail : "");
-        box.innerHTML = `
-          <div style="padding:20px 16px;text-align:center;color:#a1a1aa;font-size:13px;width:100%;">
-            ${previewImg ? `<img src="${escapeHtml(previewImg)}" style="max-height:190px;max-width:100%;border-radius:12px;margin-bottom:12px;object-fit:cover;" />` : ""}
-            <div style="font-weight:700;color:var(--text);margin-bottom:4px;">Saved in your phone Gallery</div>
-            <div>Cloud copy cleared after idle. Tap <strong>Re-download HD</strong> to fetch again.</div>
-          </div>
-        `;
-        $("playerModal").classList.add("open");
-        return;
-      }
-
-      const mediaSrc = cachedEntry ? URL.createObjectURL(cachedEntry.blob) : `${apiBase()}/api/stream/${d.id}`;
-      box.innerHTML = isAudio
-        ? `<audio controls autoplay src="${mediaSrc}"></audio>`
-        : `<video controls autoplay playsinline preload="auto" src="${mediaSrc}"></video>`;
 
       const mediaEl = box.querySelector("video, audio");
-      if (mediaEl) {
-        mediaEl.addEventListener("error", () => {
-          box.innerHTML = `<div style="padding:28px 16px;text-align:center;color:#a1a1aa;font-size:13px;">Preview expired on cloud server. Tap Re-download or check phone Gallery.</div>`;
+      if (!mediaEl) return;
+
+      // Capture actual thumbnail from the playing video if somehow still missing
+      if (!isAudio && !poster && isObjectUrl) {
+        mediaEl.addEventListener("loadeddata", () => {
+          try {
+            if (mediaEl.videoWidth > 20 && mediaEl.videoHeight > 20) {
+              const w = Math.min(mediaEl.videoWidth, 320);
+              const h = Math.max(1, Math.round((w / mediaEl.videoWidth) * mediaEl.videoHeight));
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext("2d").drawImage(mediaEl, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+              if (dataUrl && dataUrl.length > 500) saveThumbForTask(d, dataUrl);
+            }
+          } catch {}
         }, { once: true });
       }
 
+      mediaEl.addEventListener("error", async () => {
+        if (token !== state.playerOpenToken) return;
+        // If direct cloud stream failed, fall back to full blob fetch -> local Blob URL
+        if (!isObjectUrl && !d.archived) {
+          box.innerHTML = `
+            <div class="player-loading">
+              <svg class="spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff2b3a" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
+              <span>Buffering video for smooth playback...</span>
+            </div>`;
+          try {
+            const entry = await fetchMediaBlob(d);
+            if (token !== state.playerOpenToken) return;
+            const localUrl = URL.createObjectURL(entry.blob);
+            mountPlayableMedia(d, localUrl, true, token);
+            return;
+          } catch {}
+        }
+
+        // If cloud copy expired after Render idle, offer 1-tap Re-download & Play
+        showArchivedPlayerFallback(d);
+      }, { once: true });
+
+      mediaEl.src = srcUrl;
+      try { mediaEl.load(); } catch {}
+      const playPromise = mediaEl.play();
+      if (playPromise && playPromise.catch) {
+        playPromise.catch(() => {
+          // If unmuted autoplay is restricted by browser policy, keep controls ready for tap
+        });
+      }
+    }
+
+    function showArchivedPlayerFallback(d) {
+      const box = $("playerBox");
+      const previewImg = getCachedThumbFor(d) || (d.thumbnail && d.thumbnail.startsWith("http") ? d.thumbnail : "");
+      $("playerSaveBtn").textContent = "Re-download HD";
+      box.innerHTML = `
+        <div style="padding:20px 16px;text-align:center;color:#a1a1aa;font-size:13px;width:100%;">
+          ${previewImg ? `<img src="${escapeHtml(previewImg)}" style="max-height:190px;max-width:100%;border-radius:12px;margin-bottom:12px;object-fit:cover;" />` : ""}
+          <div style="font-weight:700;color:var(--text);margin-bottom:5px;">Saved in your phone Gallery</div>
+          <div style="margin-bottom:12px;">Cloud copy expired after idle. Tap <strong>Re-download HD</strong> to load & play again.</div>
+        </div>
+      `;
+    }
+
+    async function openPlayer(taskId) {
+      const d = findTaskById(taskId);
+      if (!d) return;
+
+      const token = ++state.playerOpenToken;
+      state.playerTaskId = d.id;
+      cleanupPlayerMedia();
+
+      $("playerTitle").textContent = d.title || d.filename || "Video Preview";
+      $("playerSaveBtn").textContent = "Save to Gallery";
       $("playerModal").classList.add("open");
+
+      // 1. Instant playback from in-memory blobCache
+      const memEntry = getCachedBlobFor(d);
+      if (memEntry && memEntry.blob) {
+        mountPlayableMedia(d, URL.createObjectURL(memEntry.blob), true, token);
+        return;
+      }
+
+      // Show sleek loader while checking local IndexedDB Vault
+      $("playerBox").innerHTML = `
+        <div class="player-loading">
+          <svg class="spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff2b3a" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
+          <span>Loading video...</span>
+        </div>`;
+
+      // 2. Persistent offline playback from IndexedDB (works across Home, Downloads, Library even after refresh/Render restart!)
+      const dbEntry = await MediaDB.getVideo(allMediaKeysFor(d));
+      if (token !== state.playerOpenToken) return;
+      if (dbEntry && dbEntry.blob) {
+        blobCache.set(String(d.id), { blob: dbEntry.blob, filename: dbEntry.filename, mime: dbEntry.mime });
+        mountPlayableMedia(d, URL.createObjectURL(dbEntry.blob), true, token);
+        return;
+      }
+
+      // 3. If not in local Vault and archived on Render -> show fallback
+      if (d.archived) {
+        showArchivedPlayerFallback(d);
+        return;
+      }
+
+      // 4. Stream directly from Render backend (with automatic Blob fallback on error)
+      const streamUrl = `${apiBase()}/api/stream/${d.id}`;
+      mountPlayableMedia(d, streamUrl, false, token);
+
+      // Silently cache into IndexedDB in background if <= 60MB so next open from any tab is instant
+      if (!d.total_bytes || Number(d.total_bytes) <= 60 * 1024 * 1024) {
+        fetchMediaBlob(d).catch(() => {});
+      }
     }
 
     function closePlayer() {
+      state.playerOpenToken++;
       $("playerModal").classList.remove("open");
+      cleanupPlayerMedia();
       $("playerBox").innerHTML = "";
       state.playerTaskId = null;
     }
@@ -3121,6 +3623,7 @@
         state.storageBytes = Number(data.storage?.app_used) || 0;
         checkAutoSaveCompleted(state.downloads);
         renderAllViews(forceRender);
+        hydrateMissingPreviews(state.downloads);
       } catch {}
     }
 
@@ -3156,7 +3659,7 @@
         const isIndet = !isPaused && (d.status !== "DOWNLOADING" || pct <= 0);
         const qLabel = QUALITY_LABELS[d.quality] || "Best (HD)";
         const qShort = QUALITY_SHORT[d.quality] || "HD";
-        const thumbSrc = thumbCache[idKey] || (d.thumbnail && d.thumbnail.startsWith("http") ? d.thumbnail : `${apiBase()}/api/thumb/${d.id}`);
+        const thumbSrc = getCachedThumbFor(d) || `${apiBase()}/api/thumb/${d.id}`;
         const speedTxt = isPaused ? "Paused" : formatSpeed(d.speed);
         const etaTxt = isPaused ? "Tap ▶ to resume" : formatEtaClock(d.eta);
 
@@ -3199,9 +3702,8 @@
       }
 
       for (const s of savingList) {
-        const idKey = String(s.id);
         const qShort = QUALITY_SHORT[s.quality] || "HD";
-        const thumbSrc = thumbCache[idKey] || (s.thumbnail && s.thumbnail.startsWith("http") ? s.thumbnail : `${apiBase()}/api/thumb/${s.id}`);
+        const thumbSrc = s.thumbnail || `${apiBase()}/api/thumb/${s.id}`;
         cards.push(`
           <div class="ongoing-item">
             <div class="og-thumb">
@@ -3258,7 +3760,7 @@
     function computeRenderSignature(list) {
       const rowsSig = list.map((d) => {
         const k = String(d.id);
-        const hasThumb = thumbCache[k] ? 1 : 0;
+        const hasThumb = getCachedThumbFor(d) ? 1 : 0;
         const sav = state.savingTasks[k] ? state.savingTasks[k].pct : "";
         return `${k}:${d.status}:${d.archived ? 1 : 0}:${Math.round(Number(d.progress) || 0)}:${d.title}:${d.total_bytes}:${hasThumb}:${sav}`;
       }).join("|");
@@ -3291,17 +3793,23 @@
     function squarePreviewHTML(d, large = false) {
       const idKey = String(d.id);
       const idArg = JSON.stringify(idKey);
-      const isAudio = (d.category || "").toUpperCase() === "AUDIO" || (d.filename || "").toLowerCase().endsWith(".mp3");
-      const cachedFrame = thumbCache[idKey] || (d.serverId ? thumbCache[String(d.serverId)] : "");
-      const imgSrc = cachedFrame || (d.archived ? (d.thumbnail || "") : `${apiBase()}/api/thumb/${d.id}`);
-      const altThumb = (!cachedFrame && d.thumbnail && d.thumbnail.startsWith("http")) ? escapeHtml(d.thumbnail) : "";
+      const isAudio = isAudioTask(d);
+      const cachedThumb = getCachedThumbFor(d);
       const badge = isAudio ? "MP3" : "MP4";
+
+      let innerMedia = "";
+      if (cachedThumb) {
+        innerMedia = `<img class="actual-thumb-img" src="${escapeHtml(cachedThumb)}" alt="Video Preview" />`;
+      } else if (isAudio) {
+        innerMedia = `<div class="sq-fallback-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>`;
+      } else {
+        // Shows subtle loading shimmer while ensureActualPreview extracts & injects the real video frame
+        innerMedia = `<div class="sq-thumb-shimmer"></div>`;
+      }
+
       return `
-        <div class="sq-preview ${large ? "lg" : ""}" onclick='openPlayer(${idArg})' title="Play Preview">
-          ${imgSrc
-            ? `<img src="${escapeHtml(imgSrc)}" data-alt-thumb="${altThumb}" alt="Thumbnail" onload='handleThumbLoad(this, ${idArg})' onerror='handleThumbError(this, ${idArg}, ${isAudio})' />`
-            : `<div class="sq-fallback-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg></div>`
-          }
+        <div class="sq-preview ${large ? "lg" : ""}" data-preview-key="${escapeHtml(idKey)}" onclick='event.stopPropagation();openPlayer(${idArg})' title="Play Video">
+          ${innerMedia}
           <div class="sq-play-overlay">
             <div class="sq-play-btn">${ICONS.play}</div>
           </div>
@@ -3377,9 +3885,9 @@
             ? `Saving to gallery... ${saving.pct}%`
             : `${formatBytes(d.total_bytes)}${ago ? " • " + ago : ""}${autoSaved ? " • Gallery ✓" : ""}`;
           return `
-            <div class="done-row">
+            <div class="done-row" onclick='openPlayer(${idArg})' style="cursor:pointer;">
               ${squarePreviewHTML(d, true)}
-              <div class="task-info" onclick='openPlayer(${idArg})' style="cursor:pointer;">
+              <div class="task-info">
                 <div class="task-title">${escapeHtml(d.title || d.platform || "Media")}</div>
                 <div class="task-meta-row">
                   <span class="plat-tag">${escapeHtml(d.platform || "Web")}</span>
@@ -3387,9 +3895,9 @@
                 </div>
               </div>
               <div class="task-actions">
-                <button class="mini-btn" type="button" title="Share" onclick='shareTaskById(${idArg})'>${ICONS.share}</button>
-                <button class="mini-btn accent" type="button" title="${d.archived ? "Re-download" : "Save"}" onclick='saveTaskById(${idArg})'>${saving ? ICONS.spinner : (d.archived ? ICONS.redownload : ICONS.download)}</button>
-                <button class="mini-btn" type="button" title="Delete" onclick='deleteTask(${idArg})'>✕</button>
+                <button class="mini-btn" type="button" title="Share" onclick='event.stopPropagation();shareTaskById(${idArg})'>${ICONS.share}</button>
+                <button class="mini-btn accent" type="button" title="${d.archived ? "Save / Re-download" : "Save"}" onclick='event.stopPropagation();saveTaskById(${idArg})'>${saving ? ICONS.spinner : ICONS.download}</button>
+                <button class="mini-btn" type="button" title="Delete" onclick='event.stopPropagation();deleteTask(${idArg})'>✕</button>
               </div>
             </div>
           `;
@@ -3429,16 +3937,16 @@
         const idArg = JSON.stringify(idKey);
         const saving = state.savingTasks[idKey];
         return `
-          <div class="sq-card">
+          <div class="sq-card" onclick='openPlayer(${idArg})' style="cursor:pointer;">
             ${squarePreviewHTML(d, true)}
             <div class="sq-card-body">
-              <div class="sq-card-title" onclick='openPlayer(${idArg})'>${escapeHtml(d.title || "Media")}</div>
+              <div class="sq-card-title">${escapeHtml(d.title || "Media")}</div>
               <div class="sq-card-foot">
                 <span class="sq-card-size">${saving ? `${saving.pct}%` : formatBytes(d.total_bytes)}</span>
                 <div class="sq-card-btns">
-                  <button class="mini-btn" type="button" title="Share" onclick='shareTaskById(${idArg})'>${ICONS.share}</button>
-                  <button class="mini-btn accent" type="button" title="${d.archived ? "Re-download" : "Save"}" onclick='saveTaskById(${idArg})'>${saving ? ICONS.spinner : (d.archived ? ICONS.redownload : ICONS.download)}</button>
-                  <button class="mini-btn" type="button" title="Delete" onclick='deleteTask(${idArg})'>✕</button>
+                  <button class="mini-btn" type="button" title="Share" onclick='event.stopPropagation();shareTaskById(${idArg})'>${ICONS.share}</button>
+                  <button class="mini-btn accent" type="button" title="Save" onclick='event.stopPropagation();saveTaskById(${idArg})'>${saving ? ICONS.spinner : ICONS.download}</button>
+                  <button class="mini-btn" type="button" title="Delete" onclick='event.stopPropagation();deleteTask(${idArg})'>✕</button>
                 </div>
               </div>
             </div>
@@ -3450,13 +3958,17 @@
     async function deleteTask(id) {
       const idKey = String(id);
       const target = findTaskById(idKey);
+      const allKeys = target ? allMediaKeysFor(target) : [idKey];
       try {
         state.savedIds.delete(idKey);
         delete state.maxProgressMap[idKey];
-        delete thumbCache[idKey];
-        blobCache.delete(idKey);
+        for (const k of allKeys) {
+          delete thumbCache[k];
+          blobCache.delete(k);
+        }
+        await MediaDB.deleteKeys(allKeys);
 
-        localHistory = localHistory.filter((h) => String(h.id) !== idKey && String(h.serverId) !== idKey);
+        localHistory = localHistory.filter((h) => !allKeys.includes(String(h.id)) && !allKeys.includes(String(h.serverId)) && !allKeys.includes(h.key));
         persistLocalHistory();
         persistSavedIds();
         persistThumbCache();
@@ -3479,6 +3991,7 @@
           state.savedIds.delete(idKey);
           state.maxProgressMap[idKey] = 0;
           delete thumbCache[idKey];
+          failedPreviewAttempts.delete(idKey);
           persistSavedIds();
           persistThumbCache();
         }
@@ -3517,6 +4030,21 @@
       } catch {
         showToast("Engine update request failed");
       }
+    }
+
+    // ---- Boot: Preload All Saved Actual Thumbnails from IndexedDB ----
+    async function bootIndexedDBThumbs() {
+      try {
+        const savedThumbs = await MediaDB.getAllThumbs();
+        let added = false;
+        for (const rec of savedThumbs) {
+          if (rec && rec.key && rec.dataUrl && !thumbCache[rec.key]) {
+            thumbCache[rec.key] = rec.dataUrl;
+            added = true;
+          }
+        }
+        if (added) renderAllViews(true);
+      } catch {}
     }
 
     // ---- Event Listeners ----
@@ -3641,7 +4169,10 @@
 
     window.addEventListener("popstate", checkSharedUrl);
     window.addEventListener("hashchange", checkSharedUrl);
-    window.addEventListener("pagehide", closeYtSaveModal);
+    window.addEventListener("pagehide", () => {
+      closeYtSaveModal();
+      cleanupPlayerMedia();
+    });
     window.addEventListener("focus", () => {
       if (!checkSharedUrl()) tryAutoPaste();
     });
@@ -3667,6 +4198,7 @@
     applyTheme();
     applyModeUI();
     renderAllViews(true);
+    bootIndexedDBThumbs().then(() => hydrateMissingPreviews(state.downloads));
     if (!checkSharedUrl()) {
       tryAutoPaste();
     }
