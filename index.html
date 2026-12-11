@@ -945,31 +945,29 @@
     .sq-play-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.24);
+      background: rgba(0, 0, 0, 0.22);
       display: grid;
       place-items: center;
       transition: background 0.2s;
     }
 
-    .sq-preview:active .sq-play-overlay { background: rgba(0, 0, 0, 0.48); }
+    .sq-preview:active .sq-play-overlay { background: rgba(0, 0, 0, 0.44); }
 
+    /* Clean Play Icon Only — No Red Circle */
     .sq-play-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(214, 1, 23, 0.92);
+      background: transparent;
+      border: none;
+      box-shadow: none;
       color: #ffffff;
       display: grid;
       place-items: center;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
     }
 
     .sq-play-btn svg {
-      width: 13px;
-      height: 13px;
+      width: 24px;
+      height: 24px;
       fill: currentColor;
-      margin-left: 2px;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.78));
     }
 
     .sq-badge {
@@ -1009,8 +1007,10 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .sq-card .sq-play-btn { width: 44px; height: 44px; }
-    .sq-card .sq-play-btn svg { width: 18px; height: 18px; }
+    .sq-card .sq-play-btn svg {
+      width: 34px;
+      height: 34px;
+    }
 
     .sq-card-body {
       padding: 10px;
@@ -1167,14 +1167,14 @@
       cursor: pointer;
     }
 
-    /* TurboLoad "Long press to paste" Bottom Sheet */
+    /* Clean Auto-Redirect "Long press to paste" Bottom Sheet (No Copied Badge / No Buttons) */
     .yt-popup {
       width: 100%;
       max-width: 520px;
       background: var(--surface);
       border-top: 1px solid var(--accent-border);
       border-radius: 26px 26px 0 0;
-      padding: 10px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+      padding: 12px 22px calc(26px + env(safe-area-inset-bottom, 0px));
       text-align: center;
       box-shadow: var(--sheet-shadow);
       animation: sheetUp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -1189,7 +1189,7 @@
       color: var(--accent);
       display: grid;
       place-items: center;
-      margin: 4px auto 12px;
+      margin: 4px auto 14px;
     }
 
     .yt-pop-icon svg {
@@ -1198,17 +1198,6 @@
       stroke: currentColor;
       fill: none;
       stroke-width: 2.3;
-    }
-
-    .yt-pop-badge {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
     }
 
     .yt-pop-title {
@@ -1223,7 +1212,7 @@
       font-size: 13.5px;
       line-height: 1.5;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .yt-pop-msg strong { color: var(--accent); }
@@ -1233,7 +1222,7 @@
       border-radius: 999px;
       background: rgba(214, 1, 23, 0.14);
       overflow: hidden;
-      margin-bottom: 9px;
+      margin-bottom: 10px;
     }
 
     .yt-bar-fill {
@@ -1248,36 +1237,6 @@
       font-size: 12.5px;
       color: var(--muted);
       font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    .yt-pop-actions {
-      display: flex;
-      gap: 10px;
-    }
-
-    .yt-btn-cancel {
-      flex: 1;
-      height: 46px;
-      border-radius: 14px;
-      border: 1px solid var(--border-strong);
-      background: var(--input-bg);
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .yt-btn-open {
-      flex: 1.5;
-      height: 46px;
-      border-radius: 14px;
-      border: none;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-size: 14.5px;
-      font-weight: 800;
-      cursor: pointer;
     }
 
     .view { display: none; }
@@ -1602,7 +1561,7 @@
         <div class="setting-row">
           <div>
             <div class="setting-label">YouTube Bridge (YTSave)</div>
-            <div class="setting-desc">Copies YouTube link, shows paste prompt & opens app.ytsave.to</div>
+            <div class="setting-desc">Prepares YouTube link & opens app.ytsave.to</div>
           </div>
           <div id="bridgeToggle" class="mode-pill on" role="button" tabindex="0">
             <div class="switch-track"><div class="switch-thumb"></div></div>
@@ -1653,7 +1612,7 @@
       </button>
       <button class="nav-item" data-view="settings" type="button">
         <span class="nav-pill">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </span>
         <span>Settings</span>
       </button>
@@ -1679,24 +1638,19 @@
     </div>
   </div>
 
-  <!-- TurboLoad "Long press to paste" Bottom Sheet -->
+  <!-- Clean Auto-Redirect "Long press to paste" Bottom Sheet -->
   <div id="ytSaveModal" class="modal-backdrop">
     <div class="yt-popup">
       <div class="sheet-handle"></div>
       <div class="yt-pop-icon">
         <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <div class="yt-pop-badge">Link Copied ✓</div>
       <div class="yt-pop-title">Long press to paste</div>
       <div class="yt-pop-msg">When the link box appears, <strong>long press</strong> inside it and tap <strong>Paste</strong>.</div>
       <div class="yt-bar-track">
         <div id="ytBarFill" class="yt-bar-fill"></div>
       </div>
       <div id="ytStatusText" class="yt-pop-timer">Loading YTSave link box...</div>
-      <div class="yt-pop-actions">
-        <button class="yt-btn-cancel" type="button" onclick="closeYtSaveModal()">Cancel</button>
-        <button class="yt-btn-open" type="button" onclick="launchYtSaveNow()">Open Now ↗</button>
-      </div>
     </div>
   </div>
 
@@ -1798,7 +1752,6 @@
       } else {
         localHistory.unshift(snap);
       }
-      // Copy server thumbnail cache under history id as well so it persists after Render restarts
       if (thumbCache[idStr] && !thumbCache[snap.id]) {
         thumbCache[snap.id] = thumbCache[idStr];
       }
@@ -1820,7 +1773,6 @@
 
       const merged = live.map((d) => ({ ...d, archived: false }));
 
-      // Add older completed videos preserved in localHistory (when Render restarted/cleared)
       for (const h of localHistory) {
         const sid = h.serverId != null ? String(h.serverId) : "";
         if ((sid && activeServerIds.has(sid)) || activeServerKeys.has(h.key)) {
@@ -1829,7 +1781,6 @@
         merged.push({ ...h, archived: true });
       }
 
-      // Strictly sort newest on top (created_at desc, then numeric id desc)
       merged.sort((a, b) => {
         const ta = Number(a.created_at) || 0;
         const tb = Number(b.created_at) || 0;
@@ -1864,7 +1815,6 @@
       if (!dataUrl || dataUrl.length < 400) return;
       if (thumbCache[idKey] === dataUrl) return;
       thumbCache[idKey] = dataUrl;
-      // Also mirror onto matching localHistory entry
       const h = localHistory.find((x) => String(x.serverId) === idKey || String(x.id) === idKey);
       if (h) thumbCache[h.id] = dataUrl;
       persistThumbCache();
@@ -2192,7 +2142,7 @@
       bar.classList.remove("show");
     }
 
-    // ---- "Long press to paste" Bottom Sheet -> app.ytsave.to ----
+    // ---- Clean "Long press to paste" Bottom Sheet -> app.ytsave.to ----
     function clearYtSaveTimers() {
       if (state.ytProgressTimer) {
         clearInterval(state.ytProgressTimer);
@@ -2220,7 +2170,7 @@
 
       const bar = $("ytBarFill");
       bar.style.width = "12%";
-      $("ytStatusText").textContent = "Connecting to YTSave...";
+      $("ytStatusText").textContent = "Loading YTSave link box...";
       $("ytSaveModal").classList.add("open");
 
       let pct = 12;
@@ -2485,7 +2435,7 @@
           if (err && err.name === "AbortError") return;
         }
         await copyText(shareTargetUrl);
-        showToast("Link copied — paste in any social app");
+        showToast("Ready to paste in any social app");
       }
     }
 
@@ -3011,7 +2961,6 @@
         allEl.innerHTML = `<div class="empty-state">No download history yet.</div>`;
         return;
       }
-      // Show ALL downloaded videos with newest on top in both Home & Downloads tab
       const html = list.map(taskCardHTML).join("");
       homeEl.innerHTML = html;
       allEl.innerHTML = html;
@@ -3059,7 +3008,6 @@
         delete thumbCache[idKey];
         blobCache.delete(idKey);
 
-        // Remove from persistent local history as well
         localHistory = localHistory.filter((h) => String(h.id) !== idKey && String(h.serverId) !== idKey);
         persistLocalHistory();
         persistSavedIds();
