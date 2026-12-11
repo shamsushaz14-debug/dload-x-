@@ -252,60 +252,6 @@
       border-color: var(--danger-border);
     }
 
-    /* Top Single Unified Progress Bar ("Download in progress" / "Saving to gallery...") */
-    .top-live-bar {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--accent-border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .top-live-bar.show { display: block; }
-
-    .top-live-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .top-live-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text);
-      min-width: 0;
-    }
-
-    .top-live-title span {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .top-live-pct {
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 12.5px;
-      flex-shrink: 0;
-    }
-
-    .top-live-sub {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-top: 6px;
-    }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -382,6 +328,120 @@
     }
 
     .platform-hint.show { display: flex; }
+
+    /* Download Bar Placed Directly Below Link Paste Box */
+    .top-live-bar {
+      display: none;
+      background: rgba(214, 1, 23, 0.08);
+      border: 1px solid rgba(214, 1, 23, 0.32);
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin: -2px 0 12px;
+    }
+
+    .top-live-bar.show { display: block; }
+
+    .top-live-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .top-live-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    /* Enlarged downloadStatusText */
+    #downloadStatusText {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-live-pct {
+      color: #D60117;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .top-live-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 7px;
+    }
+
+    .top-live-sub span:first-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-live-sub span:last-child {
+      flex-shrink: 0;
+    }
+
+    /* Thicker #D60117 Transparent Download Progress Bar */
+    .prog-track {
+      height: 13px;
+      border-radius: 999px;
+      background: rgba(214, 1, 23, 0.14);
+      border: 1px solid rgba(214, 1, 23, 0.28);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: rgba(214, 1, 23, 0.62);
+      transition: width 0.3s linear;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prog-fill.live::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+      animation: shimmer 1.2s infinite;
+    }
+
+    .prog-fill.indeterminate {
+      width: 38% !important;
+      animation: slideBar 1.2s ease-in-out infinite;
+    }
+
+    .prog-fill.failed {
+      background: rgba(214, 1, 23, 0.78);
+      width: 100% !important;
+    }
+
+    @keyframes shimmer {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(100%); }
+    }
+
+    @keyframes slideBar {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(275%); }
+    }
 
     /* Action Row: Compact Vertical Quality Dropdown + Download Button */
     .action-bar {
@@ -720,51 +780,6 @@
       stroke-width: 2.1;
     }
 
-    .prog-track {
-      height: 7px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .prog-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent-dark), var(--accent));
-      transition: width 0.3s linear;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .prog-fill.live::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-      animation: shimmer 1.2s infinite;
-    }
-
-    .prog-fill.indeterminate {
-      width: 35% !important;
-      animation: slideBar 1.2s ease-in-out infinite;
-    }
-
-    .prog-fill.failed {
-      background: var(--danger);
-      width: 100% !important;
-    }
-
-    @keyframes shimmer {
-      from { transform: translateX(-100%); }
-      to { transform: translateX(100%); }
-    }
-
-    @keyframes slideBar {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(290%); }
-    }
-
     /* Completed Square Actual Thumbnail Preview Card */
     .done-row {
       display: flex;
@@ -1082,9 +1097,9 @@
     .yt-pop-msg strong { color: var(--accent); }
 
     .yt-bar-track {
-      height: 6px;
+      height: 8px;
       border-radius: 999px;
-      background: var(--surface-2);
+      background: rgba(214, 1, 23, 0.14);
       overflow: hidden;
       margin-bottom: 8px;
     }
@@ -1093,7 +1108,7 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: var(--accent);
+      background: rgba(214, 1, 23, 0.72);
       transition: width 0.35s ease;
     }
 
@@ -1287,24 +1302,6 @@
       <button class="text-btn" onclick="pingServer(true)">Retry</button>
     </div>
 
-    <!-- Top Single Live Bar: Shows "Download in progress" first, then "Saving to gallery..." -->
-    <div id="topLiveBar" class="top-live-bar">
-      <div class="top-live-head">
-        <div class="top-live-title">
-          <svg class="spin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
-          <span id="topLiveHeading">Download in progress</span>
-        </div>
-        <span id="topLivePct" class="top-live-pct">0%</span>
-      </div>
-      <div class="prog-track">
-        <div id="topLiveFill" class="prog-fill live" style="width:6%"></div>
-      </div>
-      <div class="top-live-sub">
-        <span id="topLiveName">Preparing high-quality stream...</span>
-        <span id="topLiveSpeed"></span>
-      </div>
-    </div>
-
     <section id="view-home" class="view active">
       <div class="card">
         <div id="inputWrap" class="input-wrap">
@@ -1313,6 +1310,24 @@
           <button id="pasteBtn" class="paste-btn" type="button">PASTE</button>
         </div>
         <div id="platformHint" class="platform-hint"></div>
+
+        <!-- Download Progress Bar Placed Directly Below Link Paste Box -->
+        <div id="topLiveBar" class="top-live-bar">
+          <div class="top-live-head">
+            <div class="top-live-title">
+              <svg class="spin" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#D60117" stroke-width="2.6"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
+              <span id="downloadStatusText">Download in progress</span>
+            </div>
+            <span id="topLivePct" class="top-live-pct">0%</span>
+          </div>
+          <div class="prog-track">
+            <div id="topLiveFill" class="prog-fill live" style="width:6%"></div>
+          </div>
+          <div class="top-live-sub">
+            <span id="topLiveName">Preparing high-quality stream...</span>
+            <span id="topLiveSpeed"></span>
+          </div>
+        </div>
 
         <div class="action-bar">
           <!-- Compact Vertical Quality Dropdown -->
@@ -1569,7 +1584,6 @@
         }
         localStorage.setItem("tl_thumbs_v1", JSON.stringify(thumbCache));
       } catch {
-        // Quota exceeded: keep only latest 10 thumbnails
         try {
           const keys = Object.keys(thumbCache);
           for (const oldKey of keys.slice(0, Math.max(0, keys.length - 10))) {
@@ -1834,10 +1848,10 @@
       }
     }
 
-    // ---- Top Single Unified Live Bar ("Download in progress" -> "Saving to gallery...") ----
+    // ---- Download Progress Bar Below Link Paste Box ----
     function renderTopLiveBar() {
       const bar = $("topLiveBar");
-      const heading = $("topLiveHeading");
+      const statusText = $("downloadStatusText");
       const pctEl = $("topLivePct");
       const fillEl = $("topLiveFill");
       const nameEl = $("topLiveName");
@@ -1848,7 +1862,7 @@
 
       if (activeList.length > 0 || state.isStarting) {
         bar.classList.add("show");
-        heading.textContent = "Download in progress";
+        statusText.textContent = "Download in progress";
 
         if (activeList.length > 0) {
           const cur = activeList[0];
@@ -1883,7 +1897,7 @@
       if (savingIds.length > 0) {
         const curSave = state.savingTasks[savingIds[0]];
         bar.classList.add("show");
-        heading.textContent = "Saving to gallery...";
+        statusText.textContent = "Saving to gallery...";
         fillEl.classList.remove("indeterminate");
         fillEl.style.width = `${Math.max(curSave.pct, 5)}%`;
         pctEl.textContent = `${curSave.pct}%`;
@@ -2259,7 +2273,6 @@
       const parent = imgEl.parentElement;
       if (!parent) return;
 
-      // Step 2: If server /api/thumb failed, try direct social thumbnail URL first
       const altThumb = imgEl.dataset.altThumb || "";
       if (altThumb && imgEl.dataset.triedAlt !== "1") {
         imgEl.dataset.triedAlt = "1";
@@ -2278,7 +2291,6 @@
         return;
       }
 
-      // Step 3: Attach visible <video> element directly inside square preview so actual frame renders behind Play button
       attachLiveVideoThumb(taskId, parent);
     }
 
@@ -2455,7 +2467,7 @@
           showToast(data.error || "Failed to start download");
         }
       } catch {
-        if (state.cloudMode && retryCount < 1) {
+        if (retryCount < 1) {
           setBanner(true, "Waking up Render cloud server (~30-50s)...", false);
           setTimeout(() => sendToBackendDownload(url, quality, retryCount + 1), 6000);
         } else {
@@ -2533,7 +2545,6 @@
       renderTopLiveBar();
       updateButtonUI();
 
-      // Prevent 3s idle poll from resetting active <video> thumbnails when nothing changed
       const sig = computeRenderSignature(list);
       if (!forceRender && sig === state.lastRenderSig) {
         return;
@@ -2583,7 +2594,6 @@
         delete state.maxProgressMap[idKey];
       }
 
-      // Completed → Actual Thumbnail + Play Button + Share + Save
       if (isDone) {
         const saving = state.savingTasks[idKey];
         const autoSaved = !saving && state.autoSave && state.savedIds.has(idKey);
