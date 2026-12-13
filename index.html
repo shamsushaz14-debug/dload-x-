@@ -8,9 +8,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>TurboLoad</title>
   <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://turboload-backend.onrender.com" crossorigin />
   <link rel="preconnect" href="https://app.ytsave.to" />
   <style>
-    /* Dark Mode — Screenshot Exact Palette */
+    /* Dark Mode — Exact Palette */
     :root {
       --bg: #0d0d0f;
       --topbar: #0d0d0f;
@@ -31,6 +32,7 @@
       --accent-border: rgba(214, 1, 23, 0.55);
       --accent-ink: #ffffff;
       --ok: #34c77b;
+      --warn: #f59e0b;
       --danger: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.15);
       --danger-border: rgba(239, 68, 68, 0.4);
@@ -39,7 +41,7 @@
       --nav-h: 72px;
     }
 
-    /* Light Mode Option (Toggleable in Settings) */
+    /* Light Mode Option */
     [data-theme="light"] {
       --bg: #f4f5f7;
       --topbar: #ffffff;
@@ -60,6 +62,7 @@
       --accent-border: rgba(214, 1, 23, 0.35);
       --accent-ink: #ffffff;
       --ok: #1f9d5c;
+      --warn: #d97706;
       --danger: #d90a1c;
       --danger-soft: rgba(217, 10, 28, 0.1);
       --danger-border: rgba(217, 10, 28, 0.3);
@@ -158,13 +161,37 @@
       color: var(--text);
     }
 
+    .brand-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
     .brand-sub {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
       color: var(--muted);
-      letter-spacing: 0.6px;
+      letter-spacing: 0.55px;
       text-transform: uppercase;
-      margin-top: 2px;
+    }
+
+    .engine-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warn);
+      display: inline-block;
+      transition: background 0.25s, box-shadow 0.25s;
+    }
+
+    .engine-dot.online {
+      background: var(--ok);
+      box-shadow: 0 0 8px rgba(52, 199, 123, 0.75);
+    }
+
+    .engine-dot.offline {
+      background: var(--danger);
     }
 
     .top-actions {
@@ -508,7 +535,7 @@
       top: calc(100% + 7px);
       left: 0;
       width: 100%;
-      min-width: 190px;
+      min-width: 196px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -797,7 +824,7 @@
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, #c70615, #f2172a);
-      transition: width 0.28s linear;
+      transition: width 0.25s linear;
       position: relative;
       overflow: hidden;
     }
@@ -1131,6 +1158,16 @@
       border-radius: 6px;
       background: var(--surface-2);
       color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .res-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: #ff4b57;
       flex-shrink: 0;
     }
 
@@ -1658,7 +1695,10 @@
         </span>
         <div class="brand-text">
           <span class="brand-name">TurboLoad</span>
-          <span class="brand-sub">HD MEDIA SAVER</span>
+          <span class="brand-sub-row">
+            <span id="engineDot" class="engine-dot" title="Engine Status"></span>
+            <span id="engineStatusLabel" class="brand-sub">HD MEDIA SAVER</span>
+          </span>
         </div>
       </div>
       <div class="top-actions">
@@ -1702,7 +1742,7 @@
             <div class="hero-sub">Save Content Anytime</div>
             <div class="hero-pill">
               <span style="color:#facc15;">⚡</span>
-              <span>Super Fast • Stable • Secure</span>
+              <span>Super Fast • True HD • Secure</span>
             </div>
           </div>
 
@@ -1758,14 +1798,14 @@
                 <svg class="q-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9l4-6z" stroke-linejoin="round"/><path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z" stroke-linejoin="round"/></svg>
                 <span class="q-labels">
                   <span class="q-sublabel">Quality / Resolution</span>
-                  <span id="qualityCurrentLabel" class="q-mainlabel">Best (HD)</span>
+                  <span id="qualityCurrentLabel" class="q-mainlabel">Best (Max HD)</span>
                 </span>
               </span>
               <svg class="q-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <div id="qualityMenu" class="q-menu" role="listbox">
               <button class="q-opt active" data-q="best" type="button">
-                <span>Best (HD)</span><span class="q-opt-tag">Highest</span>
+                <span>Best (Max HD)</span><span class="q-opt-tag">Highest</span>
               </button>
               <button class="q-opt" data-q="1080" type="button">
                 <span>1080p (Full HD)</span><span class="q-opt-tag">MP4</span>
@@ -2020,7 +2060,7 @@
     };
 
     const QUALITY_LABELS = {
-      best: "Best (HD)",
+      best: "Best (Max HD)",
       "1080": "1080p (Full HD)",
       "720": "720p (HD)",
       "480": "480p (SD)",
@@ -2029,7 +2069,7 @@
     };
 
     const QUALITY_SHORT = {
-      best: "HD",
+      best: "MAX HD",
       "1080": "1080p",
       "720": "720p",
       "480": "480p",
@@ -2039,8 +2079,6 @@
 
     // =========================================================================
     // Persistent IndexedDB Media & Actual Thumbnail Vault
-    // Keeps downloaded videos & real extracted frames playable offline/after
-    // Render restarts across Home, Downloads, and Library tabs.
     // =========================================================================
     const MediaDB = (() => {
       const DB_NAME = "TurboLoadVault_v1";
@@ -2055,18 +2093,12 @@
             const req = indexedDB.open(DB_NAME, DB_VER);
             req.onupgradeneeded = (e) => {
               const db = e.target.result;
-              if (!db.objectStoreNames.contains("videos")) {
-                db.createObjectStore("videos", { keyPath: "key" });
-              }
-              if (!db.objectStoreNames.contains("thumbs")) {
-                db.createObjectStore("thumbs", { keyPath: "key" });
-              }
+              if (!db.objectStoreNames.contains("videos")) db.createObjectStore("videos", { keyPath: "key" });
+              if (!db.objectStoreNames.contains("thumbs")) db.createObjectStore("thumbs", { keyPath: "key" });
             };
             req.onsuccess = () => resolve(req.result);
             req.onerror = () => resolve(null);
-          } catch {
-            resolve(null);
-          }
+          } catch { resolve(null); }
         });
         return dbPromise;
       }
@@ -2082,9 +2114,7 @@
               const req = tx.objectStore(storeName).get(String(k));
               req.onsuccess = () => resolve(req.result || null);
               req.onerror = () => resolve(null);
-            } catch {
-              resolve(null);
-            }
+            } catch { resolve(null); }
           });
           if (rec) return rec;
         }
@@ -2102,18 +2132,13 @@
               let used = 0;
               items.forEach((item, idx) => {
                 const sz = item.blob ? item.blob.size : 0;
-                if (idx >= maxItems || used + sz > maxBytes) {
-                  store.delete(item.key);
-                } else {
-                  used += sz;
-                }
+                if (idx >= maxItems || used + sz > maxBytes) store.delete(item.key);
+                else used += sz;
               });
               resolve();
             };
             req.onerror = () => resolve();
-          } catch {
-            resolve();
-          }
+          } catch { resolve(); }
         });
       }
 
@@ -2133,9 +2158,7 @@
             });
             tx.oncomplete = () => resolve();
             tx.onerror = () => resolve();
-          } catch {
-            resolve();
-          }
+          } catch { resolve(); }
         });
         await pruneVideos(db);
       }
@@ -2150,9 +2173,7 @@
             tx.objectStore("thumbs").put({ key: String(key), dataUrl, ts: Date.now() });
             tx.oncomplete = () => resolve();
             tx.onerror = () => resolve();
-          } catch {
-            resolve();
-          }
+          } catch { resolve(); }
         });
       }
 
@@ -2165,9 +2186,7 @@
             const req = tx.objectStore("thumbs").getAll();
             req.onsuccess = () => resolve(req.result || []);
             req.onerror = () => resolve([]);
-          } catch {
-            resolve([]);
-          }
+          } catch { resolve([]); }
         });
       }
 
@@ -2180,15 +2199,10 @@
             const tx = db.transaction(["videos", "thumbs"], "readwrite");
             const vs = tx.objectStore("videos");
             const ts = tx.objectStore("thumbs");
-            for (const k of list) {
-              vs.delete(String(k));
-              ts.delete(String(k));
-            }
+            for (const k of list) { vs.delete(String(k)); ts.delete(String(k)); }
             tx.oncomplete = () => resolve();
             tx.onerror = () => resolve();
-          } catch {
-            resolve();
-          }
+          } catch { resolve(); }
         });
       }
 
@@ -2309,9 +2323,7 @@
       if (!d || !dataUrl || dataUrl.length < 300) return;
       const keys = allMediaKeysFor(d);
       const primaryKey = historyKeyFor(d) !== "||" ? historyKeyFor(d) : String(d.id);
-      for (const k of keys) {
-        thumbCache[k] = dataUrl;
-      }
+      for (const k of keys) thumbCache[k] = dataUrl;
       persistThumbCache();
       MediaDB.saveThumb(primaryKey, dataUrl);
       if (d.id != null) MediaDB.saveThumb(String(d.id), dataUrl);
@@ -2333,6 +2345,7 @@
         platform: d.platform || "Web",
         category: d.category || "VIDEO",
         quality: d.quality || "best",
+        resolution: d.resolution || "",
         status: "COMPLETED",
         progress: 100,
         total_bytes: Number(d.total_bytes) || 0,
@@ -2343,6 +2356,7 @@
       if (existingIdx >= 0) {
         snap.id = localHistory[existingIdx].id;
         if (!snap.thumbnail && localHistory[existingIdx].thumbnail) snap.thumbnail = localHistory[existingIdx].thumbnail;
+        if (!snap.resolution && localHistory[existingIdx].resolution) snap.resolution = localHistory[existingIdx].resolution;
         localHistory[existingIdx] = snap;
       } else {
         localHistory.unshift(snap);
@@ -2388,6 +2402,8 @@
 
     const state = {
       currentView: "home",
+      engineOnline: false,
+      lastWarmAt: 0,
       autoSave: localStorage.getItem("tl_auto_save") !== "false",
       ytSaveBridge: localStorage.getItem("tl_ytsave_bridge") !== "false",
       autoPaste: localStorage.getItem("tl_auto_paste") !== "false",
@@ -2397,6 +2413,7 @@
       downloads: mergeServerAndLocalDownloads([]),
       storageBytes: 0,
       isStarting: false,
+      pendingMeta: null, // { platform, quality, stage }
       lastAutoUrl: "",
       receivedViaShare: false,
       pollTimer: null,
@@ -2424,12 +2441,30 @@
 
     function apiBase() { return state.cloudUrl; }
 
+    function setEngineStatus(status) {
+      const dot = $("engineDot");
+      const label = $("engineStatusLabel");
+      if (!dot || !label) return;
+      dot.classList.remove("online", "offline");
+      if (status === "online") {
+        state.engineOnline = true;
+        dot.classList.add("online");
+        label.textContent = "ENGINE READY";
+      } else if (status === "offline") {
+        state.engineOnline = false;
+        dot.classList.add("offline");
+        label.textContent = "WAKING ENGINE...";
+      } else {
+        label.textContent = "CONNECTING...";
+      }
+    }
+
     function showToast(msg) {
       const t = $("toast");
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(t._tid);
-      t._tid = setTimeout(() => t.classList.remove("show"), 2600);
+      t._tid = setTimeout(() => t.classList.remove("show"), 2500);
     }
 
     function escapeHtml(str) {
@@ -2454,7 +2489,7 @@
 
     function formatEtaClock(sec) {
       const s = Math.max(0, Math.round(Number(sec) || 0));
-      if (!s) return "Calculating...";
+      if (!s) return "Starting...";
       const h = Math.floor(s / 3600);
       const m = Math.floor((s % 3600) / 60);
       const r = s % 60;
@@ -2469,6 +2504,13 @@
       if (diff < 3600) return `${Math.floor(diff / 60)} min ago`;
       if (diff < 86400) return `${Math.floor(diff / 3600)} hr ago`;
       return `${Math.floor(diff / 86400)} d ago`;
+    }
+
+    function shortResBadge(d) {
+      const r = String(d.resolution || "");
+      const m = r.match(/(4K|2K|\d{3,4}p)/i);
+      if (m) return m[1];
+      return QUALITY_SHORT[d.quality] || "HD";
     }
 
     function extractFirstUrl(text) {
@@ -2513,8 +2555,22 @@
       return state.downloads.filter((d) => ["QUEUED", "FETCHING", "DOWNLOADING", "PAUSED"].includes(d.status));
     }
 
+    function hasRunningDownload() {
+      return state.isStarting || state.downloads.some((d) => ["QUEUED", "FETCHING", "DOWNLOADING"].includes(d.status));
+    }
+
     function findTaskById(taskId) {
       return state.downloads.find((x) => String(x.id) === String(taskId));
+    }
+
+    // ---- Silent Pre-Warm so Render is Already Awake Before Download Tap ----
+    function warmEngineSilently() {
+      const now = Date.now();
+      if (now - state.lastWarmAt < 20000) return;
+      state.lastWarmAt = now;
+      fetch(apiBase() + "/", { cache: "no-store" })
+        .then((res) => { if (res.ok) setEngineStatus("online"); })
+        .catch(() => {});
     }
 
     // ---- Directional Tab Switching & Sliding Bottom Indicator ----
@@ -2532,9 +2588,7 @@
       });
 
       const indicator = $("navIndicator");
-      if (indicator) {
-        indicator.style.transform = `translateX(${nextIdx * 100}%)`;
-      }
+      if (indicator) indicator.style.transform = `translateX(${nextIdx * 100}%)`;
 
       document.querySelectorAll(".view").forEach((v) => {
         v.classList.remove("active", "slide-from-right", "slide-from-left");
@@ -2549,9 +2603,7 @@
         else if (dir < 0) targetView.classList.add("slide-from-left");
       }
 
-      if (prevIdx !== nextIdx) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      if (prevIdx !== nextIdx) window.scrollTo({ top: 0, behavior: "smooth" });
       hydrateMissingPreviews(state.downloads);
     }
 
@@ -2560,12 +2612,8 @@
       const area = $("appMain");
       if (!area) return;
 
-      let startX = 0;
-      let startY = 0;
-      let startTime = 0;
-      let dx = 0;
-      let tracking = false;
-      let lockedAxis = "";
+      let startX = 0, startY = 0, startTime = 0, dx = 0;
+      let tracking = false, lockedAxis = "";
 
       const isBlockedTarget = (el) => {
         if (!el) return false;
@@ -2579,23 +2627,14 @@
         if (!activeEl) return;
         if (animate) activeEl.style.transition = "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)";
         activeEl.style.transform = "";
-        if (animate) {
-          setTimeout(() => { if (activeEl) activeEl.style.transition = ""; }, 210);
-        }
+        if (animate) setTimeout(() => { if (activeEl) activeEl.style.transition = ""; }, 210);
       };
 
       area.addEventListener("touchstart", (e) => {
-        if (e.touches.length !== 1 || isBlockedTarget(e.target)) {
-          tracking = false;
-          return;
-        }
+        if (e.touches.length !== 1 || isBlockedTarget(e.target)) { tracking = false; return; }
         const t = e.touches[0];
-        startX = t.clientX;
-        startY = t.clientY;
-        startTime = Date.now();
-        dx = 0;
-        lockedAxis = "";
-        tracking = true;
+        startX = t.clientX; startY = t.clientY; startTime = Date.now();
+        dx = 0; lockedAxis = ""; tracking = true;
       }, { passive: true });
 
       area.addEventListener("touchmove", (e) => {
@@ -2606,21 +2645,15 @@
 
         if (!lockedAxis) {
           if (Math.abs(curDx) < 12 && Math.abs(curDy) < 12) return;
-          if (Math.abs(curDx) > Math.abs(curDy) * 1.2) {
-            lockedAxis = "x";
-          } else {
-            lockedAxis = "y";
-            tracking = false;
-            return;
-          }
+          if (Math.abs(curDx) > Math.abs(curDy) * 1.2) lockedAxis = "x";
+          else { lockedAxis = "y"; tracking = false; return; }
         }
 
         if (lockedAxis === "x") {
           dx = curDx;
           const idx = TAB_ORDER.indexOf(state.currentView);
           const atEdge = (idx === 0 && dx > 0) || (idx === TAB_ORDER.length - 1 && dx < 0);
-          const factor = atEdge ? 0.1 : 0.32;
-          const offset = Math.max(-72, Math.min(72, dx * factor));
+          const offset = Math.max(-72, Math.min(72, dx * (atEdge ? 0.1 : 0.32)));
           const activeEl = $("view-" + state.currentView);
           if (activeEl) {
             activeEl.style.transition = "none";
@@ -2639,14 +2672,8 @@
         const passedThreshold = Math.abs(dx) > 54 || (Math.abs(dx) > 30 && dt < 260);
 
         if (passedThreshold) {
-          if (dx < 0 && idx < TAB_ORDER.length - 1) {
-            switchView(TAB_ORDER[idx + 1], 1);
-            return;
-          }
-          if (dx > 0 && idx > 0) {
-            switchView(TAB_ORDER[idx - 1], -1);
-            return;
-          }
+          if (dx < 0 && idx < TAB_ORDER.length - 1) { switchView(TAB_ORDER[idx + 1], 1); return; }
+          if (dx > 0 && idx > 0) { switchView(TAB_ORDER[idx - 1], -1); return; }
         }
         resetActiveViewTransform(true);
       }, { passive: true });
@@ -2683,7 +2710,7 @@
 
     // ---- Quality Dropdown ----
     function applyQualityUI() {
-      $("qualityCurrentLabel").textContent = QUALITY_LABELS[state.quality] || "Best (HD)";
+      $("qualityCurrentLabel").textContent = QUALITY_LABELS[state.quality] || "Best (Max HD)";
       document.querySelectorAll(".q-opt").forEach((opt) => {
         opt.classList.toggle("active", opt.dataset.q === state.quality);
       });
@@ -2728,6 +2755,7 @@
           ? "YouTube link ready — tap Download"
           : `${plat} (${QUALITY_LABELS[state.quality]}) ready — tap Download`;
         hintEl.classList.add("show");
+        warmEngineSilently();
       } else {
         hintEl.classList.remove("show");
       }
@@ -2813,10 +2841,7 @@
 
       let pct = 12;
       state.ytProgressTimer = setInterval(() => {
-        if (pct < 88) {
-          pct += 6;
-          bar.style.width = pct + "%";
-        }
+        if (pct < 88) { pct += 6; bar.style.width = pct + "%"; }
       }, 220);
 
       const minDisplay = new Promise((r) => setTimeout(r, 2400));
@@ -2836,31 +2861,26 @@
     }
 
     // =========================================================================
-    // Guaranteed Actual Video Frame & Thumbnail Extraction Engine
+    // Fast, Zero-Bandwidth-Choking Actual Preview Engine
+    // Server generates 15KB real video JPEG with FFmpeg -> instant load!
     // =========================================================================
     function resizeImageBlobToDataUrl(imgBlob) {
       return new Promise((resolve) => {
         if (!imgBlob || imgBlob.size < 200) { resolve(""); return; }
         const objUrl = URL.createObjectURL(imgBlob);
         const img = new Image();
-        const done = (val) => {
-          URL.revokeObjectURL(objUrl);
-          resolve(val || "");
-        };
+        const done = (val) => { URL.revokeObjectURL(objUrl); resolve(val || ""); };
         img.onload = () => {
           try {
             if (img.naturalWidth < 20 || img.naturalHeight < 20) { done(""); return; }
             const w = Math.min(img.naturalWidth, 320);
             const h = Math.max(1, Math.round((w / img.naturalWidth) * img.naturalHeight));
             const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = w; canvas.height = h;
             canvas.getContext("2d").drawImage(img, 0, 0, w, h);
             const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
             done(dataUrl && dataUrl.length > 400 ? dataUrl : "");
-          } catch {
-            done("");
-          }
+          } catch { done(""); }
         };
         img.onerror = () => done("");
         img.src = objUrl;
@@ -2870,18 +2890,14 @@
     function isMostlyBlackFrame(ctx, w, h) {
       try {
         const data = ctx.getImageData(0, 0, w, h).data;
-        let bright = 0;
+        let bright = 0, samples = 0;
         const step = Math.max(4, Math.floor(data.length / 400) * 4);
-        let samples = 0;
         for (let i = 0; i < data.length; i += step) {
-          const lum = (data[i] + data[i + 1] + data[i + 2]) / 3;
-          if (lum > 18) bright++;
+          if ((data[i] + data[i + 1] + data[i + 2]) / 3 > 18) bright++;
           samples++;
         }
         return samples > 0 && bright / samples < 0.08;
-      } catch {
-        return false;
-      }
+      } catch { return false; }
     }
 
     function extractRealFrameFromVideoUrl(videoUrl, isCrossOrigin = false) {
@@ -2892,13 +2908,11 @@
         vid.playsInline = true;
         vid.setAttribute("playsinline", "");
         vid.setAttribute("webkit-playsinline", "");
-        vid.preload = "auto";
+        vid.preload = "metadata";
         vid.style.cssText = "position:fixed;left:-9999px;top:0;width:240px;height:240px;opacity:0.01;pointer-events:none;";
         document.body.appendChild(vid);
 
-        let finished = false;
-        let seekStep = 0;
-
+        let finished = false, seekStep = 0;
         const finish = (dataUrl) => {
           if (finished) return;
           finished = true;
@@ -2910,7 +2924,7 @@
           resolve(dataUrl || "");
         };
 
-        const timer = setTimeout(() => finish(""), 10000);
+        const timer = setTimeout(() => finish(""), 8500);
 
         const tryCapture = () => {
           if (!vid.videoWidth || !vid.videoHeight) return "";
@@ -2918,11 +2932,9 @@
             const w = Math.min(vid.videoWidth, 320);
             const h = Math.max(1, Math.round((w / vid.videoWidth) * vid.videoHeight));
             const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = w; canvas.height = h;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(vid, 0, 0, w, h);
-            // If first frame is pure black fade-in, try seeking deeper once
             if (seekStep === 0 && isMostlyBlackFrame(ctx, w, h) && vid.duration > 1.5) {
               seekStep = 1;
               vid.currentTime = Math.min(vid.duration * 0.35, 3.0);
@@ -2930,16 +2942,12 @@
             }
             const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
             return dataUrl && dataUrl.length > 500 ? dataUrl : "";
-          } catch {
-            return "";
-          }
+          } catch { return ""; }
         };
 
         vid.addEventListener("loadeddata", () => {
           try {
-            const targetT = vid.duration && isFinite(vid.duration)
-              ? Math.min(0.9, Math.max(0.15, vid.duration * 0.14))
-              : 0.4;
+            const targetT = vid.duration && isFinite(vid.duration) ? Math.min(0.9, Math.max(0.15, vid.duration * 0.14)) : 0.4;
             vid.currentTime = targetT;
           } catch {
             const cap = tryCapture();
@@ -2953,7 +2961,6 @@
         });
 
         vid.addEventListener("error", () => finish(""), { once: true });
-
         vid.src = videoUrl;
         try { vid.load(); } catch {}
       });
@@ -2962,29 +2969,23 @@
     async function extractRealFrameFromBlob(blob) {
       if (!blob) return "";
       const objUrl = URL.createObjectURL(blob);
-      try {
-        return await extractRealFrameFromVideoUrl(objUrl, false);
-      } finally {
-        URL.revokeObjectURL(objUrl);
-      }
+      try { return await extractRealFrameFromVideoUrl(objUrl, false); }
+      finally { URL.revokeObjectURL(objUrl); }
     }
 
     async function fetchServerThumbDataUrl(taskId) {
       try {
         const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), 8000);
+        const tid = setTimeout(() => ctrl.abort(), 7000);
         const res = await fetch(`${apiBase()}/api/thumb/${taskId}`, { signal: ctrl.signal });
         clearTimeout(tid);
         if (!res.ok) return "";
         const blob = await res.blob();
         if (!blob || blob.size < 200) return "";
         return await resizeImageBlobToDataUrl(blob);
-      } catch {
-        return "";
-      }
+      } catch { return ""; }
     }
 
-    // Ensures every completed video gets its ACTUAL video frame/thumbnail
     async function ensureActualPreview(d) {
       if (!d || d.status !== "COMPLETED") return;
       if (getCachedThumbFor(d)) return;
@@ -2998,14 +2999,14 @@
       try {
         const keys = allMediaKeysFor(d);
 
-        // Stage 1: Check persistent IndexedDB thumbnail vault
+        // 1. Check persistent IndexedDB thumbnail vault (0 network)
         const dbThumb = await MediaDB.getThumb(keys);
         if (dbThumb && dbThumb.dataUrl) {
           saveThumbForTask(d, dbThumb.dataUrl);
           return;
         }
 
-        // Stage 2: Extract real frame directly from local video Blob (in-memory or IndexedDB)
+        // 2. Extract real frame from already-local video Blob (0 network)
         if (!isAudioTask(d)) {
           let localEntry = getCachedBlobFor(d);
           if (!localEntry) {
@@ -3017,43 +3018,20 @@
           }
           if (localEntry && localEntry.blob) {
             const frame = await extractRealFrameFromBlob(localEntry.blob);
-            if (frame) {
-              saveThumbForTask(d, frame);
-              return;
-            }
+            if (frame) { saveThumbForTask(d, frame); return; }
           }
         }
 
-        // Stage 3: Fetch server cached thumbnail via CORS-clean fetch() -> resize & persist
+        // 3. Fast 15KB server JPEG (server uses FFmpeg frame extraction as guaranteed fallback)
         if (!d.archived) {
           const srvThumb = await fetchServerThumbDataUrl(d.id);
-          if (srvThumb) {
-            saveThumbForTask(d, srvThumb);
-            return;
-          }
+          if (srvThumb) { saveThumbForTask(d, srvThumb); return; }
         }
 
-        // Stage 4: Extract real frame directly from cloud video stream (CORS-enabled)
-        if (!d.archived && !isAudioTask(d)) {
+        // 4. Lightweight stream frame fallback ONLY when no downloads are active (never chokes active download speed)
+        if (!d.archived && !isAudioTask(d) && !hasRunningDownload()) {
           const streamFrame = await extractRealFrameFromVideoUrl(`${apiBase()}/api/stream/${d.id}`, true);
-          if (streamFrame) {
-            saveThumbForTask(d, streamFrame);
-            return;
-          }
-
-          // Stage 5: Last resort for non-archived videos <= 60MB: download blob locally, cache in IndexedDB & extract guaranteed frame!
-          if (!d.total_bytes || Number(d.total_bytes) <= 60 * 1024 * 1024) {
-            try {
-              const entry = await fetchMediaBlob(d);
-              if (entry && entry.blob) {
-                const blobFrame = await extractRealFrameFromBlob(entry.blob);
-                if (blobFrame) {
-                  saveThumbForTask(d, blobFrame);
-                  return;
-                }
-              }
-            } catch {}
-          }
+          if (streamFrame) { saveThumbForTask(d, streamFrame); return; }
         }
 
         failedPreviewAttempts.set(jobKey, Date.now());
@@ -3064,12 +3042,12 @@
 
     let hydrateRunning = false;
     async function hydrateMissingPreviews(list) {
-      if (hydrateRunning) return;
+      if (hydrateRunning || hasRunningDownload()) return;
       hydrateRunning = true;
       try {
         const targets = (list || []).filter((d) => d.status === "COMPLETED" && !getCachedThumbFor(d));
-        // Process up to 2 at a time so Android decoder stays smooth and fast
-        for (const d of targets.slice(0, 12)) {
+        for (const d of targets.slice(0, 10)) {
+          if (hasRunningDownload()) break;
           await ensureActualPreview(d);
         }
       } finally {
@@ -3106,8 +3084,7 @@
       if (res.body && res.body.getReader) {
         const reader = res.body.getReader();
         const chunks = [];
-        let got = 0;
-        let lastUi = 0;
+        let got = 0, lastUi = 0;
 
         while (true) {
           const { done, value } = await reader.read();
@@ -3115,7 +3092,7 @@
           chunks.push(value);
           got += value.byteLength;
           const now = Date.now();
-          if (onProgress && now - lastUi > 110) {
+          if (onProgress && now - lastUi > 100) {
             lastUi = now;
             const pct = total > 0 ? Math.min(99, Math.round((got / total) * 100)) : 50;
             onProgress(pct, got, total);
@@ -3134,7 +3111,6 @@
         MediaDB.saveVideo(primaryKey, blob, filename, mime);
       }
 
-      // Immediately guarantee actual video preview frame from this real blob!
       if (!isAudio && !getCachedThumbFor(d)) {
         extractRealFrameFromBlob(blob).then((frame) => {
           if (frame) saveThumbForTask(d, frame);
@@ -3157,7 +3133,6 @@
       const idKey = String(d.id);
       if (state.savingTasks[idKey]) return;
 
-      // Check if we already have the file locally in IndexedDB even if archived on Render!
       const localCheck = getCachedBlobFor(d) || await MediaDB.getVideo(allMediaKeysFor(d));
       if (d.archived && !localCheck) {
         showToast("Fetching HD video again...");
@@ -3175,6 +3150,7 @@
         total: Number(d.total_bytes) || 0,
         title: d.title || filename,
         quality: d.quality || "best",
+        resolution: d.resolution || "",
         thumbnail: getCachedThumbFor(d) || d.thumbnail || ""
       };
       renderOngoing();
@@ -3183,9 +3159,7 @@
         const { blob, filename: finalName } = await fetchMediaBlob(d, (pct, got, total) => {
           state.savingTasks[idKey] = {
             ...state.savingTasks[idKey],
-            pct,
-            got,
-            total,
+            pct, got, total,
             title: d.title || finalName,
             thumbnail: getCachedThumbFor(d) || state.savingTasks[idKey].thumbnail
           };
@@ -3217,13 +3191,13 @@
           setTimeout(() => a.remove(), 1000);
           showToast("Saving to gallery...");
         } else {
-          showToast("Please tap Re-download to fetch video");
+          showToast("Tap Re-download to fetch video");
         }
       } finally {
         setTimeout(() => {
           delete state.savingTasks[idKey];
           renderAllViews(true);
-        }, 450);
+        }, 400);
       }
     }
 
@@ -3284,7 +3258,7 @@
     }
 
     // =========================================================================
-    // Reliable Universal In-App Video Player (Works From Home, Downloads, Library)
+    // Universal In-App Video Player (Home, Downloads, Library)
     // =========================================================================
     function cleanupPlayerMedia() {
       const box = $("playerBox");
@@ -3312,16 +3286,13 @@
       const isAudio = isAudioTask(d);
       const poster = getCachedThumbFor(d);
 
-      if (isAudio) {
-        box.innerHTML = `<audio controls autoplay preload="auto"></audio>`;
-      } else {
-        box.innerHTML = `<video controls autoplay playsinline webkit-playsinline preload="auto" ${poster ? `poster="${escapeHtml(poster)}"` : ""}></video>`;
-      }
+      box.innerHTML = isAudio
+        ? `<audio controls autoplay preload="auto"></audio>`
+        : `<video controls autoplay playsinline webkit-playsinline preload="auto" ${poster ? `poster="${escapeHtml(poster)}"` : ""}></video>`;
 
       const mediaEl = box.querySelector("video, audio");
       if (!mediaEl) return;
 
-      // Capture actual thumbnail from the playing video if somehow still missing
       if (!isAudio && !poster && isObjectUrl) {
         mediaEl.addEventListener("loadeddata", () => {
           try {
@@ -3329,8 +3300,7 @@
               const w = Math.min(mediaEl.videoWidth, 320);
               const h = Math.max(1, Math.round((w / mediaEl.videoWidth) * mediaEl.videoHeight));
               const canvas = document.createElement("canvas");
-              canvas.width = w;
-              canvas.height = h;
+              canvas.width = w; canvas.height = h;
               canvas.getContext("2d").drawImage(mediaEl, 0, 0, w, h);
               const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
               if (dataUrl && dataUrl.length > 500) saveThumbForTask(d, dataUrl);
@@ -3341,7 +3311,6 @@
 
       mediaEl.addEventListener("error", async () => {
         if (token !== state.playerOpenToken) return;
-        // If direct cloud stream failed, fall back to full blob fetch -> local Blob URL
         if (!isObjectUrl && !d.archived) {
           box.innerHTML = `
             <div class="player-loading">
@@ -3351,24 +3320,17 @@
           try {
             const entry = await fetchMediaBlob(d);
             if (token !== state.playerOpenToken) return;
-            const localUrl = URL.createObjectURL(entry.blob);
-            mountPlayableMedia(d, localUrl, true, token);
+            mountPlayableMedia(d, URL.createObjectURL(entry.blob), true, token);
             return;
           } catch {}
         }
-
-        // If cloud copy expired after Render idle, offer 1-tap Re-download & Play
         showArchivedPlayerFallback(d);
       }, { once: true });
 
       mediaEl.src = srcUrl;
       try { mediaEl.load(); } catch {}
-      const playPromise = mediaEl.play();
-      if (playPromise && playPromise.catch) {
-        playPromise.catch(() => {
-          // If unmuted autoplay is restricted by browser policy, keep controls ready for tap
-        });
-      }
+      const p = mediaEl.play();
+      if (p && p.catch) p.catch(() => {});
     }
 
     function showArchivedPlayerFallback(d) {
@@ -3379,9 +3341,8 @@
         <div style="padding:20px 16px;text-align:center;color:#a1a1aa;font-size:13px;width:100%;">
           ${previewImg ? `<img src="${escapeHtml(previewImg)}" style="max-height:190px;max-width:100%;border-radius:12px;margin-bottom:12px;object-fit:cover;" />` : ""}
           <div style="font-weight:700;color:var(--text);margin-bottom:5px;">Saved in your phone Gallery</div>
-          <div style="margin-bottom:12px;">Cloud copy expired after idle. Tap <strong>Re-download HD</strong> to load & play again.</div>
-        </div>
-      `;
+          <div>Cloud copy expired after idle. Tap <strong>Re-download HD</strong> to load & play again.</div>
+        </div>`;
     }
 
     async function openPlayer(taskId) {
@@ -3396,21 +3357,18 @@
       $("playerSaveBtn").textContent = "Save to Gallery";
       $("playerModal").classList.add("open");
 
-      // 1. Instant playback from in-memory blobCache
       const memEntry = getCachedBlobFor(d);
       if (memEntry && memEntry.blob) {
         mountPlayableMedia(d, URL.createObjectURL(memEntry.blob), true, token);
         return;
       }
 
-      // Show sleek loader while checking local IndexedDB Vault
       $("playerBox").innerHTML = `
         <div class="player-loading">
           <svg class="spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff2b3a" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
           <span>Loading video...</span>
         </div>`;
 
-      // 2. Persistent offline playback from IndexedDB (works across Home, Downloads, Library even after refresh/Render restart!)
       const dbEntry = await MediaDB.getVideo(allMediaKeysFor(d));
       if (token !== state.playerOpenToken) return;
       if (dbEntry && dbEntry.blob) {
@@ -3419,20 +3377,12 @@
         return;
       }
 
-      // 3. If not in local Vault and archived on Render -> show fallback
       if (d.archived) {
         showArchivedPlayerFallback(d);
         return;
       }
 
-      // 4. Stream directly from Render backend (with automatic Blob fallback on error)
-      const streamUrl = `${apiBase()}/api/stream/${d.id}`;
-      mountPlayableMedia(d, streamUrl, false, token);
-
-      // Silently cache into IndexedDB in background if <= 60MB so next open from any tab is instant
-      if (!d.total_bytes || Number(d.total_bytes) <= 60 * 1024 * 1024) {
-        fetchMediaBlob(d).catch(() => {});
-      }
+      mountPlayableMedia(d, `${apiBase()}/api/stream/${d.id}`, false, token);
     }
 
     function closePlayer() {
@@ -3453,6 +3403,7 @@
       if (fromShare) state.receivedViaShare = true;
       switchView("home");
       updateButtonUI();
+      warmEngineSilently();
 
       const btn = $("downloadBtn");
       btn.classList.remove("ready-pulse");
@@ -3507,7 +3458,7 @@
       return fillInputOnly(sharedUrl, true);
     }
 
-    // ---- Backend Communication & Fast Polling ----
+    // ---- Backend Communication & Ultra-Responsive Polling ----
     function setBanner(show, text = "", isErr = false) {
       const b = $("serverBanner");
       b.classList.toggle("show", show);
@@ -3518,7 +3469,7 @@
     function scheduleNextPoll() {
       clearTimeout(state.pollTimer);
       const running = state.downloads.some((d) => ["QUEUED", "FETCHING", "DOWNLOADING"].includes(d.status));
-      const delay = running ? 800 : 3200;
+      const delay = running ? 500 : 3500;
       state.pollTimer = setTimeout(async () => {
         if (!document.hidden) await refreshDashboard(false);
         scheduleNextPoll();
@@ -3526,32 +3477,45 @@
     }
 
     async function pingServer(verbose = false) {
-      if (verbose) setBanner(true, "Waking up cloud engine...", false);
+      if (verbose) {
+        setEngineStatus("connecting");
+        setBanner(true, "Waking up cloud engine...", false);
+      }
       try {
         const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), 20000);
-        const res = await fetch(apiBase() + "/", { signal: ctrl.signal });
+        const tid = setTimeout(() => ctrl.abort(), 22000);
+        const res = await fetch(apiBase() + "/", { signal: ctrl.signal, cache: "no-store" });
         clearTimeout(tid);
         if (res.ok) {
+          setEngineStatus("online");
           setBanner(false);
           if (verbose) showToast("Cloud Engine Online!");
           await refreshDashboard(true);
           return true;
         }
       } catch {}
-      setBanner(true, "Cloud server waking up — tap Refresh or Retry if needed", true);
+      setEngineStatus("offline");
+      setBanner(true, "Cloud server waking up (free tier cold start ~30s)...", true);
       renderAllViews(true);
       return false;
     }
 
     async function sendToBackendDownload(url, quality, retryCount = 0) {
+      const plat = detectPlatformName(url);
       state.isStarting = true;
+      state.pendingMeta = {
+        platform: plat,
+        quality,
+        stage: retryCount === 0
+          ? (state.engineOnline ? `Starting ${plat} ${QUALITY_LABELS[quality]}...` : "Waking up Render server...")
+          : "Server awake — starting download..."
+      };
       updateButtonUI();
       renderOngoing();
+
       try {
-        showToast(retryCount === 0 ? "Download in progress..." : "Waking up cloud server — retrying...");
         const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), 30000);
+        const tid = setTimeout(() => ctrl.abort(), 28000);
         const res = await fetch(apiBase() + "/api/download", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -3564,6 +3528,8 @@
           $("urlInput").value = "";
           state.receivedViaShare = false;
           state.isStarting = false;
+          state.pendingMeta = null;
+          setEngineStatus("online");
           setBanner(false);
           if (data.id) {
             state.savedIds.delete(String(data.id));
@@ -3575,19 +3541,28 @@
           scheduleNextPoll();
         } else {
           state.isStarting = false;
+          state.pendingMeta = null;
           updateButtonUI();
           renderOngoing();
           showToast(data.error || "Failed to start download");
         }
       } catch {
-        if (retryCount < 1) {
-          setBanner(true, "Waking up Render cloud server (~30-50s)...", false);
-          setTimeout(() => sendToBackendDownload(url, quality, retryCount + 1), 6000);
+        setEngineStatus("offline");
+        if (retryCount < 2) {
+          state.pendingMeta = {
+            platform: plat,
+            quality,
+            stage: `Waking cloud engine (attempt ${retryCount + 2}/3)...`
+          };
+          renderOngoing();
+          setBanner(true, "Waking up Render cloud server — starting automatically...", false);
+          setTimeout(() => sendToBackendDownload(url, quality, retryCount + 1), 4500);
         } else {
           state.isStarting = false;
+          state.pendingMeta = null;
           updateButtonUI();
           renderOngoing();
-          setBanner(true, "Engine waking up — tap Refresh or Download again", true);
+          setBanner(true, "Server still waking — tap Download again in a few seconds", true);
           showToast("Server waking up — tap Download again");
         }
       }
@@ -3615,15 +3590,18 @@
 
     async function refreshDashboard(forceRender = false) {
       try {
-        const res = await fetch(apiBase() + "/api/dashboard");
+        const res = await fetch(apiBase() + "/api/dashboard", { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
+        setEngineStatus("online");
         setBanner(false);
         state.downloads = mergeServerAndLocalDownloads(data.downloads || []);
         state.storageBytes = Number(data.storage?.app_used) || 0;
         checkAutoSaveCompleted(state.downloads);
         renderAllViews(forceRender);
-        hydrateMissingPreviews(state.downloads);
+        if (!hasRunningDownload()) {
+          hydrateMissingPreviews(state.downloads);
+        }
       } catch {}
     }
 
@@ -3634,15 +3612,10 @@
       const activeList = getActiveDownloads();
       const savingList = Object.values(state.savingTasks);
 
-      if (activeList.length > 0) {
-        statusHeading.textContent = "Ongoing Downloads";
-      } else if (savingList.length > 0) {
-        statusHeading.textContent = "Saving to gallery...";
-      } else if (state.isStarting) {
-        statusHeading.textContent = "Download in progress";
-      } else {
-        statusHeading.textContent = "Ongoing Downloads";
-      }
+      if (activeList.length > 0) statusHeading.textContent = "Ongoing Downloads";
+      else if (savingList.length > 0) statusHeading.textContent = "Saving to gallery...";
+      else if (state.isStarting) statusHeading.textContent = "Download in progress";
+      else statusHeading.textContent = "Ongoing Downloads";
 
       const cards = [];
 
@@ -3657,8 +3630,8 @@
         const pctRound = Math.round(pct);
         const isPaused = d.status === "PAUSED";
         const isIndet = !isPaused && (d.status !== "DOWNLOADING" || pct <= 0);
-        const qLabel = QUALITY_LABELS[d.quality] || "Best (HD)";
-        const qShort = QUALITY_SHORT[d.quality] || "HD";
+        const resInfo = d.resolution || QUALITY_LABELS[d.quality] || "Best (Max HD)";
+        const qShort = shortResBadge(d);
         const thumbSrc = getCachedThumbFor(d) || `${apiBase()}/api/thumb/${d.id}`;
         const speedTxt = isPaused ? "Paused" : formatSpeed(d.speed);
         const etaTxt = isPaused ? "Tap ▶ to resume" : formatEtaClock(d.eta);
@@ -3673,7 +3646,7 @@
               <div class="og-title">${escapeHtml(d.title || `${d.platform || "Social"} Video`)}</div>
               <div class="og-sub">
                 <span class="vid-ic">▶</span>
-                <span>${d.quality === "audio" ? "Audio" : "Video"} • ${escapeHtml(qLabel)}</span>
+                <span>${d.quality === "audio" ? "Audio" : "Video"} • ${escapeHtml(resInfo)}</span>
               </div>
               <div class="og-prog-row">
                 <div class="prog-track">
@@ -3702,7 +3675,7 @@
       }
 
       for (const s of savingList) {
-        const qShort = QUALITY_SHORT[s.quality] || "HD";
+        const qShort = shortResBadge(s);
         const thumbSrc = s.thumbnail || `${apiBase()}/api/thumb/${s.id}`;
         cards.push(`
           <div class="ongoing-item">
@@ -3731,15 +3704,16 @@
       }
 
       if (!cards.length && state.isStarting) {
+        const pm = state.pendingMeta || { platform: "Media", quality: state.quality, stage: "Connecting to engine..." };
         cards.push(`
           <div class="ongoing-item">
             <div class="og-thumb">
               <svg class="spin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff2b3a" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
-              <span class="og-res-badge">${escapeHtml(QUALITY_SHORT[state.quality] || "HD")}</span>
+              <span class="og-res-badge">${escapeHtml(QUALITY_SHORT[pm.quality] || "HD")}</span>
             </div>
             <div class="og-body">
-              <div class="og-title">Connecting to engine...</div>
-              <div class="og-sub"><span>Preparing ${escapeHtml(QUALITY_LABELS[state.quality])} stream</span></div>
+              <div class="og-title">${escapeHtml(pm.platform)} Download</div>
+              <div class="og-sub"><span>${escapeHtml(pm.stage)}</span></div>
               <div class="og-prog-row">
                 <div class="prog-track"><div class="prog-fill live indeterminate"></div></div>
                 <span class="og-pct">…</span>
@@ -3762,7 +3736,7 @@
         const k = String(d.id);
         const hasThumb = getCachedThumbFor(d) ? 1 : 0;
         const sav = state.savingTasks[k] ? state.savingTasks[k].pct : "";
-        return `${k}:${d.status}:${d.archived ? 1 : 0}:${Math.round(Number(d.progress) || 0)}:${d.title}:${d.total_bytes}:${hasThumb}:${sav}`;
+        return `${k}:${d.status}:${d.archived ? 1 : 0}:${Math.round(Number(d.progress) || 0)}:${d.title}:${d.resolution || ""}:${d.total_bytes}:${hasThumb}:${sav}`;
       }).join("|");
       return `${rowsSig}::${state.autoSave}::${state.isStarting}`;
     }
@@ -3795,7 +3769,7 @@
       const idArg = JSON.stringify(idKey);
       const isAudio = isAudioTask(d);
       const cachedThumb = getCachedThumbFor(d);
-      const badge = isAudio ? "MP3" : "MP4";
+      const badge = isAudio ? "MP3" : shortResBadge(d);
 
       let innerMedia = "";
       if (cachedThumb) {
@@ -3803,7 +3777,6 @@
       } else if (isAudio) {
         innerMedia = `<div class="sq-fallback-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>`;
       } else {
-        // Shows subtle loading shimmer while ensureActualPreview extracts & injects the real video frame
         innerMedia = `<div class="sq-thumb-shimmer"></div>`;
       }
 
@@ -3813,7 +3786,7 @@
           <div class="sq-play-overlay">
             <div class="sq-play-btn">${ICONS.play}</div>
           </div>
-          ${large ? `<span class="sq-badge">${badge}</span>` : ""}
+          ${large ? `<span class="sq-badge">${escapeHtml(badge)}</span>` : ""}
         </div>
       `;
     }
@@ -3833,6 +3806,7 @@
         const isFailed = d.status === "FAILED";
         const ago = formatTimeAgo(d.created_at);
         const sizeTxt = formatBytes(d.total_bytes);
+        const resTxt = d.resolution ? ` • ${d.resolution}` : "";
 
         if (isFailed) {
           return `
@@ -3853,7 +3827,7 @@
             <div class="status-circle">${ICONS.check}</div>
             <div class="act-info">
               <div class="act-title">Download Completed!</div>
-              <div class="act-sub">${escapeHtml(d.title || d.platform || "Video")} • ${escapeHtml(sizeTxt)}</div>
+              <div class="act-sub">${escapeHtml(d.title || d.platform || "Video")} • ${escapeHtml(sizeTxt)}${escapeHtml(resTxt)}</div>
             </div>
             <span class="act-time">${escapeHtml(ago)}</span>
             ${squarePreviewHTML(d, false)}
@@ -3891,12 +3865,13 @@
                 <div class="task-title">${escapeHtml(d.title || d.platform || "Media")}</div>
                 <div class="task-meta-row">
                   <span class="plat-tag">${escapeHtml(d.platform || "Web")}</span>
+                  ${d.resolution ? `<span class="res-tag">${escapeHtml(shortResBadge(d))}</span>` : ""}
                   <span class="task-sub ${autoSaved ? "saved" : ""}">${escapeHtml(subLabel)}</span>
                 </div>
               </div>
               <div class="task-actions">
                 <button class="mini-btn" type="button" title="Share" onclick='event.stopPropagation();shareTaskById(${idArg})'>${ICONS.share}</button>
-                <button class="mini-btn accent" type="button" title="${d.archived ? "Save / Re-download" : "Save"}" onclick='event.stopPropagation();saveTaskById(${idArg})'>${saving ? ICONS.spinner : ICONS.download}</button>
+                <button class="mini-btn accent" type="button" title="Save" onclick='event.stopPropagation();saveTaskById(${idArg})'>${saving ? ICONS.spinner : ICONS.download}</button>
                 <button class="mini-btn" type="button" title="Delete" onclick='event.stopPropagation();deleteTask(${idArg})'>✕</button>
               </div>
             </div>
@@ -3962,10 +3937,7 @@
       try {
         state.savedIds.delete(idKey);
         delete state.maxProgressMap[idKey];
-        for (const k of allKeys) {
-          delete thumbCache[k];
-          blobCache.delete(k);
-        }
+        for (const k of allKeys) { delete thumbCache[k]; blobCache.delete(k); }
         await MediaDB.deleteKeys(allKeys);
 
         localHistory = localHistory.filter((h) => !allKeys.includes(String(h.id)) && !allKeys.includes(String(h.serverId)) && !allKeys.includes(h.key));
@@ -4119,6 +4091,7 @@
 
     $("urlInput").addEventListener("focus", () => {
       closeQualityMenu();
+      warmEngineSilently();
       if (!$("urlInput").value.trim()) tryAutoPaste();
     });
 
@@ -4174,16 +4147,23 @@
       cleanupPlayerMedia();
     });
     window.addEventListener("focus", () => {
+      warmEngineSilently();
       if (!checkSharedUrl()) tryAutoPaste();
     });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         closeYtSaveModal();
         closeQualityMenu();
-      } else if (!checkSharedUrl()) {
-        tryAutoPaste();
+      } else {
+        warmEngineSilently();
+        if (!checkSharedUrl()) tryAutoPaste();
       }
     });
+
+    // Keep Render server awake while app is open
+    setInterval(() => {
+      if (!document.hidden) warmEngineSilently();
+    }, 240000);
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.addEventListener("message", (event) => {
