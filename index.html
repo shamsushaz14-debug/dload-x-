@@ -2741,15 +2741,17 @@
         const bytes = Number(d.downloaded_bytes) || 0;
         const pct = Number(d.progress) || 0;
         const createdMs = d.created_at ? Number(d.created_at) * 1000 : now;
+        const stage = String(d.stage || "");
         const prev = state.taskWatch[k];
         if (!prev) {
-          state.taskWatch[k] = { firstSeen: Math.min(now, createdMs), lastMove: Math.min(now, createdMs), bytes, pct, status: d.status };
+          state.taskWatch[k] = { firstSeen: Math.min(now, createdMs), lastMove: now, bytes, pct, status: d.status, stage };
         } else {
-          if (bytes > prev.bytes || pct > prev.pct || (d.status === "DOWNLOADING" && prev.status !== "DOWNLOADING")) {
+          if (bytes > prev.bytes || pct > prev.pct || stage !== prev.stage || (d.status === "DOWNLOADING" && prev.status !== "DOWNLOADING")) {
             prev.lastMove = now;
             prev.bytes = bytes;
             prev.pct = pct;
             prev.status = d.status;
+            prev.stage = stage;
           }
         }
       }
@@ -2763,10 +2765,9 @@
       const k = stableTaskKey(d);
       const w = state.taskWatch[k];
       const now = Date.now();
-      const ageMs = d.created_at ? (now - Number(d.created_at) * 1000) : 0;
-      const idleMs = w ? (now - w.lastMove) : ageMs;
+      const idleMs = w ? (now - w.lastMove) : (d.created_at ? (now - Number(d.created_at) * 1000) : 0);
       const noProgress = (Number(d.progress) || 0) <= 0 && (Number(d.downloaded_bytes) || 0) <= 0;
-      return (noProgress && Math.max(idleMs, ageMs) > 40000) || idleMs > 75000;
+      return (noProgress && idleMs > 75000) || idleMs > 95000;
     }
 
     function extractFirstUrl(text) {
@@ -4088,6 +4089,8 @@
           metaLine = `${dlStr} / ${totStr}${speedTxt ? " • " + speedTxt : ""}`;
         } else if (speedTxt) {
           metaLine = `${Math.round(pct)}% • ${speedTxt}`;
+        } else if (d.stage) {
+          metaLine = String(d.stage);
         } else {
           metaLine = `Preparing ${cleanRes || QUALITY_LABELS[d.quality] || "HD"}...`;
         }
@@ -4178,7 +4181,7 @@
         const k = stableTaskKey(d);
         const hasThumb = state.showThumbs && getCachedThumbFor(d) ? 1 : 0;
         const sav = state.savingTasks[k] ? state.savingTasks[k].pct : "";
-        return `${k}:${d.status}:${d.archived ? 1 : 0}:${Math.round(Number(d.progress) || 0)}:${d.title}:${d.resolution || ""}:${d.total_bytes}:${hasThumb}:${sav}`;
+        return `${k}:${d.status}:${d.stage || ""}:${d.archived ? 1 : 0}:${Math.round(Number(d.progress) || 0)}:${d.title}:${d.resolution || ""}:${d.total_bytes}:${hasThumb}:${sav}`;
       }).join("|");
       return `${rowsSig}::${state.autoSave}::${state.showThumbs}::${state.isStarting}::${selSig}`;
     }
