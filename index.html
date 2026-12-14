@@ -1684,6 +1684,25 @@
       margin: 26px 14px;
     }
 
+    .unmute-tap-btn {
+      position: absolute;
+      z-index: 5;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(214, 1, 23, 0.94);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+    }
+
+    .unmute-tap-btn:active { transform: scale(0.95); }
+
     .player-loading {
       display: flex;
       flex-direction: column;
@@ -3265,7 +3284,10 @@
       if (!res.ok) throw new Error("File expired on server");
 
       const total = Number(res.headers.get("content-length")) || Number(d.total_bytes) || 0;
-      const mime = res.headers.get("content-type") || (isAudio ? "audio/mpeg" : "video/mp4");
+      const rawMime = (res.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+      const mime = isAudio
+        ? (rawMime.startsWith("audio/") ? rawMime : "audio/mpeg")
+        : (rawMime.startsWith("video/") ? rawMime : "video/mp4");
       let blob;
 
       if (res.body && res.body.getReader) {
@@ -3485,6 +3507,20 @@
       const mediaEl = box.querySelector("video, audio");
       if (!mediaEl) return;
 
+      mediaEl.muted = false;
+      mediaEl.defaultMuted = false;
+      mediaEl.volume = 1.0;
+      mediaEl.addEventListener("loadedmetadata", () => {
+        mediaEl.muted = false;
+        mediaEl.volume = 1.0;
+      });
+      mediaEl.addEventListener("play", () => {
+        mediaEl.muted = false;
+        if (mediaEl.volume === 0) mediaEl.volume = 1.0;
+        const overlayBtn = box.querySelector(".unmute-tap-btn");
+        if (overlayBtn) overlayBtn.remove();
+      });
+
       if (state.showThumbs && !isAudio && !poster && isObjectUrl) {
         mediaEl.addEventListener("loadeddata", () => {
           try {
@@ -3522,7 +3558,25 @@
       mediaEl.src = srcUrl;
       try { mediaEl.load(); } catch {}
       const p = mediaEl.play();
-      if (p && p.catch) p.catch(() => {});
+      if (p && p.catch) {
+        p.catch(() => {
+          if (token !== state.playerOpenToken) return;
+          if (!box.querySelector(".unmute-tap-btn")) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "unmute-tap-btn";
+            btn.innerHTML = `<span>🔊 Tap to Play with Sound</span>`;
+            btn.onclick = (ev) => {
+              ev.stopPropagation();
+              mediaEl.muted = false;
+              mediaEl.volume = 1.0;
+              mediaEl.play().catch(() => {});
+              btn.remove();
+            };
+            box.appendChild(btn);
+          }
+        });
+      }
     }
 
     function showArchivedPlayerFallback(d) {
@@ -4028,7 +4082,8 @@
         const clockTxt = formatClockTime(d.created_at);
         const ago = formatTimeAgo(d.created_at);
         const sizeTxt = formatBytes(d.total_bytes);
-        const resTxt = d.resolution ? ` • ${d.resolution}` : "";
+        const audioNote = d.has_audio === 0 && !isAudioTask(d) ? " • No Audio" : "";
+        const resTxt = (d.resolution ? ` • ${d.resolution}` : "") + audioNote;
 
         if (isFailed) {
           return `
