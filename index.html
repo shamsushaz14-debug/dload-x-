@@ -2623,6 +2623,8 @@
       playerOpenToken: 0,
       lastRenderSig: "",
       maxProgressMap: {},
+      taskWatch: {},
+      isPolling: false,
       savingTasks: {},
       savedKeys: loadSavedKeys(),
       seededInitial: localStorage.getItem("tl_saved_seeded_v2") === "true"
@@ -2715,11 +2717,56 @@
       return `${Math.floor(diff / 86400)} d ago`;
     }
 
+    function cleanResolution(res) {
+      const r = String(res || "").trim();
+      if (!r || r.length > 26 || /https?:\/\/|scontent|fbcdn|cdninstagram|NA|None/i.test(r)) return "";
+      if (/^(4K|2K|\d{3,4}p|\d{2,4}x\d{2,4})/i.test(r)) return r;
+      return "";
+    }
+
     function shortResBadge(d) {
-      const r = String(d && d.resolution || "");
+      const r = cleanResolution(d && d.resolution);
       const m = r.match(/(4K|2K|\d{3,4}p)/i);
       if (m) return m[1];
       return QUALITY_SHORT[d && d.quality] || "HD";
+    }
+
+    function updateTaskWatch(list) {
+      const now = Date.now();
+      const activeKeys = new Set();
+      for (const d of (list || [])) {
+        if (!["QUEUED", "FETCHING", "DOWNLOADING"].includes(d.status)) continue;
+        const k = stableTaskKey(d);
+        activeKeys.add(k);
+        const bytes = Number(d.downloaded_bytes) || 0;
+        const pct = Number(d.progress) || 0;
+        const createdMs = d.created_at ? Number(d.created_at) * 1000 : now;
+        const prev = state.taskWatch[k];
+        if (!prev) {
+          state.taskWatch[k] = { firstSeen: Math.min(now, createdMs), lastMove: Math.min(now, createdMs), bytes, pct, status: d.status };
+        } else {
+          if (bytes > prev.bytes || pct > prev.pct || (d.status === "DOWNLOADING" && prev.status !== "DOWNLOADING")) {
+            prev.lastMove = now;
+            prev.bytes = bytes;
+            prev.pct = pct;
+            prev.status = d.status;
+          }
+        }
+      }
+      for (const k of Object.keys(state.taskWatch)) {
+        if (!activeKeys.has(k)) delete state.taskWatch[k];
+      }
+    }
+
+    function isTaskStalled(d) {
+      if (!d || !["QUEUED", "FETCHING", "DOWNLOADING"].includes(d.status)) return false;
+      const k = stableTaskKey(d);
+      const w = state.taskWatch[k];
+      const now = Date.now();
+      const ageMs = d.created_at ? (now - Number(d.created_at) * 1000) : 0;
+      const idleMs = w ? (now - w.lastMove) : ageMs;
+      const noProgress = (Number(d.progress) || 0) <= 0 && (Number(d.downloaded_bytes) || 0) <= 0;
+      return (noProgress && Math.max(idleMs, ageMs) > 40000) || idleMs > 75000;
     }
 
     function extractFirstUrl(text) {
@@ -3068,9 +3115,26 @@
       if (topLbl) topLbl.textContent = isDark ? "Light" : "Dark";
     }
 
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: ctrl.signal });
+      } finally {
+        clearTimeout(tid);
+      }
+    }
+
     async function hardRefreshApp() {
-      showToast("Refreshing...");
-      try { await fetch(apiBase() + "/api/clear-failed", { method: "POST" }); } catch {}
+      showToast("Refreshing & resetting...");
+      const ops = [];
+      // Cancel any stuck/stalled active tasks so Refresh genuinely unsticks the queue
+      const stalled = state.downloads.filter((d) => !d.archived && d.id != null && isTaskStalled(d));
+      for (const d of stalled) {
+        ops.push(fetchWithTimeout(`${apiBase()}/api/cancel/${d.id}`, { method: "POST" }, 4000).catch(() => {}));
+      }
+      ops.push(fetchWithTimeout(apiBase() + "/api/clear-failed", { method: "POST" }, 4000).catch(() => {}));
+      await Promise.all(ops);
       try {
         if ("caches" in window) {
           const keys = await caches.keys();
@@ -3133,7 +3197,7 @@
         hintEl.classList.remove("show");
       }
 
-      const runningCount = state.downloads.filter((d) => ["QUEUED", "FETCHING", "DOWNLOADING"].includes(d.status)).length;
+      const runningCount = state.downloads.filter((d) => ["QUEUED", "FETCHING", "DOWNLOADING"].includes(d.status) && !isTaskStalled(d)).length;
       const isBusy = state.isStarting || (runningCount > 0 && !validUrl);
 
       if (isBusy) {
@@ -3959,19 +4023,28 @@
     }
 
     async function refreshDashboard(forceRender = false) {
+      if (state.isPolling && !forceRender) return;
+      state.isPolling = true;
       try {
-        const res = await fetch(apiBase() + "/api/dashboard", { cache: "no-store" });
+        const res = await fetchWithTimeout(apiBase() + "/api/dashboard", { cache: "no-store" }, 12000);
         if (!res.ok) return;
         const data = await res.json();
         setEngineStatus("online");
         setBanner(false);
         state.downloads = mergeServerAndLocalDownloads(data.downloads || []);
+        updateTaskWatch(state.downloads);
         checkAutoSaveCompleted(state.downloads);
         renderAllViews(forceRender);
         if (state.showThumbs && !hasRunningDownload()) {
           hydrateMissingPreviews(state.downloads);
         }
-      } catch {}
+      } catch {
+        // Keep UI responsive even on temporary mobile network hiccups
+        updateTaskWatch(state.downloads);
+        renderOngoing();
+      } finally {
+        state.isPolling = false;
+      }
     }
 
     // ---- Render Ongoing Downloads Card (Mockup Style: Size / Total • Speed + #B8404099 Bar on #E5D8D8 Track) ----
@@ -3997,8 +4070,10 @@
         state.maxProgressMap[tKey] = pct;
 
         const isPaused = d.status === "PAUSED";
-        const isIndet = !isPaused && (d.status !== "DOWNLOADING" || pct <= 0);
+        const stalled = !isPaused && isTaskStalled(d);
+        const isIndet = !isPaused && !stalled && (d.status !== "DOWNLOADING" || pct <= 0);
         const qShort = shortResBadge(d);
+        const cleanRes = cleanResolution(d.resolution);
         const speedTxt = isPaused ? "Paused" : formatSpeed(d.speed);
         const clockTxt = formatClockTime(d.created_at);
 
@@ -4007,12 +4082,14 @@
         let metaLine = "";
         if (isPaused) {
           metaLine = `${dlStr}${totStr ? " / " + totStr : ""} • Paused`;
+        } else if (stalled) {
+          metaLine = "Stuck on server — tap ↻ to retry or ✕";
         } else if (dlStr && totStr) {
           metaLine = `${dlStr} / ${totStr}${speedTxt ? " • " + speedTxt : ""}`;
         } else if (speedTxt) {
           metaLine = `${Math.round(pct)}% • ${speedTxt}`;
         } else {
-          metaLine = `Preparing ${d.resolution || QUALITY_LABELS[d.quality] || "HD"}...`;
+          metaLine = `Preparing ${cleanRes || QUALITY_LABELS[d.quality] || "HD"}...`;
         }
 
         const ownThumb = state.showThumbs && d.has_thumb ? serverThumbUrlFor(d) : "";
@@ -4022,20 +4099,23 @@
             <div class="og-thumb">
               ${ownThumb
                 ? `<img src="${escapeHtml(ownThumb)}" alt="" onerror="this.remove()" />`
-                : `<svg class="${!isPaused ? "spin" : ""}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B84040" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
+                : `<svg class="${!isPaused && !stalled ? "spin" : ""}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B84040" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
                    <span style="font-size:9.5px;font-weight:700;color:var(--muted);">${escapeHtml(clockTxt)}</span>`
               }
               <span class="og-res-badge">${escapeHtml(qShort)}</span>
             </div>
             <div class="og-body">
               <div class="og-title">${escapeHtml(d.title || `${d.platform || "Social"} Video`)}</div>
-              <div class="og-meta-line">${escapeHtml(metaLine)}</div>
+              <div class="og-meta-line" ${stalled ? 'style="color:var(--accent);font-weight:600;"' : ""}>${escapeHtml(metaLine)}</div>
               <div class="prog-track">
-                <div class="prog-fill ${!isPaused ? "live" : ""} ${isIndet ? "indeterminate" : ""}" style="width:${Math.max(pct, 6)}%"></div>
+                <div class="prog-fill ${!isPaused && !stalled ? "live" : ""} ${isIndet ? "indeterminate" : ""}" style="width:${Math.max(pct, 6)}%"></div>
               </div>
             </div>
             <div class="og-controls">
-              <button class="circle-btn" type="button" title="${isPaused ? "Resume" : "Pause"}" onclick='taskAction("${isPaused ? "resume" : "pause"}", ${idArg})'>${isPaused ? ICONS.resume : ICONS.pause}</button>
+              ${stalled
+                ? `<button class="circle-btn" type="button" title="Retry" onclick='taskAction("retry", ${idArg})' style="color:var(--accent);font-weight:800;">↻</button>`
+                : `<button class="circle-btn" type="button" title="${isPaused ? "Resume" : "Pause"}" onclick='taskAction("${isPaused ? "resume" : "pause"}", ${idArg})'>${isPaused ? ICONS.resume : ICONS.pause}</button>`
+              }
               <button class="circle-btn ghost" type="button" title="Cancel" onclick='taskAction("cancel", ${idArg})'>${ICONS.close}</button>
             </div>
           </div>
@@ -4267,7 +4347,7 @@
                   <div class="task-title">${escapeHtml(d.title || d.platform || "Media")}</div>
                   <div class="task-meta-row">
                     <span class="plat-tag">${escapeHtml(d.platform || "Web")}</span>
-                    ${d.resolution ? `<span class="res-tag">${escapeHtml(shortResBadge(d))}</span>` : ""}
+                    ${cleanResolution(d.resolution) ? `<span class="res-tag">${escapeHtml(shortResBadge(d))}</span>` : ""}
                     <span class="task-sub ${autoSaved ? "saved" : ""}">${escapeHtml(subLabel)}</span>
                   </div>
                   <div class="task-time-line">${escapeHtml(timeLabel)}</div>
@@ -4349,22 +4429,37 @@
     }
 
     async function taskAction(action, id) {
+      const d = state.downloads.find((x) => !x.archived && String(x.id) === String(id));
       try {
-        const d = state.downloads.find((x) => !x.archived && String(x.id) === String(id));
         if (d && (action === "retry" || action === "resume")) {
           const tKey = stableTaskKey(d);
           state.savedKeys.delete(tKey);
           state.maxProgressMap[tKey] = 0;
+          delete state.taskWatch[tKey];
           for (const k of uniqueMediaKeysFor(d)) delete thumbCache[k];
           failedPreviewAttempts.delete(tKey);
           persistSavedKeys();
           persistThumbCache();
+          showToast(action === "retry" ? "Retrying download..." : "Resuming...");
+        } else if (action === "cancel") {
+          showToast("Cancelling...");
+        } else if (action === "pause") {
+          showToast("Paused");
         }
-        await fetch(`${apiBase()}/api/${action}/${id}`, { method: "POST" });
-        refreshDashboard(true);
+
+        const res = await fetchWithTimeout(`${apiBase()}/api/${action}/${id}`, { method: "POST" }, 10000);
+        if (!res.ok && action === "retry" && d && d.url) {
+          await sendToBackendDownload(d.url, d.quality || state.quality);
+          return;
+        }
+        await refreshDashboard(true);
         scheduleNextPoll();
       } catch {
-        showToast("Action failed");
+        if (action === "retry" && d && d.url) {
+          await sendToBackendDownload(d.url, d.quality || state.quality);
+          return;
+        }
+        showToast("Server busy — try again in a moment");
       }
     }
 
