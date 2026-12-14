@@ -1261,6 +1261,21 @@
       flex-shrink: 0;
     }
 
+    .aud-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(52, 199, 123, 0.14);
+      color: var(--ok);
+      flex-shrink: 0;
+    }
+
+    .aud-tag.silent {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
     .task-sub {
       font-size: 11.5px;
       color: var(--muted);
@@ -2116,6 +2131,7 @@
 
           <button class="sec-btn" type="button" onclick="saveSettings()">Save Endpoint</button>
           <button class="sec-btn" type="button" onclick="updateEngine()">Update Cloud yt-dlp Engine</button>
+          <button class="sec-btn" type="button" onclick="clearCachedVideos()">Clear Local Video Cache</button>
         </div>
       </section>
     </div>
@@ -2353,13 +2369,27 @@
         });
       }
 
+      async function clearVideos() {
+        const db = await open();
+        if (!db) return;
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction("videos", "readwrite");
+            tx.objectStore("videos").clear();
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch { resolve(); }
+        });
+      }
+
       return {
         getVideo: (keys) => getFrom("videos", keys),
         getThumb: (keys) => getFrom("thumbs", keys),
         saveVideo,
         saveThumb,
         getAllThumbs,
-        deleteKeys
+        deleteKeys,
+        clearVideos
       };
     })();
 
@@ -2524,6 +2554,8 @@
         category: d.category || "VIDEO",
         quality: d.quality || "best",
         resolution: d.resolution || "",
+        has_audio: d.has_audio,
+        audio_codec: d.audio_codec || "",
         status: "COMPLETED",
         progress: 100,
         total_bytes: Number(d.total_bytes) || 0,
@@ -2583,6 +2615,8 @@
     const state = {
       currentView: "home",
       engineOnline: false,
+      engineVersion: 0,
+      engineFfmpeg: true,
       lastWarmAt: Number(window.__tlEarlyWarmTs) || 0,
       showThumbs: localStorage.getItem("tl_show_thumbs") !== "false",
       autoSave: localStorage.getItem("tl_auto_save") !== "false",
@@ -2632,13 +2666,30 @@
       if (status === "online") {
         state.engineOnline = true;
         dot.classList.add("online");
-        label.textContent = "ENGINE READY";
+        label.textContent = state.engineVersion >= 6
+          ? (state.engineFfmpeg ? "ENGINE READY • HD + AUDIO" : "ENGINE READY • NO FFMPEG")
+          : "ENGINE READY";
       } else if (status === "offline") {
         state.engineOnline = false;
         dot.classList.add("offline");
         label.textContent = "WAKING ENGINE...";
       } else {
         label.textContent = "CONNECTING...";
+      }
+    }
+
+    function applyServerHealth(info) {
+      if (!info || typeof info !== "object") return;
+      const ver = Number(info.version) || (String(info.app || "").includes("v6") ? 6 : 4);
+      state.engineVersion = ver;
+      if (typeof info.ffmpeg === "boolean") state.engineFfmpeg = info.ffmpeg;
+      setEngineStatus("online");
+      if (info.ffmpeg === false) {
+        setBanner(true, "Server missing FFmpeg — HD audio merge unavailable on Render", true);
+      } else if (ver < 6) {
+        setBanner(true, "Update Render app.py to v6 for full Stereo AAC audio fix", false);
+      } else {
+        setBanner(false);
       }
     }
 
@@ -2779,7 +2830,8 @@
       if (!force && now - state.lastWarmAt < 18000) return;
       state.lastWarmAt = now;
       fetch(apiBase() + "/", { cache: "no-store" })
-        .then((res) => { if (res.ok) setEngineStatus("online"); })
+        .then((res) => (res.ok ? res.json().catch(() => null) : null))
+        .then((info) => { if (info) applyServerHealth(info); })
         .catch(() => {});
     }
 
@@ -3600,19 +3652,27 @@
       cleanupPlayerMedia();
 
       $("playerTitle").textContent = d.title || d.filename || "Video Preview";
-      $("playerSaveBtn").textContent = "Save to Gallery";
+      $("playerSaveBtn").textContent = d.has_audio === 0 && !isAudioTask(d) ? "Retry with Sound" : "Save to Gallery";
       $("playerModal").classList.add("open");
 
+      // 1. Instant synchronous playback from memory (preserves user-gesture audio!)
       const memEntry = getCachedBlobFor(d);
       if (memEntry && memEntry.blob) {
         mountPlayableMedia(d, URL.createObjectURL(memEntry.blob), true, token);
         return;
       }
 
+      // 2. If server file is live, mount stream SYNCHRONOUSLY inside tap gesture so audio plays unmuted immediately
+      if (!d.archived && d.id != null) {
+        mountPlayableMedia(d, `${apiBase()}/api/stream/${d.id}`, false, token);
+        return;
+      }
+
+      // 3. Archived on server -> check persistent IndexedDB vault
       $("playerBox").innerHTML = `
         <div class="player-loading">
           <svg class="spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff2b3a" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
-          <span>Loading video...</span>
+          <span>Loading saved video...</span>
         </div>`;
 
       const dbEntry = await MediaDB.getVideo(uniqueMediaKeysFor(d));
@@ -3623,12 +3683,7 @@
         return;
       }
 
-      if (d.archived) {
-        showArchivedPlayerFallback(d);
-        return;
-      }
-
-      mountPlayableMedia(d, `${apiBase()}/api/stream/${d.id}`, false, token);
+      showArchivedPlayerFallback(d);
     }
 
     function closePlayer() {
@@ -3745,8 +3800,9 @@
         const res = await fetch(apiBase() + "/", { signal: ctrl.signal, cache: "no-store" });
         clearTimeout(tid);
         if (res.ok) {
-          setEngineStatus("online");
-          setBanner(false);
+          const info = await res.json().catch(() => null);
+          if (info) applyServerHealth(info);
+          else { setEngineStatus("online"); setBanner(false); }
           if (verbose) showToast("Cloud Engine Online!");
           await refreshDashboard(true);
           return true;
@@ -4000,7 +4056,7 @@
         const k = stableTaskKey(d);
         const hasThumb = state.showThumbs && getCachedThumbFor(d) ? 1 : 0;
         const sav = state.savingTasks[k] ? state.savingTasks[k].pct : "";
-        return `${k}:${d.status}:${d.archived ? 1 : 0}:${Math.round(Number(d.progress) || 0)}:${d.title}:${d.resolution || ""}:${d.total_bytes}:${hasThumb}:${sav}`;
+        return `${k}:${d.status}:${d.archived ? 1 : 0}:${Math.round(Number(d.progress) || 0)}:${d.title}:${d.resolution || ""}:${d.has_audio ?? ""}:${d.audio_codec || ""}:${d.total_bytes}:${hasThumb}:${sav}`;
       }).join("|");
       return `${rowsSig}::${state.autoSave}::${state.showThumbs}::${state.isStarting}`;
     }
@@ -4082,7 +4138,7 @@
         const clockTxt = formatClockTime(d.created_at);
         const ago = formatTimeAgo(d.created_at);
         const sizeTxt = formatBytes(d.total_bytes);
-        const audioNote = d.has_audio === 0 && !isAudioTask(d) ? " • No Audio" : "";
+        const audioNote = isAudioTask(d) ? "" : (d.has_audio === 0 ? " • 🔇 No Audio" : (d.audio_codec ? ` • 🔊 ${d.audio_codec}` : ""));
         const resTxt = (d.resolution ? ` • ${d.resolution}` : "") + audioNote;
 
         if (isFailed) {
@@ -4162,6 +4218,7 @@
                 <div class="task-meta-row">
                   <span class="plat-tag">${escapeHtml(d.platform || "Web")}</span>
                   ${d.resolution ? `<span class="res-tag">${escapeHtml(shortResBadge(d))}</span>` : ""}
+                  ${!isAudioTask(d) && d.has_audio === 0 ? `<span class="aud-tag silent">🔇 Silent</span>` : (!isAudioTask(d) && d.audio_codec ? `<span class="aud-tag">🔊 ${escapeHtml(d.audio_codec.split(" ")[0])}</span>` : "")}
                   <span class="task-sub ${autoSaved ? "saved" : ""}">${escapeHtml(subLabel)}</span>
                 </div>
                 <div class="task-time-line">${escapeHtml(timeLabel)}</div>
@@ -4304,6 +4361,12 @@
       pingServer(true);
     }
 
+    async function clearCachedVideos() {
+      blobCache.clear();
+      await MediaDB.clearVideos();
+      showToast("Cleared cached videos ✓");
+    }
+
     async function updateEngine() {
       showToast("Updating yt-dlp on server...");
       try {
@@ -4366,8 +4429,13 @@
     $("playerSaveBtn").addEventListener("click", () => {
       if (state.playerTaskKey) {
         const k = state.playerTaskKey;
+        const d = findTaskByKey(k);
         closePlayer();
-        saveTaskByKey(k);
+        if (d && d.has_audio === 0 && !isAudioTask(d)) {
+          redownloadTask(k);
+        } else {
+          saveTaskByKey(k);
+        }
       }
     });
 
@@ -4509,7 +4577,7 @@
     if (!checkSharedUrl()) {
       tryAutoPaste();
     }
-    refreshDashboard(true).then(scheduleNextPoll);
+    pingServer(false).then(scheduleNextPoll);
   </script>
 </body>
 </html>
