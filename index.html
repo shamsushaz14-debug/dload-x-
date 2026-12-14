@@ -8,8 +8,20 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>TurboLoad</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="preconnect" href="https://turboload-backend.onrender.com" crossorigin />
+  <link rel="preconnect" href="https://yt-relay-test.shamsushaz14.workers.dev" crossorigin />
   <link rel="preconnect" href="https://app.ytsave.to" />
+  <script>
+    // Instant Early Wake-Up Ping before CSS/DOM finishes parsing (cuts Render cold-start latency)
+    (function () {
+      try {
+        var savedBase = (localStorage.getItem("tl_cloud_url") || "").replace(/\/+$/, "");
+        if (!savedBase || savedBase === "https://turboload-backend.onrender.com") { savedBase = "https://yt-relay-test.shamsushaz14.workers.dev"; localStorage.setItem("tl_cloud_url", savedBase); }
+        var base = savedBase;
+        window.__tlEarlyWarmTs = Date.now();
+        fetch(base + "/", { mode: "no-cors", cache: "no-store", priority: "high" }).catch(function () {});
+      } catch (e) {}
+    })();
+  </script>
   <style>
     /* Dark Mode — Exact Palette */
     :root {
@@ -833,7 +845,7 @@
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, #c70615, #f2172a);
-      transition: width 0.25s linear;
+      transition: width 0.22s linear;
       position: relative;
       overflow: hidden;
     }
@@ -1839,7 +1851,7 @@
             <div class="hero-sub">Save Content Anytime</div>
             <div class="hero-pill">
               <span style="color:#facc15;">⚡</span>
-              <span>Super Fast • True HD • Sound ✓</span>
+              <span>Turbo Start • True HD • Sound ✓</span>
             </div>
           </div>
 
@@ -2151,7 +2163,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const DEFAULT_CLOUD_URL = "https://turboload-backend.onrender.com";
+    const DEFAULT_CLOUD_URL = "https://yt-relay-test.shamsushaz14.workers.dev";
     const YTSAVE_URL = "https://app.ytsave.to/";
     const TAB_ORDER = ["home", "downloads", "library", "settings"];
 
@@ -2184,7 +2196,7 @@
       audio: "MP3"
     };
 
-    // Purge old v1 numeric-ID caches that caused yesterday's thumbnail to appear on new videos
+    // Purge old v1 numeric-ID caches that caused stale thumbnails
     try {
       localStorage.removeItem("tl_thumbs_v1");
       if (window.indexedDB && !localStorage.getItem("tl_v2_migrated")) {
@@ -2195,8 +2207,6 @@
 
     // =========================================================================
     // Isolated IndexedDB Vault v2 (Keyed Strictly by Unique UID / URL+Timestamp)
-    // NEVER uses bare numeric SQLite IDs ("1", "2") so Render restarts can NEVER
-    // mix up old thumbnails or old videos!
     // =========================================================================
     const MediaDB = (() => {
       const DB_NAME = "TurboLoadVault_v2";
@@ -2382,7 +2392,6 @@
       return `${u}||${ts || String(d && d.filename || "")}`;
     }
 
-    // Strictly unique keys for a task (NEVER bare numeric "1", "2", "3"!)
     function uniqueMediaKeysFor(d) {
       if (!d) return [];
       const keys = [];
@@ -2555,7 +2564,7 @@
     const state = {
       currentView: "home",
       engineOnline: false,
-      lastWarmAt: 0,
+      lastWarmAt: Number(window.__tlEarlyWarmTs) || 0,
       showThumbs: localStorage.getItem("tl_show_thumbs") !== "false",
       autoSave: localStorage.getItem("tl_auto_save") !== "false",
       ytSaveBridge: localStorage.getItem("tl_ytsave_bridge") !== "false",
@@ -2570,6 +2579,8 @@
       lastAutoUrl: "",
       receivedViaShare: false,
       pollTimer: null,
+      pollInFlight: false,
+      startTicker: null,
       ytCancelled: false,
       ytProgressTimer: null,
       playerTaskKey: null,
@@ -2636,13 +2647,16 @@
 
     function formatSpeed(bps) {
       const s = Number(bps) || 0;
-      if (s <= 0) return "0 KB/s";
+      if (s <= 0) return "Fast start...";
       return `${formatBytes(s)}/s`;
     }
 
-    function formatEtaClock(sec) {
+    function formatEtaClock(sec, createdAt = 0) {
       const s = Math.max(0, Math.round(Number(sec) || 0));
-      if (!s) return "Starting...";
+      if (!s) {
+        const elapsed = createdAt ? Math.max(1, Math.floor(Date.now() / 1000 - Number(createdAt))) : 0;
+        return elapsed > 0 ? `Extracting... ${elapsed}s` : "Extracting...";
+      }
       const h = Math.floor(s / 3600);
       const m = Math.floor((s % 3600) / 60);
       const r = s % 60;
@@ -2741,9 +2755,9 @@
     }
 
     // ---- Silent Pre-Warm so Render is Already Awake ----
-    function warmEngineSilently() {
+    function warmEngineSilently(force = false) {
       const now = Date.now();
-      if (now - state.lastWarmAt < 20000) return;
+      if (!force && now - state.lastWarmAt < 18000) return;
       state.lastWarmAt = now;
       fetch(apiBase() + "/", { cache: "no-store" })
         .then((res) => { if (res.ok) setEngineStatus("online"); })
@@ -3041,7 +3055,7 @@
     }
 
     // =========================================================================
-    // Isolated Per-Video Actual Preview Engine (Never Shows Old Thumbnails)
+    // Isolated Per-Video Actual Preview Engine
     // =========================================================================
     function resizeImageBlobToDataUrl(imgBlob) {
       return new Promise((resolve) => {
@@ -3180,14 +3194,12 @@
       try {
         const keys = uniqueMediaKeysFor(d);
 
-        // 1. Check persistent IndexedDB v2 vault
         const dbThumb = await MediaDB.getThumb(keys);
         if (dbThumb && dbThumb.dataUrl) {
           saveThumbForTask(d, dbThumb.dataUrl);
           return;
         }
 
-        // 2. Extract real frame from THIS video's own local Blob (0 network)
         if (!isAudioTask(d)) {
           let localEntry = getCachedBlobFor(d);
           if (!localEntry) {
@@ -3203,7 +3215,6 @@
           }
         }
 
-        // 3. Fetch server's UID-isolated FFmpeg JPEG (never cached by old ID)
         if (!d.archived) {
           const srvThumb = await fetchServerThumbDataUrl(d);
           if (srvThumb) { saveThumbForTask(d, srvThumb); return; }
@@ -3230,7 +3241,7 @@
       }
     }
 
-    // ---- Fetch & Persist Video Blob (Strictly Keyed by Unique Media Key) ----
+    // ---- Fetch & Persist Video Blob ----
     async function fetchMediaBlob(d, onProgress) {
       const existing = getCachedBlobFor(d);
       if (existing) return existing;
@@ -3286,7 +3297,6 @@
         MediaDB.saveVideo(primaryKey, blob, filename, mime);
       }
 
-      // Extract THIS exact video's real frame from its own blob immediately!
       if (state.showThumbs && !isAudio) {
         extractRealFrameFromBlob(blob).then((frame) => {
           if (frame) saveThumbForTask(d, frame);
@@ -3640,7 +3650,7 @@
       return fillInputOnly(sharedUrl, true);
     }
 
-    // ---- Backend Communication & Ultra-Responsive Polling ----
+    // ---- Backend Communication & Ultra-Fast 350ms Polling ----
     function setBanner(show, text = "", isErr = false) {
       const b = $("serverBanner");
       b.classList.toggle("show", show);
@@ -3650,12 +3660,24 @@
 
     function scheduleNextPoll() {
       clearTimeout(state.pollTimer);
-      const running = state.downloads.some((d) => ["QUEUED", "FETCHING", "DOWNLOADING"].includes(d.status));
-      const delay = running ? 500 : 3500;
+      const running = hasRunningDownload();
+      const delay = running ? 350 : 3500;
       state.pollTimer = setTimeout(async () => {
         if (!document.hidden) await refreshDashboard(false);
         scheduleNextPoll();
       }, delay);
+    }
+
+    function startLiveElapsedTicker() {
+      clearInterval(state.startTicker);
+      state.startTicker = setInterval(() => {
+        if (state.isStarting || getActiveDownloads().some((d) => d.status === "FETCHING" || d.status === "QUEUED")) {
+          renderOngoing();
+        } else {
+          clearInterval(state.startTicker);
+          state.startTicker = null;
+        }
+      }, 1000);
     }
 
     async function pingServer(verbose = false) {
@@ -3665,7 +3687,7 @@
       }
       try {
         const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), 22000);
+        const tid = setTimeout(() => ctrl.abort(), 45000);
         const res = await fetch(apiBase() + "/", { signal: ctrl.signal, cache: "no-store" });
         clearTimeout(tid);
         if (res.ok) {
@@ -3677,27 +3699,27 @@
         }
       } catch {}
       setEngineStatus("offline");
-      setBanner(true, "Cloud server waking up (free tier cold start ~30s)...", true);
+      setBanner(true, "Cloud server waking up (free tier cold start ~35s)...", true);
       renderAllViews(true);
       return false;
     }
 
-    async function sendToBackendDownload(url, quality, retryCount = 0) {
+    async function sendToBackendDownload(url, quality) {
       const plat = detectPlatformName(url);
       state.isStarting = true;
       state.pendingMeta = {
         platform: plat,
         quality,
-        stage: retryCount === 0
-          ? (state.engineOnline ? `Starting ${plat} ${QUALITY_LABELS[quality]}...` : "Waking up Render server...")
-          : "Server awake — starting download..."
+        startedAt: Date.now()
       };
       updateButtonUI();
       renderOngoing();
+      startLiveElapsedTicker();
 
       try {
+        // Hold single request up to 65s so Render's reverse proxy delivers it the instant Gunicorn boots (zero abort/retry gap!)
         const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), 28000);
+        const tid = setTimeout(() => ctrl.abort(), 65000);
         const res = await fetch(apiBase() + "/api/download", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -3726,23 +3748,12 @@
         }
       } catch {
         setEngineStatus("offline");
-        if (retryCount < 2) {
-          state.pendingMeta = {
-            platform: plat,
-            quality,
-            stage: `Waking cloud engine (attempt ${retryCount + 2}/3)...`
-          };
-          renderOngoing();
-          setBanner(true, "Waking up Render cloud server — starting automatically...", false);
-          setTimeout(() => sendToBackendDownload(url, quality, retryCount + 1), 4500);
-        } else {
-          state.isStarting = false;
-          state.pendingMeta = null;
-          updateButtonUI();
-          renderOngoing();
-          setBanner(true, "Server still waking — tap Download again in a few seconds", true);
-          showToast("Server waking up — tap Download again");
-        }
+        state.isStarting = false;
+        state.pendingMeta = null;
+        updateButtonUI();
+        renderOngoing();
+        setBanner(true, "Server took longer than 60s to wake — tap Download again", true);
+        showToast("Server woke up — tap Download again");
       }
     }
 
@@ -3767,6 +3778,8 @@
     }
 
     async function refreshDashboard(forceRender = false) {
+      if (state.pollInFlight) return;
+      state.pollInFlight = true;
       try {
         const res = await fetch(apiBase() + "/api/dashboard", { cache: "no-store" });
         if (!res.ok) return;
@@ -3781,9 +3794,12 @@
           hydrateMissingPreviews(state.downloads);
         }
       } catch {}
+      finally {
+        state.pollInFlight = false;
+      }
     }
 
-    // ---- Render Ongoing Downloads Card (Strictly Current Video Only — Never Old Thumb!) ----
+    // ---- Render Ongoing Downloads Card ----
     function renderOngoing() {
       const container = $("ongoingList");
       const statusHeading = $("downloadStatusText");
@@ -3811,10 +3827,8 @@
         const resInfo = d.resolution || QUALITY_LABELS[d.quality] || "Best (Max HD)";
         const qShort = shortResBadge(d);
         const speedTxt = isPaused ? "Paused" : formatSpeed(d.speed);
-        const etaTxt = isPaused ? "Tap ▶ to resume" : formatEtaClock(d.eta);
+        const etaTxt = isPaused ? "Tap ▶ to resume" : formatEtaClock(d.eta, d.created_at);
         const clockTxt = formatClockTime(d.created_at);
-
-        // Only render thumbnail if it belongs to THIS task (has_thumb from server with uid-verified URL)
         const ownThumb = state.showThumbs && d.has_thumb ? serverThumbUrlFor(d) : "";
 
         cards.push(`
@@ -3893,7 +3907,14 @@
       }
 
       if (!cards.length && state.isStarting) {
-        const pm = state.pendingMeta || { platform: "Media", quality: state.quality, stage: "Connecting to engine..." };
+        const pm = state.pendingMeta || { platform: "Media", quality: state.quality, startedAt: Date.now() };
+        const elapsedSec = Math.max(1, Math.floor((Date.now() - (pm.startedAt || Date.now())) / 1000));
+        const stageMsg = state.engineOnline
+          ? `Extracting ${QUALITY_LABELS[pm.quality]}... ${elapsedSec}s`
+          : (elapsedSec <= 4
+              ? `Connecting to engine... ${elapsedSec}s`
+              : `Waking cloud server... ${elapsedSec}s`);
+
         cards.push(`
           <div class="ongoing-item">
             <div class="og-thumb">
@@ -3902,10 +3923,10 @@
             </div>
             <div class="og-body">
               <div class="og-title">${escapeHtml(pm.platform)} Download</div>
-              <div class="og-sub"><span>${escapeHtml(pm.stage)}</span></div>
+              <div class="og-sub"><span>${escapeHtml(stageMsg)}</span></div>
               <div class="og-prog-row">
                 <div class="prog-track"><div class="prog-fill live indeterminate"></div></div>
-                <span class="og-pct">…</span>
+                <span class="og-pct">${elapsedSec}s</span>
               </div>
             </div>
           </div>
@@ -3953,7 +3974,6 @@
       renderLibrary(list);
     }
 
-    // Renders verified per-video thumbnail OR clean "Last Downloaded / Download Time" tile
     function squarePreviewHTML(d, large = false, isLatest = false) {
       const tKey = stableTaskKey(d);
       const keyArg = JSON.stringify(tKey);
@@ -3976,7 +3996,6 @@
         `;
       }
 
-      // Clean Time / Last Downloaded Tile (zero chance of wrong thumbnail!)
       return `
         <div class="sq-preview ${large ? "lg" : ""}" data-preview-key="${escapeHtml(tKey)}" onclick='event.stopPropagation();openPlayer(${keyArg})' title="Play Video">
           <div class="sq-time-tile">
@@ -4256,9 +4275,14 @@
       } catch {}
     }
 
-    // ---- Event Listeners ----
+    // ---- Event Listeners (Including Touch/Pointer Pre-Warming) ----
     $("refreshAppBtn").addEventListener("click", hardRefreshApp);
     $("topSettingsBtn").addEventListener("click", () => switchView("settings"));
+
+    ["urlInput", "pasteBtn", "qualityTrigger", "downloadBtn"].forEach((id) => {
+      const el = $(id);
+      if (el) el.addEventListener("pointerdown", () => warmEngineSilently(), { passive: true });
+    });
 
     $("qualityTrigger").addEventListener("click", (e) => {
       e.stopPropagation();
@@ -4408,7 +4432,7 @@
 
     // Keep Render server awake while app is open
     setInterval(() => {
-      if (!document.hidden) warmEngineSilently();
+      if (!document.hidden) warmEngineSilently(true);
     }, 240000);
 
     if ("serviceWorker" in navigator) {
@@ -4430,7 +4454,7 @@
     if (!checkSharedUrl()) {
       tryAutoPaste();
     }
-    pingServer(false).then(scheduleNextPoll);
+    refreshDashboard(true).then(scheduleNextPoll);
   </script>
 </body>
 </html>
