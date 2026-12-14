@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://turboload-backend.onrender.com" crossorigin />
   <link rel="preconnect" href="https://app.ytsave.to" />
   <style>
-    /* Dark Mode — Unified #B84040 Palette */
+    /* Dark Mode — Exact Palette */
     :root {
       --bg: #0d0d0f;
       --topbar: #0d0d0f;
@@ -24,24 +24,24 @@
       --text: #ffffff;
       --text-soft: #d4d4d8;
       --muted: #8e8e98;
-      --accent: #B84040;
-      --accent-red: #B84040;
-      --accent-bright: #C95252;
-      --accent-dark: #933131;
-      --accent-soft: rgba(184, 64, 64, 0.16);
-      --accent-border: rgba(184, 64, 64, 0.52);
+      --accent: #e50914;
+      --accent-red: #D60117;
+      --accent-bright: #ff1e2d;
+      --accent-dark: #b80614;
+      --accent-soft: rgba(214, 1, 23, 0.16);
+      --accent-border: rgba(214, 1, 23, 0.55);
       --accent-ink: #ffffff;
       --ok: #34c77b;
       --warn: #f59e0b;
-      --danger: #B84040;
-      --danger-soft: rgba(184, 64, 64, 0.16);
-      --danger-border: rgba(184, 64, 64, 0.48);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --danger-border: rgba(239, 68, 68, 0.4);
       --shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
       --sheet-shadow: 0 -10px 38px rgba(0, 0, 0, 0.7);
       --nav-h: 72px;
     }
 
-    /* Light Mode Option — Unified #B84040 Palette */
+    /* Light Mode Option */
     [data-theme="light"] {
       --bg: #f4f5f7;
       --topbar: #ffffff;
@@ -54,18 +54,18 @@
       --text: #141418;
       --text-soft: #3f3f46;
       --muted: #6b7280;
-      --accent: #B84040;
-      --accent-red: #B84040;
-      --accent-bright: #C95252;
-      --accent-dark: #933131;
-      --accent-soft: rgba(184, 64, 64, 0.12);
-      --accent-border: rgba(184, 64, 64, 0.38);
+      --accent: #d90a1c;
+      --accent-red: #D60117;
+      --accent-bright: #ef1426;
+      --accent-dark: #b20716;
+      --accent-soft: rgba(214, 1, 23, 0.1);
+      --accent-border: rgba(214, 1, 23, 0.35);
       --accent-ink: #ffffff;
       --ok: #1f9d5c;
       --warn: #d97706;
-      --danger: #B84040;
-      --danger-soft: rgba(184, 64, 64, 0.12);
-      --danger-border: rgba(184, 64, 64, 0.38);
+      --danger: #d90a1c;
+      --danger-soft: rgba(217, 10, 28, 0.1);
+      --danger-border: rgba(217, 10, 28, 0.3);
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
       --sheet-shadow: 0 -8px 28px rgba(0, 0, 0, 0.14);
     }
@@ -90,13 +90,9 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       user-select: none;
-      -webkit-user-select: none;
     }
 
-    input, textarea {
-      user-select: text;
-      -webkit-user-select: text;
-    }
+    input, textarea { user-select: text; }
 
     /* Top Header */
     .topbar-wrap {
@@ -104,7 +100,7 @@
       border-bottom: 1px solid var(--border-soft);
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 35;
       padding-top: env(safe-area-inset-top, 0px);
     }
 
@@ -116,74 +112,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-    }
-
-    /* Bulk Selection Top Bar (Appears on Long Press) */
-    .select-bar {
-      display: none;
-      max-width: 520px;
-      margin: 0 auto;
-      height: 64px;
-      padding: 0 14px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--topbar);
-    }
-
-    .topbar-wrap.selecting .topbar { display: none; }
-    .topbar-wrap.selecting .select-bar { display: flex; }
-
-    .select-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .select-count {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .select-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .sel-pill-btn {
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .sel-pill-btn:active { transform: scale(0.95); }
-
-    .sel-pill-btn.danger {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .sel-pill-btn svg {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.2;
     }
 
     .app {
@@ -204,12 +132,12 @@
       width: 40px;
       height: 40px;
       border-radius: 11px;
-      background: linear-gradient(145deg, rgba(184, 64, 64, 0.28), rgba(110, 32, 32, 0.36));
-      border: 1px solid rgba(184, 64, 64, 0.5);
-      box-shadow: 0 4px 14px rgba(184, 64, 64, 0.22);
+      background: linear-gradient(145deg, rgba(214, 1, 23, 0.28), rgba(110, 5, 14, 0.38));
+      border: 1px solid rgba(214, 1, 23, 0.45);
+      box-shadow: 0 4px 14px rgba(214, 1, 23, 0.22);
       display: grid;
       place-items: center;
-      color: var(--accent);
+      color: #ff2b3a;
     }
 
     .brand svg {
@@ -262,7 +190,9 @@
       box-shadow: 0 0 8px rgba(52, 199, 123, 0.75);
     }
 
-    .engine-dot.offline { background: var(--accent); }
+    .engine-dot.offline {
+      background: var(--danger);
+    }
 
     .top-actions {
       display: flex;
@@ -270,14 +200,14 @@
       gap: 10px;
     }
 
-    /* #B84040 Transparent Pill Refresh Button */
+    /* #D60117 Transparent Pill Refresh Button */
     .refresh-btn {
       height: 38px;
       padding: 0 14px;
       border-radius: 999px;
-      background: rgba(184, 64, 64, 0.15);
-      border: 1px solid rgba(184, 64, 64, 0.58);
-      color: var(--accent);
+      background: rgba(214, 1, 23, 0.14);
+      border: 1px solid rgba(214, 1, 23, 0.58);
+      color: #e62e3d;
       font-size: 13px;
       font-weight: 700;
       display: inline-flex;
@@ -285,13 +215,13 @@
       justify-content: center;
       gap: 7px;
       cursor: pointer;
-      box-shadow: 0 0 12px rgba(184, 64, 64, 0.14);
+      box-shadow: 0 0 12px rgba(214, 1, 23, 0.14);
       transition: transform 0.12s, background 0.2s;
     }
 
     .refresh-btn:active {
       transform: scale(0.94);
-      background: rgba(184, 64, 64, 0.26);
+      background: rgba(214, 1, 23, 0.25);
     }
 
     .refresh-btn svg {
@@ -348,20 +278,20 @@
       border-color: var(--danger-border);
     }
 
-    /* Hero Rocket Promo Banner (#B84040 themed) */
+    /* Hero Rocket Promo Banner */
     .hero-banner {
       position: relative;
       border-radius: 18px;
       overflow: hidden;
-      background: radial-gradient(circle at 82% 52%, rgba(184, 64, 64, 0.44) 0%, rgba(56, 20, 20, 0.84) 38%, #0c0c0e 78%);
-      border: 1px solid rgba(184, 64, 64, 0.28);
+      background: radial-gradient(circle at 82% 52%, rgba(214, 1, 23, 0.42) 0%, rgba(45, 7, 11, 0.85) 38%, #0a0a0c 78%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 16px 16px 15px;
       margin-bottom: 13px;
       min-height: 118px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
 
     .hero-beams {
@@ -387,8 +317,8 @@
     }
 
     .hero-title span {
-      color: var(--accent-bright);
-      text-shadow: 0 0 16px rgba(184, 64, 64, 0.5);
+      color: #ff1e2d;
+      text-shadow: 0 0 16px rgba(255, 30, 45, 0.45);
     }
 
     .hero-sub {
@@ -438,7 +368,7 @@
     .input-wrap:focus-within,
     .input-wrap.has-link {
       border-color: var(--accent-border);
-      box-shadow: 0 0 0 2px rgba(184, 64, 64, 0.16);
+      box-shadow: 0 0 0 2px rgba(214, 1, 23, 0.15);
     }
 
     .input-link-icon {
@@ -503,14 +433,14 @@
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      color: var(--accent);
+      color: #ff3b47;
       margin: -4px 0 10px 6px;
       font-weight: 700;
     }
 
     .platform-hint.show { display: flex; }
 
-    /* Action Row: Quality/Resolution Box + #B84040 Download Button */
+    /* Action Row: Quality/Resolution Box + Glowing Red Download Button */
     .action-bar {
       display: grid;
       grid-template-columns: 1.18fr 1fr;
@@ -649,18 +579,18 @@
 
     .q-opt.active {
       background: var(--accent-soft);
-      color: var(--accent);
+      color: #ff3b47;
     }
 
-    .q-opt.active .q-opt-tag { color: var(--accent); }
+    .q-opt.active .q-opt-tag { color: #ff3b47; }
 
     .dl-btn {
       width: 100%;
       height: 54px;
       padding: 0 16px;
       border-radius: 16px;
-      border: 1px solid rgba(184, 64, 64, 0.55);
-      background: linear-gradient(180deg, #C44A4A 0%, #B84040 55%, #9B3434 100%);
+      border: 1px solid rgba(255, 95, 105, 0.35);
+      background: linear-gradient(180deg, #f21227 0%, #c80014 100%);
       color: #ffffff;
       font-size: 16px;
       font-weight: 800;
@@ -670,7 +600,7 @@
       justify-content: center;
       gap: 9px;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(184, 64, 64, 0.38);
+      box-shadow: 0 6px 22px rgba(229, 9, 20, 0.42);
       transition: transform 0.12s, background 0.2s, box-shadow 0.2s;
     }
 
@@ -684,13 +614,13 @@
     }
 
     @keyframes readyPulse {
-      0%, 100% { box-shadow: 0 6px 20px rgba(184, 64, 64, 0.38); }
-      50% { box-shadow: 0 0 0 8px rgba(184, 64, 64, 0.25); }
+      0%, 100% { box-shadow: 0 6px 22px rgba(229, 9, 20, 0.42); }
+      50% { box-shadow: 0 0 0 8px rgba(229, 9, 20, 0.28); }
     }
 
     .dl-btn.downloading {
       background: var(--accent-soft);
-      color: var(--accent);
+      color: #ff3b47;
       border-color: var(--accent-border);
       box-shadow: none;
     }
@@ -734,16 +664,16 @@
       color: var(--text);
     }
 
-    .head-icon-accent {
+    .head-icon-red {
       width: 24px;
       height: 24px;
       display: grid;
       place-items: center;
-      color: var(--accent);
+      color: #e5202e;
       flex-shrink: 0;
     }
 
-    .head-icon-accent svg {
+    .head-icon-red svg {
       width: 20px;
       height: 20px;
       stroke: currentColor;
@@ -754,7 +684,7 @@
     .view-all-btn {
       background: none;
       border: none;
-      color: var(--accent);
+      color: #e62e3d;
       font-size: 13.5px;
       font-weight: 700;
       display: inline-flex;
@@ -781,13 +711,6 @@
       border-radius: 999px;
     }
 
-    .hint-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: -6px;
-      margin-bottom: 10px;
-    }
-
     /* Ongoing Download Row */
     .ongoing-list {
       display: flex;
@@ -807,7 +730,7 @@
       height: 78px;
       border-radius: 13px;
       overflow: hidden;
-      background: linear-gradient(145deg, #241919, #141418);
+      background: linear-gradient(145deg, #24191b, #141418);
       border: 1px solid var(--border);
       flex-shrink: 0;
       display: flex;
@@ -819,7 +742,7 @@
     }
 
     [data-theme="light"] .og-thumb {
-      background: linear-gradient(145deg, #f1e6e6, #eceef2);
+      background: linear-gradient(145deg, #f3e8ea, #eceef2);
     }
 
     .og-thumb img {
@@ -836,7 +759,7 @@
       left: 5px;
       bottom: 5px;
       z-index: 2;
-      background: var(--accent);
+      background: #e50914;
       color: #ffffff;
       font-size: 9.5px;
       font-weight: 800;
@@ -879,8 +802,8 @@
       width: 15px;
       height: 15px;
       border-radius: 4px;
-      background: rgba(184, 64, 64, 0.22);
-      color: var(--accent);
+      background: rgba(214, 1, 23, 0.22);
+      color: #ff2b3a;
       display: inline-grid;
       place-items: center;
       flex-shrink: 0;
@@ -909,7 +832,7 @@
     .prog-fill {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #983232, #B84040, #C95252);
+      background: linear-gradient(90deg, #c70615, #f2172a);
       transition: width 0.25s linear;
       position: relative;
       overflow: hidden;
@@ -1041,87 +964,44 @@
       color: var(--text);
     }
 
-    .stat-val.accent { color: var(--accent); }
+    .stat-val.red { color: #e5202e; }
 
-    /* Multi-Select Checkbox & Selected Highlight */
-    .sel-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid var(--muted);
-      background: transparent;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: all 0.15s;
-    }
-
-    .sel-check.checked {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .sel-check svg {
-      width: 13px;
-      height: 13px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 3;
-      opacity: 0;
-    }
-
-    .sel-check.checked svg { opacity: 1; }
-
-    .selectable-item {
-      transition: background 0.15s, border-color 0.15s, transform 0.1s;
-    }
-
-    .selectable-item.is-selected {
-      background: rgba(184, 64, 64, 0.15) !important;
-      border-color: var(--accent-border) !important;
-    }
-
-    /* Recent Activity Row (Home Tab) */
+    /* Recent Activity Row */
     .activity-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .activity-card {
-      background: var(--tile-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 15px;
-      padding: 10px;
+    .activity-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       cursor: pointer;
     }
 
     .status-circle {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background: var(--accent);
+      background: #e50914;
       color: #ffffff;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(184, 64, 64, 0.34);
+      box-shadow: 0 3px 10px rgba(229, 9, 20, 0.35);
     }
 
     .status-circle.failed {
-      background: rgba(184, 64, 64, 0.18);
-      color: var(--accent);
-      border: 1.5px solid var(--accent);
+      background: rgba(239, 68, 68, 0.18);
+      color: #ef4444;
+      border: 1.5px solid #ef4444;
       box-shadow: none;
     }
 
     .status-circle svg {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2.8;
@@ -1140,7 +1020,7 @@
     }
 
     .act-title {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--text);
       white-space: nowrap;
@@ -1149,63 +1029,68 @@
     }
 
     .last-dl-pill {
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 800;
       padding: 2px 6px;
       border-radius: 999px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      color: var(--accent);
+      color: #ff4451;
       text-transform: uppercase;
       letter-spacing: 0.3px;
       flex-shrink: 0;
     }
 
     .act-sub {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .act-time-sub {
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .act-mini-actions {
+    .act-time-col {
       display: flex;
-      align-items: center;
-      gap: 5px;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
       flex-shrink: 0;
+    }
+
+    .act-time {
+      font-size: 11px;
+      color: var(--text-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .act-ago {
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
     }
 
     /* Square Preview / Clean Time Tile */
     .sq-preview {
       position: relative;
-      width: 56px;
-      height: 56px;
+      width: 62px;
+      height: 62px;
       aspect-ratio: 1 / 1;
-      border-radius: 11px;
+      border-radius: 12px;
       overflow: hidden;
-      background: linear-gradient(145deg, #251919, #15151a);
+      background: linear-gradient(145deg, #24191c, #15151a);
       border: 1px solid var(--border);
       flex-shrink: 0;
       cursor: pointer;
     }
 
     [data-theme="light"] .sq-preview {
-      background: linear-gradient(145deg, #f2e6e6, #eaecf0);
+      background: linear-gradient(145deg, #f3e7e9, #eaecf0);
     }
 
     .sq-preview.lg {
-      width: 68px;
-      height: 68px;
+      width: 74px;
+      height: 74px;
     }
 
     .sq-preview img {
@@ -1225,35 +1110,35 @@
       padding: 4px;
       text-align: center;
       gap: 2px;
-      background: linear-gradient(145deg, rgba(184, 64, 64, 0.22), rgba(20, 20, 25, 0.92));
+      background: linear-gradient(145deg, rgba(214, 1, 23, 0.2), rgba(20, 20, 25, 0.92));
       color: #ffffff;
     }
 
     [data-theme="light"] .sq-time-tile {
-      background: linear-gradient(145deg, rgba(184, 64, 64, 0.16), rgba(240, 242, 246, 0.96));
+      background: linear-gradient(145deg, rgba(214, 1, 23, 0.14), rgba(240, 242, 246, 0.96));
       color: #18181b;
     }
 
     .sq-time-tile .tile-tag {
-      font-size: 7.5px;
+      font-size: 8px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.35px;
-      color: var(--accent-bright);
+      color: #ff4b57;
       line-height: 1.1;
     }
 
     .sq-time-tile .tile-clock {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 800;
       line-height: 1.1;
     }
 
     .sq-time-tile .tile-play {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       fill: currentColor;
-      opacity: 0.92;
+      opacity: 0.9;
       margin-bottom: 1px;
     }
 
@@ -1275,8 +1160,8 @@
     }
 
     .sq-play-btn svg {
-      width: 21px;
-      height: 21px;
+      width: 22px;
+      height: 22px;
       fill: currentColor;
       filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
     }
@@ -1303,62 +1188,27 @@
       font-weight: 800;
       padding: 1.5px 4.5px;
       border-radius: 4px;
-      background: var(--accent);
+      background: #e50914;
       color: #ffffff;
       letter-spacing: 0.25px;
     }
 
-    /* Full Downloads Tab Cards (With Play, Share, Save, Delete) */
+    /* Full Downloads Tab Cards */
     .task-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .done-card {
-      background: var(--tile-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      cursor: pointer;
-    }
-
-    .done-card-top {
+    .done-row {
       display: flex;
       align-items: center;
       gap: 11px;
+      background: var(--tile-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 10px;
     }
-
-    .done-card-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border-soft);
-    }
-
-    .play-pill-btn {
-      height: 32px;
-      padding: 0 13px;
-      border-radius: 10px;
-      border: 1px solid var(--accent-border);
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .play-pill-btn:active { transform: scale(0.95); background: var(--accent-dark); }
-    .play-pill-btn svg { width: 12px; height: 12px; fill: currentColor; }
 
     .task-info { flex: 1; min-width: 0; }
 
@@ -1395,7 +1245,7 @@
       padding: 2px 6px;
       border-radius: 6px;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: #ff4b57;
       flex-shrink: 0;
     }
 
@@ -1408,7 +1258,7 @@
     }
 
     .task-sub.saved { color: var(--ok); }
-    .task-sub.err { color: var(--accent); }
+    .task-sub.err { color: var(--danger); }
 
     .task-time-line {
       font-size: 10.5px;
@@ -1422,13 +1272,13 @@
     .task-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .mini-btn {
-      width: 32px;
-      height: 32px;
+      width: 33px;
+      height: 33px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -1441,7 +1291,7 @@
     .mini-btn:active { transform: scale(0.92); }
 
     .mini-btn.accent {
-      color: var(--accent);
+      color: #ff3b47;
       border-color: var(--accent-border);
       background: var(--accent-soft);
     }
@@ -1453,6 +1303,74 @@
       fill: none;
       stroke-width: 2.1;
     }
+
+    /* 2-Column Square Grid (Library) */
+    .sq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .sq-card {
+      background: var(--tile-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sq-card .sq-preview {
+      width: 100%;
+      height: auto;
+      border-radius: 0;
+      border: none;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .sq-card .sq-play-btn svg { width: 32px; height: 32px; }
+    .sq-card .sq-time-tile .tile-clock { font-size: 15px; }
+    .sq-card .sq-time-tile .tile-tag { font-size: 10px; }
+    .sq-card .sq-time-tile .tile-play { width: 26px; height: 26px; margin-bottom: 4px; }
+
+    .sq-card-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sq-card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    .sq-card-time {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sq-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .sq-card-size {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sq-card-btns { display: flex; gap: 4px; }
+    .sq-card-btns .mini-btn { width: 28px; height: 28px; border-radius: 8px; }
 
     .empty-state {
       text-align: center;
@@ -1523,7 +1441,7 @@
       text-align: center;
     }
 
-    .mode-pill.on .mode-label { color: var(--accent); }
+    .mode-pill.on .mode-label { color: #ff3b47; }
 
     .field-label {
       display: block;
@@ -1550,7 +1468,7 @@
       border-radius: 13px;
       border: 1px solid var(--accent-border);
       background: var(--accent-soft);
-      color: var(--accent);
+      color: #ff3b47;
       font-size: 13.5px;
       font-weight: 800;
       margin-top: 10px;
@@ -1588,7 +1506,7 @@
       to { opacity: 1; transform: translateX(0); }
     }
 
-    /* Floating 3-Tab Rounded Bottom Navigation Bar (Home, Downloads, Settings) */
+    /* Floating Rounded Bottom Navigation Bar with Sliding Red Indicator */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -1611,7 +1529,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       padding: 0 6px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
       pointer-events: auto;
@@ -1627,7 +1545,7 @@
       position: absolute;
       left: 6px;
       bottom: 0;
-      width: calc((100% - 12px) / 3);
+      width: calc((100% - 12px) / 4);
       height: 3.5px;
       display: flex;
       justify-content: center;
@@ -1637,11 +1555,11 @@
 
     .nav-indicator::after {
       content: "";
-      width: 58%;
+      width: 68%;
       height: 100%;
       border-radius: 999px 999px 0 0;
-      background: var(--accent);
-      box-shadow: 0 0 12px rgba(184, 64, 64, 0.85);
+      background: #e50914;
+      box-shadow: 0 0 12px rgba(229, 9, 20, 0.85);
     }
 
     .nav-item {
@@ -1669,7 +1587,7 @@
     }
 
     .nav-item.active {
-      color: var(--accent);
+      color: #e62e3d;
       font-weight: 700;
     }
 
@@ -1775,7 +1693,7 @@
       border-radius: 14px;
       border: 1px solid var(--accent-border);
       background: var(--accent-soft);
-      color: var(--accent);
+      color: #ff3b47;
       font-size: 14px;
       font-weight: 800;
       display: inline-flex;
@@ -1790,7 +1708,7 @@
       height: 46px;
       border-radius: 14px;
       border: none;
-      background: linear-gradient(180deg, #C44A4A, #9B3434);
+      background: linear-gradient(180deg, #f21227, #c80014);
       color: #ffffff;
       font-size: 14px;
       font-weight: 800;
@@ -1810,7 +1728,7 @@
       border-radius: 16px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      color: var(--accent);
+      color: #ff2b3a;
       display: grid;
       place-items: center;
       margin: 4px auto 14px;
@@ -1819,12 +1737,12 @@
     .yt-pop-icon svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.3; }
     .yt-pop-title { font-size: 21px; font-weight: 800; color: var(--text); margin-bottom: 7px; }
     .yt-pop-msg { font-size: 13.5px; line-height: 1.5; color: var(--muted); margin-bottom: 18px; }
-    .yt-pop-msg strong { color: var(--accent); }
+    .yt-pop-msg strong { color: #ff3b47; }
 
     .yt-bar-track {
       height: 10px;
       border-radius: 999px;
-      background: rgba(184, 64, 64, 0.16);
+      background: rgba(214, 1, 23, 0.16);
       overflow: hidden;
       margin-bottom: 10px;
     }
@@ -1833,7 +1751,7 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #983232, #C95252);
+      background: linear-gradient(90deg, #c80014, #ff1e2d);
       transition: width 0.35s ease;
     }
 
@@ -1866,7 +1784,7 @@
   </style>
 </head>
 <body>
-  <div id="topbarWrap" class="topbar-wrap">
+  <div class="topbar-wrap">
     <header class="topbar">
       <div class="brand">
         <span class="brand-icon">
@@ -1890,23 +1808,6 @@
         </button>
       </div>
     </header>
-
-    <!-- Long-Press Multi-Select Bar -->
-    <div id="selectBar" class="select-bar">
-      <div class="select-left">
-        <button id="exitSelectBtn" class="icon-btn" type="button" title="Cancel Selection">
-          <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18" stroke-linecap="round"/><line x1="18" y1="6" x2="6" y2="18" stroke-linecap="round"/></svg>
-        </button>
-        <span id="selectCountLabel" class="select-count">0 selected</span>
-      </div>
-      <div class="select-actions">
-        <button id="selectAllBtn" class="sel-pill-btn" type="button">Select All</button>
-        <button id="bulkDeleteBtn" class="sel-pill-btn danger" type="button">
-          <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-          <span>Delete</span>
-        </button>
-      </div>
-    </div>
   </div>
 
   <div id="appMain" class="app">
@@ -1923,9 +1824,9 @@
           <svg class="hero-beams" viewBox="0 0 400 130" preserveAspectRatio="none">
             <defs>
               <linearGradient id="beam1" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0%" stop-color="#B84040" stop-opacity="0"/>
-                <stop offset="50%" stop-color="#B84040" stop-opacity="0.44"/>
-                <stop offset="100%" stop-color="#B84040" stop-opacity="0"/>
+                <stop offset="0%" stop-color="#ff1a2b" stop-opacity="0"/>
+                <stop offset="50%" stop-color="#ff1a2b" stop-opacity="0.42"/>
+                <stop offset="100%" stop-color="#ff1a2b" stop-opacity="0"/>
               </linearGradient>
             </defs>
             <path d="M160 130 L275 0 L292 0 L177 130 Z" fill="url(#beam1)"/>
@@ -1949,29 +1850,29 @@
                 <stop offset="55%" stop-color="#d4d4d8"/>
                 <stop offset="100%" stop-color="#71717a"/>
               </linearGradient>
-              <linearGradient id="rkAccent" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#C95252"/>
-                <stop offset="100%" stop-color="#8A2B2B"/>
+              <linearGradient id="rkRed" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff2b3a"/>
+                <stop offset="100%" stop-color="#9e0411"/>
               </linearGradient>
               <linearGradient id="rkFlame" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#fff4d6"/>
-                <stop offset="48%" stop-color="#d9825b"/>
-                <stop offset="100%" stop-color="#B84040" stop-opacity="0"/>
+                <stop offset="0%" stop-color="#fff7cc"/>
+                <stop offset="45%" stop-color="#ff9900"/>
+                <stop offset="100%" stop-color="#e50914" stop-opacity="0"/>
               </linearGradient>
             </defs>
             <path d="M77 83 C62 96 42 114 24 124 C42 106 58 88 70 76 Z" fill="url(#rkFlame)"/>
-            <path d="M79 86 C68 98 54 114 40 124 C56 112 72 98 84 88 Z" fill="#B84040" opacity="0.65"/>
+            <path d="M79 86 C68 98 54 114 40 124 C56 112 72 98 84 88 Z" fill="#ff3b1f" opacity="0.7"/>
             <circle cx="104" cy="118" r="18" fill="#1b1b20" opacity="0.92"/>
             <circle cx="128" cy="112" r="22" fill="#232329" opacity="0.92"/>
             <circle cx="148" cy="105" r="18" fill="#17171c" opacity="0.95"/>
             <circle cx="80" cy="122" r="14" fill="#1e1e24" opacity="0.88"/>
             <g transform="translate(86,58) rotate(42)">
-              <path d="M-14 14 L-26 30 L-12 28 Z" fill="url(#rkAccent)"/>
-              <path d="M14 14 L26 30 L12 28 Z" fill="url(#rkAccent)"/>
+              <path d="M-14 14 L-26 30 L-12 28 Z" fill="url(#rkRed)"/>
+              <path d="M14 14 L26 30 L12 28 Z" fill="url(#rkRed)"/>
               <path d="M-7 26 L7 26 L10 34 L-10 34 Z" fill="#3f3f46"/>
               <path d="M0 -42 C14 -24 16 2 12 26 L-12 26 C-16 2 -14 -24 0 -42 Z" fill="url(#rkBody)"/>
-              <path d="M0 -42 C7 -33 11 -23 12 -14 L-12 -14 C-11 -23 -7 -33 0 -42 Z" fill="url(#rkAccent)"/>
-              <circle cx="0" cy="-2" r="7.5" fill="#18181b" stroke="#B84040" stroke-width="2.2"/>
+              <path d="M0 -42 C7 -33 11 -23 12 -14 L-12 -14 C-11 -23 -7 -33 0 -42 Z" fill="url(#rkRed)"/>
+              <circle cx="0" cy="-2" r="7.5" fill="#18181b" stroke="#ff2b3a" stroke-width="2.2"/>
               <circle cx="-2" cy="-4" r="2" fill="#ffffff" opacity="0.75"/>
             </g>
           </svg>
@@ -2031,7 +1932,7 @@
         <div class="card">
           <div class="card-head">
             <div class="card-head-left">
-              <span class="head-icon-accent">
+              <span class="head-icon-red">
                 <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
               <span id="downloadStatusText">Ongoing Downloads</span>
@@ -2052,7 +1953,7 @@
         <div class="stats-grid">
           <div class="stat-box">
             <div class="stat-label">Active</div>
-            <div id="statActive" class="stat-val accent">0</div>
+            <div id="statActive" class="stat-val red">0</div>
           </div>
           <div class="stat-box">
             <div class="stat-label">Completed</div>
@@ -2060,7 +1961,7 @@
           </div>
           <div class="stat-box">
             <div class="stat-label">Failed</div>
-            <div id="statFailed" class="stat-val accent">0</div>
+            <div id="statFailed" class="stat-val red">0</div>
           </div>
         </div>
 
@@ -2068,7 +1969,7 @@
         <div class="card">
           <div class="card-head">
             <div class="card-head-left">
-              <span class="head-icon-accent">
+              <span class="head-icon-red">
                 <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" stroke-linecap="round"/></svg>
               </span>
               <span>Recent Activity</span>
@@ -2078,7 +1979,6 @@
               <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
-          <div class="hint-sub">Long press any video to select &amp; delete multiple</div>
           <div id="recentActivityList" class="activity-list">
             <div class="empty-state">No downloads yet. Share or paste a link above.</div>
           </div>
@@ -2095,9 +1995,23 @@
             </div>
             <button class="view-all-btn" type="button" onclick="clearFailed()">Clear Failed</button>
           </div>
-          <div class="hint-sub">Long press any video for Select All / Bulk Delete</div>
           <div id="allTaskList" class="task-list">
             <div class="empty-state">No download history yet.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAVED LIBRARY VIEW -->
+      <section id="view-library" class="view">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-head-left">
+              <span>Saved Library</span>
+            </div>
+            <span id="storageLabel" style="font-size:12px;color:var(--muted);font-weight:600;">0 files</span>
+          </div>
+          <div id="libraryList">
+            <div class="empty-state">Completed videos will appear here with time & share.</div>
           </div>
         </div>
       </section>
@@ -2176,7 +2090,7 @@
     </div>
   </div>
 
-  <!-- Floating 3-Tab Bottom Navigation Bar (Library Removed) -->
+  <!-- Floating Rounded Bottom Navigation Bar -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <div id="navIndicator" class="nav-indicator"></div>
@@ -2187,6 +2101,10 @@
       <button class="nav-item" data-view="downloads" type="button">
         <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>Downloads</span>
+      </button>
+      <button class="nav-item" data-view="library" type="button">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>
+        <span>Library</span>
       </button>
       <button class="nav-item" data-view="settings" type="button">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -2235,12 +2153,11 @@
   <script>
     const DEFAULT_CLOUD_URL = "https://turboload-backend.onrender.com";
     const YTSAVE_URL = "https://app.ytsave.to/";
-    const TAB_ORDER = ["home", "downloads", "settings"];
+    const TAB_ORDER = ["home", "downloads", "library", "settings"];
 
     const ICONS = {
       download: `<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
       share: `<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`,
-      trash: `<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`,
       spinner: `<svg class="spin" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>`,
       play: `<svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>`,
       pause: `<svg viewBox="0 0 24 24"><line x1="9" y1="5" x2="9" y2="19" stroke-linecap="round"/><line x1="15" y1="5" x2="15" y2="19" stroke-linecap="round"/></svg>`,
@@ -2267,7 +2184,7 @@
       audio: "MP3"
     };
 
-    // Purge old v1 numeric-ID caches
+    // Purge old v1 numeric-ID caches that caused yesterday's thumbnail to appear on new videos
     try {
       localStorage.removeItem("tl_thumbs_v1");
       if (window.indexedDB && !localStorage.getItem("tl_v2_migrated")) {
@@ -2278,6 +2195,8 @@
 
     // =========================================================================
     // Isolated IndexedDB Vault v2 (Keyed Strictly by Unique UID / URL+Timestamp)
+    // NEVER uses bare numeric SQLite IDs ("1", "2") so Render restarts can NEVER
+    // mix up old thumbnails or old videos!
     // =========================================================================
     const MediaDB = (() => {
       const DB_NAME = "TurboLoadVault_v2";
@@ -2463,6 +2382,7 @@
       return `${u}||${ts || String(d && d.filename || "")}`;
     }
 
+    // Strictly unique keys for a task (NEVER bare numeric "1", "2", "3"!)
     function uniqueMediaKeysFor(d) {
       if (!d) return [];
       const keys = [];
@@ -2604,7 +2524,9 @@
         const u = normalizeUrlKey(d.url);
         const ts = Math.round(Number(d.created_at) || 0);
         if (u && ts) liveUrlTs.add(`${u}::${ts}`);
-        if (d.status === "COMPLETED") recordCompletedToLocalHistory(d);
+        if (d.status === "COMPLETED") {
+          recordCompletedToLocalHistory(d);
+        }
       });
 
       const merged = live.map((d) => ({ ...d, archived: false }));
@@ -2642,9 +2564,7 @@
       theme: localStorage.getItem("tl_theme") || "dark",
       quality: localStorage.getItem("tl_quality") || "best",
       downloads: mergeServerAndLocalDownloads([]),
-      selectionMode: false,
-      selectedKeys: new Set(),
-      suppressClickUntil: 0,
+      storageBytes: 0,
       isStarting: false,
       pendingMeta: null,
       lastAutoUrl: "",
@@ -2820,170 +2740,6 @@
       return firstDone ? stableTaskKey(firstDone) : "";
     }
 
-    // =========================================================================
-    // Long-Press Multi-Select & Select All Bulk Delete
-    // =========================================================================
-    function getSelectableKeysForCurrentView() {
-      if (state.currentView === "home") {
-        return state.downloads
-          .filter((d) => d.status === "COMPLETED" || d.status === "FAILED")
-          .slice(0, 6)
-          .map(stableTaskKey);
-      }
-      return state.downloads.map(stableTaskKey);
-    }
-
-    function updateSelectionBarUI() {
-      const wrap = $("topbarWrap");
-      wrap.classList.toggle("selecting", state.selectionMode);
-      if (!state.selectionMode) return;
-
-      const count = state.selectedKeys.size;
-      $("selectCountLabel").textContent = `${count} selected`;
-
-      const allKeys = getSelectableKeysForCurrentView();
-      const allSelected = allKeys.length > 0 && allKeys.every((k) => state.selectedKeys.has(k));
-      $("selectAllBtn").textContent = allSelected ? "Unselect All" : "Select All";
-      $("bulkDeleteBtn").disabled = count === 0;
-      $("bulkDeleteBtn").style.opacity = count === 0 ? "0.5" : "1";
-    }
-
-    function enterSelectionMode(initialKey) {
-      state.selectionMode = true;
-      state.selectedKeys.clear();
-      if (initialKey) state.selectedKeys.add(initialKey);
-      state.suppressClickUntil = Date.now() + 450;
-      if (navigator.vibrate) {
-        try { navigator.vibrate(25); } catch {}
-      }
-      updateSelectionBarUI();
-      renderAllViews(true);
-    }
-
-    function exitSelectionMode() {
-      if (!state.selectionMode) return;
-      state.selectionMode = false;
-      state.selectedKeys.clear();
-      updateSelectionBarUI();
-      renderAllViews(true);
-    }
-
-    function toggleSelectKey(taskKey) {
-      if (!state.selectionMode) return;
-      if (state.selectedKeys.has(taskKey)) state.selectedKeys.delete(taskKey);
-      else state.selectedKeys.add(taskKey);
-
-      if (state.selectedKeys.size === 0) {
-        exitSelectionMode();
-        return;
-      }
-      updateSelectionBarUI();
-      renderAllViews(true);
-    }
-
-    function toggleSelectAll() {
-      const allKeys = getSelectableKeysForCurrentView();
-      if (!allKeys.length) return;
-      const allSelected = allKeys.every((k) => state.selectedKeys.has(k));
-      if (allSelected) {
-        state.selectedKeys.clear();
-      } else {
-        allKeys.forEach((k) => state.selectedKeys.add(k));
-      }
-      updateSelectionBarUI();
-      renderAllViews(true);
-    }
-
-    async function deleteSelectedTasks() {
-      const keys = Array.from(state.selectedKeys);
-      if (!keys.length) return;
-      const count = keys.length;
-      exitSelectionMode();
-      showToast(`Deleting ${count} item${count > 1 ? "s" : ""}...`);
-      for (const k of keys) {
-        await deleteTask(k, true);
-      }
-      renderAllViews(true);
-      refreshDashboard(true);
-      showToast(`Deleted ${count} item${count > 1 ? "s" : ""} ✓`);
-    }
-
-    function handleItemRowClick(taskKey, fallbackAction) {
-      if (Date.now() < state.suppressClickUntil) return;
-      if (state.selectionMode) {
-        toggleSelectKey(taskKey);
-        return;
-      }
-      if (fallbackAction) fallbackAction();
-    }
-
-    function initLongPressSelection() {
-      const area = $("appMain");
-      if (!area) return;
-
-      let pressTimer = null;
-      let startX = 0, startY = 0;
-
-      const cancelPress = () => {
-        if (pressTimer) {
-          clearTimeout(pressTimer);
-          pressTimer = null;
-        }
-      };
-
-      const startPress = (target, x, y) => {
-        if (state.selectionMode) return;
-        const row = target && target.closest ? target.closest("[data-select-key]") : null;
-        if (!row) return;
-        if (target.closest("button")) return;
-
-        const key = row.getAttribute("data-select-key");
-        if (!key) return;
-
-        startX = x;
-        startY = y;
-        cancelPress();
-        pressTimer = setTimeout(() => {
-          pressTimer = null;
-          enterSelectionMode(key);
-        }, 460);
-      };
-
-      area.addEventListener("touchstart", (e) => {
-        if (e.touches.length !== 1) { cancelPress(); return; }
-        startPress(e.target, e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: true });
-
-      area.addEventListener("touchmove", (e) => {
-        if (!pressTimer || e.touches.length !== 1) return;
-        const dx = Math.abs(e.touches[0].clientX - startX);
-        const dy = Math.abs(e.touches[0].clientY - startY);
-        if (dx > 10 || dy > 10) cancelPress();
-      }, { passive: true });
-
-      area.addEventListener("touchend", cancelPress, { passive: true });
-      area.addEventListener("touchcancel", cancelPress, { passive: true });
-
-      // Desktop mouse long-press support too
-      area.addEventListener("mousedown", (e) => {
-        if (e.button !== 0) return;
-        startPress(e.target, e.clientX, e.clientY);
-      });
-      area.addEventListener("mousemove", (e) => {
-        if (!pressTimer) return;
-        if (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10) cancelPress();
-      });
-      area.addEventListener("mouseup", cancelPress);
-      area.addEventListener("mouseleave", cancelPress);
-
-      // Prevent browser context menu popup when long-pressing video cards
-      area.addEventListener("contextmenu", (e) => {
-        if (e.target && e.target.closest && e.target.closest("[data-select-key]")) {
-          e.preventDefault();
-        }
-      });
-    }
-
     // ---- Silent Pre-Warm so Render is Already Awake ----
     function warmEngineSilently() {
       const now = Date.now();
@@ -2994,13 +2750,12 @@
         .catch(() => {});
     }
 
-    // ---- Directional 3-Tab Switching & Sliding Indicator ----
+    // ---- Directional Tab Switching & Sliding Bottom Indicator ----
     function switchView(viewName, forcedDir = 0) {
       const nextIdx = TAB_ORDER.indexOf(viewName);
       if (nextIdx === -1) return;
       const prevIdx = TAB_ORDER.indexOf(state.currentView);
       closeQualityMenu();
-      if (state.selectionMode && prevIdx !== nextIdx) exitSelectionMode();
 
       const dir = forcedDir !== 0 ? forcedDir : (nextIdx > prevIdx ? 1 : (nextIdx < prevIdx ? -1 : 0));
       state.currentView = viewName;
@@ -3029,7 +2784,7 @@
       if (state.showThumbs) hydrateMissingPreviews(state.downloads);
     }
 
-    // ---- Left / Right Touch Swipe Navigation Across 3 Tabs ----
+    // ---- Left / Right Touch Swipe Navigation Across All 4 Tabs ----
     function initTabSwipe() {
       const area = $("appMain");
       if (!area) return;
@@ -3038,7 +2793,7 @@
       let tracking = false, lockedAxis = "";
 
       const isBlockedTarget = (el) => {
-        if (!el || state.selectionMode) return true;
+        if (!el) return false;
         if ($("playerModal").classList.contains("open") || $("ytSaveModal").classList.contains("open")) return true;
         if ($("qualityDropdown").classList.contains("open")) return true;
         return !!el.closest("input, textarea, select, video, audio, .q-menu");
@@ -3286,7 +3041,7 @@
     }
 
     // =========================================================================
-    // Isolated Per-Video Actual Preview Engine
+    // Isolated Per-Video Actual Preview Engine (Never Shows Old Thumbnails)
     // =========================================================================
     function resizeImageBlobToDataUrl(imgBlob) {
       return new Promise((resolve) => {
@@ -3425,12 +3180,14 @@
       try {
         const keys = uniqueMediaKeysFor(d);
 
+        // 1. Check persistent IndexedDB v2 vault
         const dbThumb = await MediaDB.getThumb(keys);
         if (dbThumb && dbThumb.dataUrl) {
           saveThumbForTask(d, dbThumb.dataUrl);
           return;
         }
 
+        // 2. Extract real frame from THIS video's own local Blob (0 network)
         if (!isAudioTask(d)) {
           let localEntry = getCachedBlobFor(d);
           if (!localEntry) {
@@ -3446,6 +3203,7 @@
           }
         }
 
+        // 3. Fetch server's UID-isolated FFmpeg JPEG (never cached by old ID)
         if (!d.archived) {
           const srvThumb = await fetchServerThumbDataUrl(d);
           if (srvThumb) { saveThumbForTask(d, srvThumb); return; }
@@ -3472,7 +3230,7 @@
       }
     }
 
-    // ---- Fetch & Persist Video Blob ----
+    // ---- Fetch & Persist Video Blob (Strictly Keyed by Unique Media Key) ----
     async function fetchMediaBlob(d, onProgress) {
       const existing = getCachedBlobFor(d);
       if (existing) return existing;
@@ -3528,6 +3286,7 @@
         MediaDB.saveVideo(primaryKey, blob, filename, mime);
       }
 
+      // Extract THIS exact video's real frame from its own blob immediately!
       if (state.showThumbs && !isAudio) {
         extractRealFrameFromBlob(blob).then((frame) => {
           if (frame) saveThumbForTask(d, frame);
@@ -3681,7 +3440,7 @@
     }
 
     // =========================================================================
-    // Universal In-App Video Player (Home & Downloads)
+    // Universal In-App Video Player (Home, Downloads, Library)
     // =========================================================================
     function cleanupPlayerMedia() {
       const box = $("playerBox");
@@ -3737,7 +3496,7 @@
         if (!isObjectUrl && !d.archived) {
           box.innerHTML = `
             <div class="player-loading">
-              <svg class="spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B84040" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
+              <svg class="spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff2b3a" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
               <span>Buffering video for smooth playback...</span>
             </div>`;
           try {
@@ -3788,7 +3547,7 @@
 
       $("playerBox").innerHTML = `
         <div class="player-loading">
-          <svg class="spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B84040" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
+          <svg class="spin" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff2b3a" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
           <span>Loading video...</span>
         </div>`;
 
@@ -4015,6 +3774,7 @@
         setEngineStatus("online");
         setBanner(false);
         state.downloads = mergeServerAndLocalDownloads(data.downloads || []);
+        state.storageBytes = Number(data.storage?.app_used) || 0;
         checkAutoSaveCompleted(state.downloads);
         renderAllViews(forceRender);
         if (state.showThumbs && !hasRunningDownload()) {
@@ -4023,7 +3783,7 @@
       } catch {}
     }
 
-    // ---- Render Ongoing Downloads Card ----
+    // ---- Render Ongoing Downloads Card (Strictly Current Video Only — Never Old Thumb!) ----
     function renderOngoing() {
       const container = $("ongoingList");
       const statusHeading = $("downloadStatusText");
@@ -4054,6 +3814,7 @@
         const etaTxt = isPaused ? "Tap ▶ to resume" : formatEtaClock(d.eta);
         const clockTxt = formatClockTime(d.created_at);
 
+        // Only render thumbnail if it belongs to THIS task (has_thumb from server with uid-verified URL)
         const ownThumb = state.showThumbs && d.has_thumb ? serverThumbUrlFor(d) : "";
 
         cards.push(`
@@ -4061,7 +3822,7 @@
             <div class="og-thumb">
               ${ownThumb
                 ? `<img src="${escapeHtml(ownThumb)}" alt="" onerror="this.remove()" />`
-                : `<svg class="${!isPaused ? "spin" : ""}" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B84040" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
+                : `<svg class="${!isPaused ? "spin" : ""}" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff2b3a" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
                    <span style="font-size:10px;font-weight:700;color:var(--text-soft);">${escapeHtml(clockTxt)}</span>`
               }
               <span class="og-res-badge">${escapeHtml(qShort)}</span>
@@ -4080,7 +3841,7 @@
               </div>
               <div class="og-meta">
                 <span class="og-meta-item">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B84040" stroke-width="2.5"><path d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ff2b3a" stroke-width="2.5"><path d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   <span>${escapeHtml(speedTxt)}</span>
                 </span>
                 <span class="og-meta-sep">|</span>
@@ -4106,7 +3867,7 @@
             <div class="og-thumb">
               ${ownThumb
                 ? `<img src="${escapeHtml(ownThumb)}" alt="" onerror="this.remove()" />`
-                : `<svg class="spin" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B84040" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
+                : `<svg class="spin" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff2b3a" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
                    <span style="font-size:10px;font-weight:700;color:var(--text-soft);">${escapeHtml(formatClockTime(s.created_at))}</span>`
               }
               <span class="og-res-badge">${escapeHtml(qShort)}</span>
@@ -4115,7 +3876,7 @@
               <div class="og-title">${escapeHtml(s.title)}</div>
               <div class="og-sub">
                 <span class="vid-ic">✓</span>
-                <span style="color:var(--accent);font-weight:700;">Saving to gallery...</span>
+                <span style="color:#ff3b47;font-weight:700;">Saving to gallery...</span>
               </div>
               <div class="og-prog-row">
                 <div class="prog-track">
@@ -4136,7 +3897,7 @@
         cards.push(`
           <div class="ongoing-item">
             <div class="og-thumb">
-              <svg class="spin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B84040" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
+              <svg class="spin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff2b3a" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-3.2-6.9" stroke-linecap="round"/></svg>
               <span class="og-res-badge">${escapeHtml(QUALITY_SHORT[pm.quality] || "HD")}</span>
             </div>
             <div class="og-body">
@@ -4160,14 +3921,13 @@
     }
 
     function computeRenderSignature(list) {
-      const selSig = state.selectionMode ? Array.from(state.selectedKeys).sort().join(",") : "off";
       const rowsSig = list.map((d) => {
         const k = stableTaskKey(d);
         const hasThumb = state.showThumbs && getCachedThumbFor(d) ? 1 : 0;
         const sav = state.savingTasks[k] ? state.savingTasks[k].pct : "";
         return `${k}:${d.status}:${d.archived ? 1 : 0}:${Math.round(Number(d.progress) || 0)}:${d.title}:${d.resolution || ""}:${d.total_bytes}:${hasThumb}:${sav}`;
       }).join("|");
-      return `${rowsSig}::${state.autoSave}::${state.showThumbs}::${state.isStarting}::${selSig}`;
+      return `${rowsSig}::${state.autoSave}::${state.showThumbs}::${state.isStarting}`;
     }
 
     function renderAllViews(forceRender = false) {
@@ -4182,7 +3942,6 @@
       $("allCountChip").textContent = list.length;
 
       updateButtonUI();
-      updateSelectionBarUI();
       renderOngoing();
 
       const sig = computeRenderSignature(list);
@@ -4191,8 +3950,10 @@
 
       renderRecentActivity(list);
       renderAllDownloadsTab(list);
+      renderLibrary(list);
     }
 
+    // Renders verified per-video thumbnail OR clean "Last Downloaded / Download Time" tile
     function squarePreviewHTML(d, large = false, isLatest = false) {
       const tKey = stableTaskKey(d);
       const keyArg = JSON.stringify(tKey);
@@ -4201,11 +3962,10 @@
       const badge = isAudio ? "MP3" : shortResBadge(d);
       const clockTxt = formatClockTime(d.created_at);
       const dateTxt = formatDateShort(d.created_at);
-      const tapAttr = `onclick='event.stopPropagation();handleItemRowClick(${keyArg}, () => openPlayer(${keyArg}))'`;
 
       if (cachedThumb && !isAudio) {
         return `
-          <div class="sq-preview ${large ? "lg" : ""}" data-preview-key="${escapeHtml(tKey)}" ${tapAttr} title="Play Video">
+          <div class="sq-preview ${large ? "lg" : ""}" data-preview-key="${escapeHtml(tKey)}" onclick='event.stopPropagation();openPlayer(${keyArg})' title="Play Video">
             <img class="actual-thumb-img" src="${escapeHtml(cachedThumb)}" alt="Video Preview" />
             ${isLatest ? `<span class="sq-last-tag">LAST</span>` : ""}
             <div class="sq-play-overlay">
@@ -4216,8 +3976,9 @@
         `;
       }
 
+      // Clean Time / Last Downloaded Tile (zero chance of wrong thumbnail!)
       return `
-        <div class="sq-preview ${large ? "lg" : ""}" data-preview-key="${escapeHtml(tKey)}" ${tapAttr} title="Play Video">
+        <div class="sq-preview ${large ? "lg" : ""}" data-preview-key="${escapeHtml(tKey)}" onclick='event.stopPropagation();openPlayer(${keyArg})' title="Play Video">
           <div class="sq-time-tile">
             <svg class="tile-play" viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
             <span class="tile-tag">${isLatest ? "Last DL" : escapeHtml(dateTxt || "Saved")}</span>
@@ -4228,7 +3989,7 @@
       `;
     }
 
-    // ---- Render Recent Activity on Home (With Small Share & Delete Icons + Long Press Multi-Select) ----
+    // ---- Render Recent Activity on Home ----
     function renderRecentActivity(list) {
       const el = $("recentActivityList");
       const recent = list.filter((d) => d.status === "COMPLETED" || d.status === "FAILED");
@@ -4245,58 +4006,49 @@
         const idArg = JSON.stringify(String(d.id));
         const isFailed = d.status === "FAILED";
         const isLatest = tKey === latestDoneKey;
-        const isSel = state.selectionMode && state.selectedKeys.has(tKey);
         const clockTxt = formatClockTime(d.created_at);
         const ago = formatTimeAgo(d.created_at);
         const sizeTxt = formatBytes(d.total_bytes);
-        const resTxt = d.resolution ? ` • ${shortResBadge(d)}` : "";
-
-        const leftControl = state.selectionMode
-          ? `<div class="sel-check ${isSel ? "checked" : ""}">${ICONS.check}</div>`
-          : (isFailed ? `<div class="status-circle failed">!</div>` : squarePreviewHTML(d, false, isLatest));
+        const resTxt = d.resolution ? ` • ${d.resolution}` : "";
 
         if (isFailed) {
           return `
-            <div class="activity-card selectable-item ${isSel ? "is-selected" : ""}" data-select-key="${escapeHtml(tKey)}" onclick='handleItemRowClick(${keyArg}, () => taskAction("retry", ${idArg}))'>
-              ${leftControl}
+            <div class="activity-row" onclick='taskAction("retry", ${idArg})'>
+              <div class="status-circle failed">!</div>
               <div class="act-info">
                 <div class="act-title">Download Failed</div>
                 <div class="act-sub">${escapeHtml(d.error || d.title || "Tap to retry")}</div>
-                <div class="act-time-sub">${escapeHtml(clockTxt)} • ${escapeHtml(ago)}</div>
               </div>
-              ${!state.selectionMode ? `
-                <div class="act-mini-actions">
-                  <button class="mini-btn accent" type="button" title="Retry" onclick='event.stopPropagation();taskAction("retry", ${idArg})'>↻</button>
-                  <button class="mini-btn" type="button" title="Delete" onclick='event.stopPropagation();deleteTask(${keyArg})'>${ICONS.trash}</button>
-                </div>
-              ` : ""}
+              <div class="act-time-col">
+                <span class="act-time">${escapeHtml(clockTxt)}</span>
+                <span class="act-ago">${escapeHtml(ago)}</span>
+              </div>
+              <button class="mini-btn accent" type="button" title="Retry" onclick='event.stopPropagation();taskAction("retry", ${idArg})'>↻</button>
             </div>
           `;
         }
 
         return `
-          <div class="activity-card selectable-item ${isSel ? "is-selected" : ""}" data-select-key="${escapeHtml(tKey)}" onclick='handleItemRowClick(${keyArg}, () => openPlayer(${keyArg}))'>
-            ${leftControl}
+          <div class="activity-row" onclick='openPlayer(${keyArg})'>
+            <div class="status-circle">${ICONS.check}</div>
             <div class="act-info">
               <div class="act-title-row">
-                <span class="act-title">${escapeHtml(d.title || d.platform || "Video")}</span>
-                ${isLatest ? `<span class="last-dl-pill">Last</span>` : ""}
+                <span class="act-title">${isLatest ? "Last Downloaded" : "Download Completed"}</span>
+                ${isLatest ? `<span class="last-dl-pill">Latest</span>` : ""}
               </div>
-              <div class="act-sub">${escapeHtml(sizeTxt)}${escapeHtml(resTxt)} • ${escapeHtml(clockTxt)}</div>
-              <div class="act-time-sub">${isLatest ? "Last Downloaded" : escapeHtml(ago)}</div>
+              <div class="act-sub">${escapeHtml(d.title || d.platform || "Video")} • ${escapeHtml(sizeTxt)}${escapeHtml(resTxt)}</div>
             </div>
-            ${!state.selectionMode ? `
-              <div class="act-mini-actions">
-                <button class="mini-btn accent" type="button" title="Share" onclick='event.stopPropagation();shareTaskByKey(${keyArg})'>${ICONS.share}</button>
-                <button class="mini-btn" type="button" title="Delete" onclick='event.stopPropagation();deleteTask(${keyArg})'>${ICONS.trash}</button>
-              </div>
-            ` : ""}
+            <div class="act-time-col">
+              <span class="act-time">${escapeHtml(clockTxt)}</span>
+              <span class="act-ago">${escapeHtml(ago)}</span>
+            </div>
+            ${squarePreviewHTML(d, false, isLatest)}
           </div>
         `;
       }).join("");
     }
 
-    // ---- Render Full Downloads Tab (With Explicit Play Button, Share, Save, Delete & Long-Press Select All) ----
+    // ---- Render Full Downloads Tab (All Videos, Newest on Top) ----
     function renderAllDownloadsTab(list) {
       const el = $("allTaskList");
       if (!list.length) {
@@ -4313,7 +4065,6 @@
         const isDone = d.status === "COMPLETED";
         const isFailed = d.status === "FAILED";
         const isLatest = tKey === latestDoneKey;
-        const isSel = state.selectionMode && state.selectedKeys.has(tKey);
         const isYt = (d.platform || "").toLowerCase() === "youtube" || isYouTubeUrl(d.url);
         const clockTxt = formatClockTime(d.created_at);
         const dateTxt = formatDateShort(d.created_at);
@@ -4330,67 +4081,92 @@
             : `Downloaded ${dateTxt} at ${clockTxt}`;
 
           return `
-            <div class="done-card selectable-item ${isSel ? "is-selected" : ""}" data-select-key="${escapeHtml(tKey)}" onclick='handleItemRowClick(${keyArg}, () => openPlayer(${keyArg}))'>
-              <div class="done-card-top">
-                ${state.selectionMode ? `<div class="sel-check ${isSel ? "checked" : ""}">${ICONS.check}</div>` : ""}
-                ${squarePreviewHTML(d, true, isLatest)}
-                <div class="task-info">
-                  <div class="task-title">${escapeHtml(d.title || d.platform || "Media")}</div>
-                  <div class="task-meta-row">
-                    <span class="plat-tag">${escapeHtml(d.platform || "Web")}</span>
-                    ${d.resolution ? `<span class="res-tag">${escapeHtml(shortResBadge(d))}</span>` : ""}
-                    <span class="task-sub ${autoSaved ? "saved" : ""}">${escapeHtml(subLabel)}</span>
-                  </div>
-                  <div class="task-time-line">${escapeHtml(timeLabel)}</div>
+            <div class="done-row" onclick='openPlayer(${keyArg})' style="cursor:pointer;">
+              ${squarePreviewHTML(d, true, isLatest)}
+              <div class="task-info">
+                <div class="task-title">${escapeHtml(d.title || d.platform || "Media")}</div>
+                <div class="task-meta-row">
+                  <span class="plat-tag">${escapeHtml(d.platform || "Web")}</span>
+                  ${d.resolution ? `<span class="res-tag">${escapeHtml(shortResBadge(d))}</span>` : ""}
+                  <span class="task-sub ${autoSaved ? "saved" : ""}">${escapeHtml(subLabel)}</span>
                 </div>
+                <div class="task-time-line">${escapeHtml(timeLabel)}</div>
               </div>
-              ${!state.selectionMode ? `
-                <div class="done-card-bar">
-                  <button class="play-pill-btn" type="button" onclick='event.stopPropagation();openPlayer(${keyArg})'>
-                    ${ICONS.play}
-                    <span>Play Video</span>
-                  </button>
-                  <div class="task-actions">
-                    <button class="mini-btn accent" type="button" title="Share" onclick='event.stopPropagation();shareTaskByKey(${keyArg})'>${ICONS.share}</button>
-                    <button class="mini-btn" type="button" title="Save to Gallery" onclick='event.stopPropagation();saveTaskByKey(${keyArg})'>${saving ? ICONS.spinner : ICONS.download}</button>
-                    <button class="mini-btn" type="button" title="Delete" onclick='event.stopPropagation();deleteTask(${keyArg})'>${ICONS.trash}</button>
-                  </div>
-                </div>
-              ` : ""}
+              <div class="task-actions">
+                <button class="mini-btn" type="button" title="Share" onclick='event.stopPropagation();shareTaskByKey(${keyArg})'>${ICONS.share}</button>
+                <button class="mini-btn accent" type="button" title="Save" onclick='event.stopPropagation();saveTaskByKey(${keyArg})'>${saving ? ICONS.spinner : ICONS.download}</button>
+                <button class="mini-btn" type="button" title="Delete" onclick='event.stopPropagation();deleteTask(${keyArg})'>✕</button>
+              </div>
             </div>
           `;
         }
 
         const pct = Math.round(Number(d.progress) || 0);
         return `
-          <div class="done-card selectable-item ${isSel ? "is-selected" : ""}" data-select-key="${escapeHtml(tKey)}" onclick='handleItemRowClick(${keyArg}, null)'>
-            <div class="done-card-top">
-              ${state.selectionMode ? `<div class="sel-check ${isSel ? "checked" : ""}">${ICONS.check}</div>` : `<div class="status-circle ${isFailed ? "failed" : ""}">${isFailed ? "!" : pct + "%"}</div>`}
-              <div class="task-info">
-                <div class="task-title">${escapeHtml(d.title || d.platform || "Media")}</div>
-                <div class="task-sub ${isFailed ? "err" : ""}">${escapeHtml(isFailed ? (d.error || "Download failed") : `${d.status} • ${pct}%`)}</div>
-              </div>
-              ${!state.selectionMode ? `
-                <div class="task-actions">
-                  ${isFailed && isYt ? `<button class="mini-btn accent" type="button" onclick='event.stopPropagation();openYtSaveByKey(${keyArg})'>⚡</button>` : ""}
-                  ${isFailed ? `<button class="mini-btn accent" type="button" onclick='event.stopPropagation();taskAction("retry", ${idArg})'>↻</button>` : `<button class="mini-btn" type="button" onclick='event.stopPropagation();taskAction("cancel", ${idArg})'>■</button>`}
-                  <button class="mini-btn" type="button" title="Delete" onclick='event.stopPropagation();deleteTask(${keyArg})'>${ICONS.trash}</button>
-                </div>
-              ` : ""}
+          <div class="done-row">
+            <div class="status-circle ${isFailed ? "failed" : ""}">${isFailed ? "!" : pct + "%"}</div>
+            <div class="task-info">
+              <div class="task-title">${escapeHtml(d.title || d.platform || "Media")}</div>
+              <div class="task-sub ${isFailed ? "err" : ""}">${escapeHtml(isFailed ? (d.error || "Download failed") : `${d.status} • ${pct}%`)}</div>
+            </div>
+            <div class="task-actions">
+              ${isFailed && isYt ? `<button class="mini-btn accent" type="button" onclick='openYtSaveByKey(${keyArg})'>⚡</button>` : ""}
+              ${isFailed ? `<button class="mini-btn accent" type="button" onclick='taskAction("retry", ${idArg})'>↻</button>` : `<button class="mini-btn" type="button" onclick='taskAction("cancel", ${idArg})'>■</button>`}
+              <button class="mini-btn" type="button" onclick='deleteTask(${keyArg})'>✕</button>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    async function deleteTask(taskKey, silent = false) {
+    // ---- Render Library Tab ----
+    function renderLibrary(list) {
+      const completed = list.filter((d) => d.status === "COMPLETED");
+      const totalLocalBytes = completed.reduce((acc, d) => acc + (Number(d.total_bytes) || 0), 0);
+      $("storageLabel").textContent = `${completed.length} files • ${formatBytes(state.storageBytes || totalLocalBytes)}`;
+      const libEl = $("libraryList");
+      if (!completed.length) {
+        libEl.innerHTML = `<div class="empty-state">Completed videos will appear here with time & share.</div>`;
+        return;
+      }
+
+      const latestDoneKey = getNewestCompletedKey();
+
+      libEl.innerHTML = `<div class="sq-grid">${completed.map((d) => {
+        const tKey = stableTaskKey(d);
+        const keyArg = JSON.stringify(tKey);
+        const isLatest = tKey === latestDoneKey;
+        const saving = state.savingTasks[tKey];
+        const timeStr = isLatest
+          ? `Last Downloaded • ${formatClockTime(d.created_at)}`
+          : `${formatDateShort(d.created_at)} • ${formatClockTime(d.created_at)}`;
+        return `
+          <div class="sq-card" onclick='openPlayer(${keyArg})' style="cursor:pointer;">
+            ${squarePreviewHTML(d, true, isLatest)}
+            <div class="sq-card-body">
+              <div class="sq-card-title">${escapeHtml(d.title || "Media")}</div>
+              <div class="sq-card-time">${escapeHtml(timeStr)}</div>
+              <div class="sq-card-foot">
+                <span class="sq-card-size">${saving ? `${saving.pct}%` : formatBytes(d.total_bytes)}</span>
+                <div class="sq-card-btns">
+                  <button class="mini-btn" type="button" title="Share" onclick='event.stopPropagation();shareTaskByKey(${keyArg})'>${ICONS.share}</button>
+                  <button class="mini-btn accent" type="button" title="Save" onclick='event.stopPropagation();saveTaskByKey(${keyArg})'>${saving ? ICONS.spinner : ICONS.download}</button>
+                  <button class="mini-btn" type="button" title="Delete" onclick='event.stopPropagation();deleteTask(${keyArg})'>✕</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("")}</div>`;
+    }
+
+    async function deleteTask(taskKey) {
       const target = findTaskByKey(taskKey);
       if (!target) return;
       const tKey = stableTaskKey(target);
       const allKeys = uniqueMediaKeysFor(target);
       try {
         state.savedKeys.delete(tKey);
-        state.selectedKeys.delete(tKey);
         delete state.maxProgressMap[tKey];
         for (const k of allKeys) { delete thumbCache[k]; blobCache.delete(k); }
         await MediaDB.deleteKeys(allKeys);
@@ -4409,13 +4185,10 @@
           await fetch(`${apiBase()}/api/delete/${target.id}?file=true`, { method: "DELETE" });
         }
         state.downloads = state.downloads.filter((d) => stableTaskKey(d) !== tKey);
-        if (!silent) {
-          renderAllViews(true);
-          refreshDashboard(true);
-          showToast("Deleted ✓");
-        }
+        renderAllViews(true);
+        refreshDashboard(true);
       } catch {
-        if (!silent) showToast("Delete failed");
+        showToast("Delete failed");
       }
     }
 
@@ -4486,9 +4259,6 @@
     // ---- Event Listeners ----
     $("refreshAppBtn").addEventListener("click", hardRefreshApp);
     $("topSettingsBtn").addEventListener("click", () => switchView("settings"));
-    $("exitSelectBtn").addEventListener("click", exitSelectionMode);
-    $("selectAllBtn").addEventListener("click", toggleSelectAll);
-    $("bulkDeleteBtn").addEventListener("click", deleteSelectedTasks);
 
     $("qualityTrigger").addEventListener("click", (e) => {
       e.stopPropagation();
@@ -4651,7 +4421,6 @@
     }
 
     initTabSwipe();
-    initLongPressSelection();
     applyTheme();
     applyModeUI();
     renderAllViews(true);
